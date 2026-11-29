@@ -1,0 +1,317 @@
+# -*- coding: utf-8 -*-
+"""M02 rule, extraction and button-flow fixtures on installed IronPython.
+
+All Revit DB/UI objects are doubles. Never treat these as live Revit tests.
+"""
+
+import sys
+sys.path.insert(0, project_root + "/src/SmartQATools.extension/lib")
+
+
+class Object(object):
+    def __init__(self, **values):
+        self.__dict__.update(values)
+
+
+class ElementId(object):
+    def __init__(self, value):
+        self.Value = value
+
+
+ElementId.InvalidElementId = ElementId(-1)
+DOORS, WINDOWS = -2000023, -2000014
+
+
+class Spec(object):
+    def __init__(self, name):
+        self.name = name
+
+    def Equals(self, other):
+        return self.name == other.name
+
+
+class Parameter(object):
+    def __init__(self, value, storage="String", spec="Length", has_value=True, fail=False):
+        self.value = value
+        self.StorageType = storage
+        self.HasValue = has_value
+        self.Definition = Object(GetDataType=lambda: Spec(spec))
+        self.fail = fail
+
+    def AsString(self):
+        if self.fail:
+            raise RuntimeError("Read failure")
+        return self.value
+
+    def AsDouble(self):
+        return self.AsString()
+
+
+class Element(object):
+    def __init__(self, element_id=1, category=DOORS, parameters=None, type_id=100):
+        self.Id = ElementId(element_id)
+        self.UniqueId = "uid-{}".format(element_id)
+        self.Category = Object(Id=ElementId(category), CategoryType="Model", Name="Localized")
+        self.ViewSpecific = False
+        self.parameters = parameters or {}
+        self.type_id = type_id
+
+    def get_Parameter(self, key):
+        return self.parameters.get(key)
+
+    def GetTypeId(self):
+        return ElementId(self.type_id)
+
+
+class ElementType(Element):
+    pass
+
+
+class Document(object):
+    IsValidObject, IsFamilyDocument, IsLinked = True, False, False
+    Title = u"Fixture <model> & \u00e1"
+
+    def __init__(self, elements, types=None, fail_lookup=False, fail_iteration=False):
+        self.elements = elements
+        self.types = types or {}
+        self.lookups = 0
+        self.fail_lookup = fail_lookup
+        self.fail_iteration = fail_iteration
+
+    def GetElement(self, element_id):
+        self.lookups += 1
+        if self.fail_lookup:
+            raise RuntimeError("Lookup failure")
+        return self.types.get(element_id.Value)
+
+
+class Collector(object):
+    def __init__(self, document):
+        self.document = document
+        self.category = None
+
+    def OfCategory(self, category):
+        self.category = category
+        return self
+
+    def WhereElementIsNotElementType(self):
+        return self
+
+    def WhereElementIsViewIndependent(self):
+        return self
+
+    def __iter__(self):
+        for element in self.document.elements:
+            if (self.category is None or self.category == element.Category.Id.Value) and not isinstance(element, ElementType):
+                yield element
+        if self.document.fail_iteration:
+            raise RuntimeError("Iterator failure")
+
+    def Dispose(self):
+        pass
+
+
+builtins = Object(ALL_MODEL_MARK="Mark", SYMBOL_FAMILY_NAME_PARAM="Family", SYMBOL_NAME_PARAM="Type",
+                  DOOR_WIDTH="DoorWidth", DOOR_HEIGHT="DoorHeight", WINDOW_WIDTH="WindowWidth", WINDOW_HEIGHT="WindowHeight")
+db = Object(ElementId=ElementId, ElementType=ElementType, BuiltInParameter=builtins,
+            BuiltInCategory=Object(OST_Doors=DOORS, OST_Windows=WINDOWS),
+            CategoryType=Object(Model="Model"), FilteredElementCollector=Collector,
+            StorageType=Object(String="String", Double="Double"),
+            SpecTypeId=Object(Length=Spec("Length")), UnitTypeId=Object(Millimeters="mm"),
+            UnitUtils=Object(ConvertFromInternalUnits=lambda value, unit: value * 304.8))
+pyrevit = type(sys)("pyrevit")
+pyrevit.DB = db
+sys.modules["pyrevit"] = pyrevit
+from smartqa.element_extractor import read_parameter, extract_element, extract_categories
+from smartqa.qa_rules import get_rules, normalize_mark
+from smartqa.rule_engine import run_audit
+
+
+def length(value, **kwargs):
+    return Parameter(value, storage="Double", **kwargs)
+
+
+def type_element(width=3.0, height=7.0):
+    return ElementType(parameters={"Family": Parameter(u"Family \u00e1"), "Type": Parameter("Size"),
+                                   "DoorWidth": length(width), "DoorHeight": length(height),
+                                   "WindowWidth": length(width), "WindowHeight": length(height)})
+
+
+def instance(element_id, mark="001", category=DOORS, **kwargs):
+    return Element(element_id, category, parameters={"Mark": Parameter(mark)}, **kwargs)
+
+
+def selected(category=DOORS, count=1):
+    return {"category_key": category, "category_name": "Doors" if category == DOORS else "Windows", "count": count}
+
+
+def audit(records, selection=None, **kwargs):
+    context = {"selected_categories": selection or [selected(count=len(records))]}
+    context.update(kwargs)
+    return run_audit(records, get_rules(), context)
+
+
+def states(result, rule_id):
+    return [e["status"] for e in result["evaluations"] if e["rule_id"] == rule_id]
+
+
+checks = [0]
+
+
+def check(condition, message):
+    assert condition, message
+    checks[0] += 1
+    print("PASS: " + message)
+
+
+model = Document([instance(1)], {100: type_element()})
+record = extract_element(model, model.elements[0], {})
+result = audit([record])
+check(result["metrics"]["evaluation_counts"]["PASS"] == 7 and not result["findings"],
+      "valid instance passes seven applicable rules")
+check(abs(record["parameters"]["Width"]["value"] - 914.4) < 0.000001
+      and record["parameters"]["Width"]["source"] == "TYPE", "length conversion and type source")
+cache = {}
+model.lookups = 0
+extract_element(model, instance(1), cache)
+extract_element(model, instance(2), cache)
+check(model.lookups == 1, "one type lookup for repeated instances")
+check(normalize_mark(u"  \u00e1-001  ") == u"\u00c1-001" and normalize_mark("001") != normalize_mark("1")
+      and normalize_mark("A B") != normalize_mark("AB"), "Unicode, whitespace and leading-zero normalization")
+
+model = Document([instance(1, " "), instance(2, " ", WINDOWS)], {100: type_element()})
+batch = extract_categories(model, [selected(), selected(WINDOWS)])
+result = audit(batch["records"], [selected(), selected(WINDOWS)])
+check(states(result, "ID-001") == ["FAIL", "FAIL"] and states(result, "ID-002") == ["SKIPPED", "SKIPPED"],
+      "empty Marks fail identity and skip duplicates in both categories")
+model = Document([instance(1, "QA-X"), instance(2, " qa-x "), instance(3, "QA-X", WINDOWS)], {100: type_element()})
+batch = extract_categories(model, [selected(count=2), selected(WINDOWS)])
+result = audit(batch["records"], [selected(count=2), selected(WINDOWS)])
+duplicates = [f for f in result["findings"] if f["rule_id"] == "ID-002"]
+check(len(duplicates) == 2 and all(f["category_key"] == DOORS and f["severity"] == "WARNING" for f in duplicates),
+      "same-category duplicates found without cross-category false positives")
+check(all(len(f["related_element_ids"]) == 1 for f in duplicates), "related duplicate IDs retained")
+model = Document([instance(1, "QA-SAME"), instance(2, "QA-SAME", WINDOWS)], {100: type_element()})
+batch = extract_categories(model, [selected(), selected(WINDOWS)])
+result = audit(batch["records"], [selected(), selected(WINDOWS)])
+check(states(result, "ID-002") == ["PASS", "PASS"], "one door and window with same Mark are unique within category")
+
+broken = instance(4)
+broken.parameters["Mark"] = Parameter("x", fail=True)
+model = Document([instance(1, "A"), instance(2, "A"), instance(3, "B"), broken], {100: type_element()})
+records = extract_categories(model, [selected(count=4)])["records"]
+result = audit(records)
+check(states(result, "ID-002") == ["FAIL", "FAIL", "NOT_EVALUATED", "NOT_EVALUATED"],
+      "incomplete Mark index retains observed duplicates and never falsely passes uniqueness")
+missing = instance(1)
+missing.parameters = {}
+record = extract_element(Document([], {100: type_element()}), missing, {})
+check(states(audit([record]), "ID-001") == ["NOT_EVALUATED"], "missing Mark is REVIEW rather than invented empty value")
+
+for state, parameter in (("WRONG_STORAGE", Parameter("3")),
+                         ("WRONG_SPEC", length(3, spec="Area")),
+                         ("EMPTY", length(3, has_value=False)),
+                         ("READ_ERROR", length(3, fail=True)),
+                         ("READ_ERROR", length(float("nan"))),
+                         ("READ_ERROR", length(float("inf")))):
+    check(read_parameter(Element(parameters={"Width": parameter}), "Width", "INSTANCE", True)["state"] == state,
+          "explicit length read state: " + state)
+missing_type = type_element()
+del missing_type.parameters["DoorWidth"]
+fallback_instance = instance(1)
+fallback_instance.parameters["DoorWidth"] = length(2)
+record = extract_element(Document([], {100: missing_type}), fallback_instance, {})
+check(record["parameters"]["Width"]["source"] == "INSTANCE" and record["parameters"]["Width"]["state"] == "VALUE",
+      "missing type dimension falls back to instance")
+record = extract_element(Document([], {100: type_element(0)}), fallback_instance, {})
+check(record["parameters"]["Width"]["value"] == 0 and states(audit([record]), "DIM-002") == ["FAIL"],
+      "zero type dimension is not hidden by positive instance fallback")
+record = extract_element(Document([], {100: type_element(-1)}), instance(1), {})
+check(states(audit([record]), "DIM-002") == ["FAIL"], "negative finite dimension fails positivity")
+wrong_type = type_element()
+wrong_type.parameters["DoorWidth"] = length(3, spec="Area")
+record = extract_element(Document([], {100: wrong_type}), fallback_instance, {})
+check(record["parameters"]["Width"]["state"] == "WRONG_SPEC" and states(audit([record]), "DIM-002") == ["SKIPPED"],
+      "wrong spec is not masked by instance fallback")
+record = extract_element(Document([], {100: missing_type}), instance(1), {})
+result = audit([record])
+check(states(result, "DIM-001") == ["NOT_EVALUATED"] and states(result, "DIM-002") == ["SKIPPED"],
+      "unavailable width produces REVIEW and dependent SKIPPED")
+record = extract_element(Document([], {100: type_element(float("inf"))}), instance(1), {})
+check(states(audit([record]), "DIM-001") == ["NOT_EVALUATED"], "non-finite dimension never becomes PASS")
+for type_id, types, fail_lookup, expected in ((-1, {}, False, "FAIL"), (100, {}, False, "FAIL"), (100, {}, True, "NOT_EVALUATED")):
+    record = extract_element(Document([], types, fail_lookup), instance(1, type_id=type_id), {})
+    check(states(audit([record]), "ID-003") == [expected], "invalid/unresolved/lookup-error type: " + expected)
+
+model = Document([instance(1), instance(2, category=WINDOWS)], {100: type_element()})
+batch = extract_categories(model, [selected()])
+check(len(batch["records"]) == 1 and batch["records"][0]["category_key"] == DOORS, "native category filtering limits extraction")
+batch = extract_categories(model, [selected(count=2)])
+result = audit(batch["records"], [selected(count=2)], category_complete=batch["category_complete"])
+check(result["audit_status"] == "INCOMPLETE" and result["metrics"]["pending"] == 7
+      and states(result, "ID-002") == ["NOT_EVALUATED"], "scope discrepancy keeps pending checks and uncertain uniqueness")
+check(result["metrics"]["planned"] == sum(result["metrics"]["evaluation_counts"].values()) + result["metrics"]["pending"],
+      "planned evaluations reconcile with status counters and pending work")
+batch = extract_categories(Document([instance(1)], {100: type_element()}, fail_iteration=True), [selected()])
+check(not batch["category_complete"][DOORS] and batch["technical_issues"], "category iteration failure marks incomplete")
+check(extract_categories(model, [selected()], lambda count: False)["cancelled"], "extraction cancellation")
+record = extract_element(model, model.elements[0], {})
+result = run_audit([record], get_rules(), {"selected_categories": [selected()]}, lambda done, total: False)
+check(result["audit_status"] == "CANCELLED" and result["metrics"]["executed"] == 0, "rule evaluation cancellation")
+
+
+def failing_rule(record, context):
+    raise RuntimeError("Controlled evaluator failure")
+
+
+rules = get_rules()
+rules[0]["evaluate"] = failing_rule
+result = run_audit([record], rules, {"selected_categories": [selected()]})
+check(result["metrics"]["executed"] == 7 and states(result, "ID-001") == ["NOT_EVALUATED"]
+      and result["technical_issues"], "rule exception isolated; remaining evaluations continue")
+
+
+class Output(object):
+    def __init__(self):
+        self.text = []
+
+    def set_title(self, text):
+        pass
+
+    def print_md(self, text):
+        self.text.append(text)
+
+    def print_html(self, text):
+        self.text.append(text)
+
+
+class Progress(object):
+    cancelled = False
+
+    def __init__(self, **kwargs):
+        pass
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
+
+    def update_progress(self, *args):
+        pass
+
+
+output = Output()
+model = Document([instance(1, ""), instance(2, category=WINDOWS)], {100: type_element()})
+pyrevit.revit = Object(doc=model)
+pyrevit.forms = Object(ProgressBar=Progress, SelectFromList=Object(show=lambda choices, **kwargs: choices),
+                       alert=lambda *args, **kwargs: True)
+pyrevit.script = Object(get_output=lambda: output)
+button = {"__name__": "fixture_button"}
+execfile(project_root + "/src/SmartQATools.extension/VDC.tab/Quality Control.panel/Smart QA.pushbutton/script.py", button)
+button["main"]()
+check(any("M02 - Initial QA Results" in t for t in output.text) and any("ID-001" in t for t in output.text),
+      "button flow connects inventory, selection, confirmation, extraction and rules")
+check(not any("<model>" in t for t in output.text) and any("&lt;model&gt;" in t for t in output.text),
+      "M02 output escapes model-sourced text")
+print("M02 fixture checks passed: {} checks. No live Revit integration was executed.".format(checks[0]))

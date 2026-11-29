@@ -1,0 +1,118 @@
+# Project 04 validation log
+
+## M00 — Initial evidence, 2026-11-29
+
+Tested revision: `main` at `8fb8806`, with an existing root README modification and new uncommitted Project 04 files. Inspector: Codex. Evidence: local commands and source/configuration inspection; no Revit execution.
+
+| Test | Expected | Observed | Status |
+|---|---|---|---|
+| PRE-01 | Record branch and preserve unrelated changes | `main`, `8fb8806`; existing root README modification preserved | PASS (STATIC REVIEW) |
+| PRE-02 | Confirm actual Revit, pyRevit and active runtime | Installed Revit `24.3.30.11`, clone `7.1.0.26319+1907`; active engine/version not confirmed because registry attachment query failed | BLOCKED for active runtime verification |
+| PRE-03 | Identify separate ignored test copy | Copy created at `sample-models/smart-qa-test.rvt`; `*.rvt` ignore rule applies; no tracked model | PASS for filesystem/ignore check; Revit opening NOT RUN |
+| PRE-04 | Verify registration strategy and preserve earlier tools | Existing three roots observed unchanged; proposed independent Project 04 root documented | NOT RUN for actual loading/imports and existing button regression |
+
+Master guide copy: SHA-256 equality checked against supplied file. No guide content edited. No Project 04 automated rule tests or button executions have occurred.
+
+## M00 — User screenshot evidence, 2026-11-29
+
+- Evidence type: REVIT MANUAL (user-provided screenshot in this chat).
+- Observed: pyRevit settings show `IronPython 2 (2712): Custom pyRevit IronPython 2 Engine` as the active engine. A separate CPython engine is also listed; it does not change the selected IronPython engine.
+- Observed: Project Browser is labeled `smart-qa-test`, and the Autodesk sample title sheet is visible behind settings. This confirms a project with the expected test-copy name is open; its full file path is not visible.
+- PRE-02 update: active IronPython engine selection confirmed. Exact runtime patch version and active Revit/pyRevit About versions are not displayed in this screenshot; installed binary/clone versions remain the local evidence above. Initial CLI registry-query restriction remains historical, not a blocker to observing the engine selection.
+- PRE-03 update: test-model opening evidenced by visible project name and sheet. Category counts and actual Project 04 behavior remain NOT RUN.
+- PRE-04: previous project buttons are not visible in this screenshot; load confirmation remains pending.
+- Screenshot retained as chat evidence only; original includes account information and has not been copied into publishable project screenshots.
+
+## M00 — Sign-off
+
+- Deliverables: project folders, source guide copy, historical context snapshot, preflight and documentation skeleton.
+- Outstanding: exact runtime patch/active About versions if needed, existing button load confirmation, branch agreement and phase approval. Engine selection and opening a project named `smart-qa-test` are now evidenced above.
+- User approval: PENDING.
+- Commit / push / merge: NOT PERFORMED.
+- Next milestone: M01 — NOT STARTED.
+
+## M00 — User sign-off update, 2026-11-29
+
+- User confirmed previous buttons are present and explicitly requested branch creation and M01 start.
+- Decision: APPROVED to proceed using the installed Revit/pyRevit evidence and screenshot-confirmed IronPython 2 (2712) selection. Earlier pending observations remain above as historical evidence.
+- Created branch: `feature/smart-qa-auditor`, from `main` at `8fb8806`. Existing root README change preserved. No commit, push or merge.
+- Subsequent local engine fixture execution reports IronPython `2.7.12 (2.7.12.1000)`, assembly `2.7.12.0`, .NET Framework 4.8. This is the installed engine, not an independent live Revit runtime query.
+
+## M01 — Implementation and local checks, 2026-11-29
+
+- Revision: uncommitted Project 04 working tree on `feature/smart-qa-auditor`.
+- Evidence types: STATIC REVIEW and UNIT TEST; no Project 04 Revit button execution.
+- Command: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\04-bim-smart-qa\tests\run_ironpython_checks.ps1`.
+- Result: PASS. Three source files compiled with installed IronPython 2.7.12; all behavioral fixture checks passed. Final output: `M01 fixture checks passed. No Revit integration was executed.`
+- Coverage: missing/invalid/family/linked document guards; 64-bit ID preservation; localized category identities; instance counts; unsupported categories; exclusions; count reconciliation; collector disposal; empty model; read/iteration failures; cancellation; bounded diagnostic samples; supported-only UI options; one/two/empty selection; escaped model HTML; incomplete-discovery selection guard.
+- Initial runner invocation without process-only execution-policy option was blocked by Windows PowerShell AuthorizationManager. Successful invocation above changes no persistent execution policy.
+- Local source inspection: installed pyRevit `forms/_ipy.py` exposes `ProgressBar(cancellable=True, indeterminate=True)` and `SelectFromList.show(multiselect=True, name_attr=...)`; output exposes `print_html`. Real WPF interaction remains pending.
+- Safety: no source model-write operations; modules retain no document/element state between commands. No model save or installed setting change performed.
+
+| Test | Status | Pending evidence |
+|---|---|---|
+| DISC-01 | NOT RUN in Revit | Extension loads, icon/button visible, actual package import and previous buttons preserved |
+| DISC-02 | NOT RUN in Revit | Compare measured Doors/Windows counts with equivalent independent scope |
+| DISC-03 | PASS with fixtures; NOT RUN in Revit | Single and multiple choices match real inventory |
+| DISC-04 | PASS with fixtures; NOT RUN in Revit | Unsupported categories visible only in inventory; real model exclusions checked |
+| DISC-05 | PASS with fixtures; NOT RUN in Revit | Cancel/empty selection exits without audit/CSV |
+| DISC-06 | PASS with fixtures; NOT RUN in Revit | Empty/unsupported project, family document or disabled-button behavior |
+
+## M01 — Initial sign-off status (historical)
+
+- Implemented: extension/button/icon, discovery module, category selection, fixtures and manual test instructions.
+- Mandatory outstanding: real Revit DISC-01 through DISC-06 evidence or explicit justified waiver where applicable.
+- Screenshot references: pending; see TEST_PLAN.md for expected filenames. No fabricated screenshots.
+- User decision: PENDING.
+- Commit / push / merge: NOT PERFORMED.
+- Next milestone: M02 — NOT STARTED until explicit approval.
+
+## M01 — User evidence and progression, 2026-11-29
+
+- User provided two real screenshots and requested the next phase. A subsequent message explicitly requested clarified scope, documentation and a Git commit.
+- Evidence: Revit title bar shows Autodesk Revit 2024.3 and `smart-qa-test`. Existing Project 01/02/03 buttons and the coffee-cup Smart QA button appear. The selector offers Doors (16) and Windows (17); both are checked.
+- Output screenshot: 5,126 collector instances processed, 4,149 excluded, zero discovery errors. Selected category IDs: Doors `-2000023`, Windows `-2000014`; 16 + 17 = 33 selected instances. These are measured tool outputs, not an independent count comparison.
+- DISC-01: PASS for observed extension loading, actual module import, visible button/icon and preserved prior buttons. Prior tools' execution was not retested.
+- DISC-02: measured counts recorded; independent scope-equivalent comparison remains NOT RUN.
+- DISC-03: PASS for actual multiple-category selection/confirmation; single-category manual repetition remains NOT RUN (fixture passed).
+- DISC-04: unsupported categories visibly appear in inventory while the selector offers only Doors/Windows. Detailed real-model exclusion reconciliation remains pending.
+- DISC-05/06: cancellation/empty/family-project manual evidence remains NOT RUN (fixtures passed).
+- Screenshot saved: [Multi-category selection](../screenshots/03-multi-category-selection.png), unchanged from user attachment. Output screenshot remains chat evidence because the window header includes a machine/account label.
+- User direction: proceed to M02. Remaining manual evidence is retained as pending; no untested case is relabeled PASS or silently waived. This progression follows the current user's explicit instruction.
+
+## M02 — Implementation, scope and automated checks, 2026-11-29
+
+- Scope decision: inventory eligible model categories across the host; audit rules only for Doors/Windows in the initial MVP. Other category rule packs require their own specification and tests after the MVP. M05 configuration alone does not expand category support.
+- Implemented: `element_extractor.py`, `qa_rules.py`, `rule_engine.py`, button integration with scope confirmation, run ID/UTC, basic values/findings output and coverage counters.
+- Default rules: ID-001/002/003 and DIM-001/002/003/004. Mark uniqueness is category-wide, Unicode trim/upper; never compare Doors against Windows.
+- Evidence type: UNIT TEST and STATIC REVIEW on the uncommitted Project 04 tree, branch `feature/smart-qa-auditor`.
+- Command: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\04-bim-smart-qa\tests\run_ironpython_checks.ps1`.
+- Result: six production source files compiled on installed IronPython 2.7.12; M01 regression suite and 34 M02 behavioral checks passed. DB/UI doubles were used; no live M02 execution occurred.
+- Actual captured command output: [M02_CHECK_RESULTS.txt](M02_CHECK_RESULTS.txt).
+- Technical reference check: built-in Mark/DOOR_WIDTH/DOOR_HEIGHT/WINDOW_WIDTH/WINDOW_HEIGHT and family/type name parameters, Definition.GetDataType, SpecTypeId.Length, ElementId(BuiltInCategory) and FilteredElementCollector.OfCategory checked in installed Revit 2024 API XML.
+- RULE-01 to RULE-10: fixture-covered where applicable; actual seeded Mark/dimension cases in Revit remain NOT RUN. Follow TEST_PLAN.md before approving M03.
+- Revision identity: source is included in the authorized local Project 04 commit; obtain its exact hash with `git log -1 --format=%H -- 04-bim-smart-qa`. No push or merge is authorized by the local commit request.
+
+## M02 — Sign-off
+
+- Implemented and locally tested: initial Doors/Windows extraction and seven-rule engine; basic result output.
+- Revit verification: NOT RUN for M02, pending user execution and real screenshots.
+- Mandatory outstanding: core Mark and positive-dimension checks on Doors and Windows; any remaining gaps explicitly recorded.
+- User approval of M03: PENDING; M03 NOT STARTED.
+- Local implementation/documentation commit: explicitly authorized by user, distinct from approval of M02 runtime behavior. No publication or merge.
+
+## Template for subsequent evidence
+
+- Date / tester:
+- Milestone / test ID:
+- Evidence type: REVIT MANUAL | UNIT TEST | STATIC REVIEW
+- Versions / model label / tested revision:
+- Preconditions / affected element IDs:
+- Steps:
+- Expected result:
+- Actual result:
+- Status: NOT RUN | BLOCKED | FAIL | PASS
+- Real screenshot or command evidence:
+- Limitations / defect / explicit user waiver:
+
+Never convert pending or blocked cases into PASS based on historical Project 01 results.

@@ -1,0 +1,221 @@
+# -*- coding: utf-8 -*-
+"""Discover host model categories and run initial Doors/Windows QA rules."""
+
+from pyrevit import revit, forms, script
+from System import DateTime, Guid
+
+# Resolve the extension-local package through pyRevit's extension lib path.
+from smartqa.model_scanner import document_problem, scan_model
+from smartqa.element_extractor import extract_categories
+from smartqa.qa_rules import get_rules
+from smartqa.rule_engine import run_audit
+
+
+__title__ = "Smart QA"
+__doc__ = "Inventory host model categories; audit Doors and Windows. Read-only."
+__author__ = "BIM Automation Portfolio"
+__min_revit_ver__ = 2024
+
+
+def html_text(value):
+    """Escape all model content before inserting it into output HTML."""
+    return (unicode(value).replace(u"&", u"&amp;")
+            .replace(u"<", u"&lt;").replace(u">", u"&gt;")
+            .replace(u'"', u"&quot;").replace(u"'", u"&#39;"))
+
+
+def print_table(output, headings, rows):
+    """Keep model text out of Markdown and trusted markup."""
+    header = "".join("<th>{}</th>".format(html_text(h)) for h in headings)
+    body = "".join(
+        "<tr>{}</tr>".format("".join(
+            "<td>{}</td>".format(html_text(cell)) for cell in row
+        )) for row in rows
+    )
+    output.print_html("<table><thead><tr>{}</tr></thead><tbody>{}</tbody></table>"
+                      .format(header, body))
+
+
+class CategoryOption(object):
+    """Keep stable category identity separate from the UI label."""
+
+    def __init__(self, record):
+        self.record = record
+        self.name = "{} ({})".format(record["category_name"], record["count"])
+
+
+def audit_selected(document, selected_rows, inventory, output):
+    scope = ", ".join("{} ({})".format(row["category_name"], row["count"])
+                      for row in selected_rows)
+    if not forms.alert(
+            "Audit scope: {}\nHost project only. Seven rules per instance.\n"
+            "Duplicate Marks: within each category across the host, ignoring "
+            "case and surrounding whitespace.\nNo model changes or CSV export.\nRun audit?".format(scope),
+            title="Smart QA - Confirm Audit Scope", ok=False, yes=True, no=True):
+        output.print_md("**Audit cancelled before extraction.**")
+        return
+    with forms.ProgressBar(title="Reading selected category parameters...",
+                           cancellable=True, indeterminate=True, step=10) as progress:
+        def extraction_progress(processed):
+            progress.update_progress(processed, max(processed, 1))
+            return not progress.cancelled
+        batch = extract_categories(document, selected_rows, extraction_progress)
+    if batch["cancelled"]:
+        output.print_md("## Audit Cancelled")
+        output.print_md("Extraction stopped. No normal audit result or CSV was produced.")
+        return
+    context = {"selected_categories": selected_rows, "inventory": inventory,
+               "category_complete": batch["category_complete"],
+               "technical_issues": batch["technical_issues"],
+               "audit_id": str(Guid.NewGuid()),
+               "audit_timestamp_utc": DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'"),
+               "model_name": unicode(document.Title)}
+    with forms.ProgressBar(title="Evaluating QA rules: {value}/{max_value}",
+                           cancellable=True, step=10) as progress:
+        def evaluation_progress(processed, total):
+            progress.update_progress(processed, max(total, 1))
+            return not progress.cancelled
+        result = run_audit(batch["records"], get_rules(), context, evaluation_progress)
+    if result["audit_status"] == "CANCELLED":
+        output.print_md("## Audit Cancelled")
+        output.print_md("Rule evaluation stopped. No normal audit result or CSV was produced.")
+        return
+    metrics = result["metrics"]
+    output.print_md("## M02 - Initial QA Results")
+    print_table(output, ["Audit ID", "UTC", "Status", "Rule set"], [[
+        result["audit_id"], result["audit_timestamp_utc"], result["audit_status"], result["rule_set_version"]]])
+    print_table(output, ["Metric", "Count"], [
+        ["Scoped instances", metrics["scoped_elements"]],
+        ["Extracted instances", metrics["extracted_elements"]],
+        ["Unprocessed instances", metrics["unprocessed_elements"]],
+        ["Affected instances", metrics["affected_elements"]],
+        ["Findings", len(result["findings"])],
+        ["Planned evaluations", metrics["planned"]],
+        ["Executed evaluations", metrics["executed"]],
+        ["Pending evaluations", metrics["pending"]],
+    ] + [[state, metrics["evaluation_counts"][state]]
+         for state in ("PASS", "FAIL", "NOT_EVALUATED", "SKIPPED")]
+      + [[severity, metrics["severity_counts"][severity]] for severity in ("ERROR", "WARNING", "REVIEW")])
+    output.print_md("### Extracted Values - Validation Baseline")
+    def display_value(read):
+        return "{} [{} / {}]".format(
+            read["value"] if read["value"] is not None else "", read["state"], read["source"])
+    print_table(output, ["Category", "Element ID", "Type ID", "Type", "Mark", "Width (mm)", "Height (mm)"], [
+        [r["category_name"], r["element_id"], r["type_id"], r["type_name"],
+         display_value(r["parameters"]["Mark"]), display_value(r["parameters"]["Width"]),
+         display_value(r["parameters"]["Height"])] for r in batch["records"][:500]
+    ])
+    if len(batch["records"]) > 500:
+        output.print_md("Showing first 500 of {} extracted instances.".format(len(batch["records"])))
+    output.print_md("### Findings - Validation Preview")
+    print_table(output, ["Category", "Element ID", "Rule ID", "Parameter", "Current Value",
+                         "Read State", "Status", "Severity", "Description"], [
+        [f["category_name"], f["element_id"], f["rule_id"], f["parameter"],
+         f["current_value"] if f["current_value"] is not None else "", f["read_state"],
+         f["status"], f["severity"], f["description"]] for f in result["findings"][:500]
+    ])
+    if len(result["findings"]) > 500:
+        output.print_md("Showing first 500 of {} findings. Totals cover all findings.".format(len(result["findings"])))
+    if not result["findings"]:
+        output.print_md("No findings for evaluated rules. Check coverage and execution status.")
+    if metrics["evaluation_counts"]["NOT_EVALUATED"] or metrics["pending"]:
+        output.print_md("**Coverage is partial or indeterminate. Unavailable checks are not PASS.**")
+    if result["technical_issues"]:
+        output.print_md("### Technical Issues")
+        output.print_md("Total technical issues: {} (showing up to 20).".format(len(result["technical_issues"])))
+        print_table(output, ["Issue"], [[issue] for issue in result["technical_issues"][:20]])
+    output.print_md("**M02:** Initial validation output only. Navigation and CSV export follow in M03. "
+                    "Positive parameter dimensions do not certify geometry or code compliance. "
+                    "The auditor did not edit the model.")
+
+
+def main():
+    """Run discovery in the current command context without editing the model."""
+    document = revit.doc
+    problem = document_problem(document)
+    if problem:
+        forms.alert(problem, title="Smart QA")
+        return
+
+    output = script.get_output()
+    output.set_title("BIM Smart QA - Initial Audit")
+    with forms.ProgressBar(title="Discovering host model categories...",
+                           cancellable=True, indeterminate=True) as progress:
+        def update_progress(processed):
+            progress.update_progress(processed, max(processed, 1))
+            return not progress.cancelled
+
+        result = scan_model(document, update_progress)
+
+    if result["status"] == "CANCELLED":
+        output.print_md("## Discovery Cancelled")
+        output.print_md("No category selection, audit or CSV was produced.")
+        return
+
+    output.print_md("# BIM Smart QA - Model Discovery")
+    output.print_html("<p><b>Model:</b> {}</p>".format(html_text(document.Title)))
+    output.print_md("**Milestone:** M02 - host category inventory and initial Doors/Windows rules.")
+    output.print_md(
+        "**Scope:** Host project model instances; no view, phase, level or "
+        "design-option filter. Group members are included when accessible; "
+        "group/assembly containers, links, imports, types, annotations and "
+        "known internal/datum objects are excluded. Counts follow this scope."
+    )
+    output.print_md("## Model Category Inventory")
+    print_table(output, ["Category", "Category ID", "Instances", "Audit Support"], [
+        [row["category_name"], row["category_key"], row["count"],
+         "Supported: 7 initial rules" if row["supported"] else "Inventory only - no rules"]
+        for row in result["inventory"]
+    ])
+    output.print_md(
+        "**Processed collector instances:** {} | **Excluded:** {} | "
+        "**Discovery errors:** {}".format(
+            result["processed_count"], result["excluded_count"], result["error_count"])
+    )
+    if result["status"] != "COMPLETED":
+        output.print_md("## Discovery Incomplete")
+        output.print_md("Counts may be partial. Category selection is disabled. "
+                        "No audit has run. Diagnostic samples (up to 20):")
+        print_table(output, ["Technical issue"], [
+            [issue] for issue in result["technical_issues"]
+        ])
+        forms.alert("Discovery incomplete. Review the output before retrying.",
+                    title="Smart QA")
+        return
+
+    choices = [CategoryOption(row) for row in result["inventory"] if row["supported"]]
+    if not choices:
+        output.print_md("**No supported categories found.** No audit has run.")
+        forms.alert("No supported categories found. Doors and Windows are "
+                    "the initial supported selection categories.", title="Smart QA")
+        return
+
+    output.print_md("The inventory covers eligible host model categories. "
+                    "Only Doors and Windows have audit rules in this MVP. "
+                    "Other categories require their own rules in later development.")
+    selected = forms.SelectFromList.show(
+        choices, name_attr="name", multiselect=True,
+        title="Select categories to audit - Doors and Windows MVP",
+        button_name="Confirm Categories", width=520, height=400,
+    )
+    if not selected:
+        output.print_md("**Selection cancelled or empty.** No audit has run.")
+        return
+
+    output.print_md("## Selected Categories")
+    print_table(output, ["Category", "Category ID", "Instances"], [
+        [option.record["category_name"], option.record["category_key"],
+         option.record["count"]] for option in selected
+    ])
+    output.print_md("**Selected instances:** {}".format(
+        sum(option.record["count"] for option in selected)))
+    audit_selected(document, [option.record for option in selected], result["inventory"], output)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        script.get_logger().exception("Smart QA execution failed.")
+        forms.alert("Smart QA failed. No complete audit result was produced. "
+                    "Review the diagnostic output before retrying.", title="Smart QA")

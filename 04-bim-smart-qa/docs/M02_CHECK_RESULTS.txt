@@ -1,0 +1,65 @@
+Compiled 6 source files with 2.7.12.0
+Fixture runtime: 2.7.12 (2.7.12.1000)
+[.NETFramework,Version=v4.8 on .NET Framework 4.8.10009.0 (64-bit)]
+PASS: missing document
+PASS: invalid document
+PASS: family document
+PASS: linked document
+PASS: 64-bit ID preservation
+PASS: mixed inventory completes
+PASS: localized category identity, counts and accessible group members
+PASS: window support
+PASS: unsupported model categories remain visible
+PASS: types, annotations, view-specific, containers and invalid categories excluded
+PASS: complete discovery counters reconcile
+PASS: collector disposed
+PASS: empty project has no invented rows
+PASS: failed read recorded; remaining elements scanned
+PASS: iterator failure preserves explicit partial state and disposes collector
+PASS: scan cancellation
+PASS: diagnostics bounded without hiding error count
+PASS: UI exposes only supported choices
+PASS: two-category confirmation
+PASS: model HTML is escaped
+PASS: UI exposes only supported choices
+PASS: single-category confirmation
+PASS: UI exposes only supported choices
+PASS: empty selection exits
+PASS: unsupported-only project does not open selector
+PASS: incomplete inventory cannot be selected
+M01 fixture checks passed. No Revit integration was executed.
+PASS: valid instance passes seven applicable rules
+PASS: length conversion and type source
+PASS: one type lookup for repeated instances
+PASS: Unicode, whitespace and leading-zero normalization
+PASS: empty Marks fail identity and skip duplicates in both categories
+PASS: same-category duplicates found without cross-category false positives
+PASS: related duplicate IDs retained
+PASS: one door and window with same Mark are unique within category
+PASS: incomplete Mark index retains observed duplicates and never falsely passes uniqueness
+PASS: missing Mark is REVIEW rather than invented empty value
+PASS: explicit length read state: WRONG_STORAGE
+PASS: explicit length read state: WRONG_SPEC
+PASS: explicit length read state: EMPTY
+PASS: explicit length read state: READ_ERROR
+PASS: explicit length read state: READ_ERROR
+PASS: explicit length read state: READ_ERROR
+PASS: missing type dimension falls back to instance
+PASS: zero type dimension is not hidden by positive instance fallback
+PASS: negative finite dimension fails positivity
+PASS: wrong spec is not masked by instance fallback
+PASS: unavailable width produces REVIEW and dependent SKIPPED
+PASS: non-finite dimension never becomes PASS
+PASS: invalid/unresolved/lookup-error type: FAIL
+PASS: invalid/unresolved/lookup-error type: FAIL
+PASS: invalid/unresolved/lookup-error type: NOT_EVALUATED
+PASS: native category filtering limits extraction
+PASS: scope discrepancy keeps pending checks and uncertain uniqueness
+PASS: planned evaluations reconcile with status counters and pending work
+PASS: category iteration failure marks incomplete
+PASS: extraction cancellation
+PASS: rule evaluation cancellation
+PASS: rule exception isolated; remaining evaluations continue
+PASS: button flow connects inventory, selection, confirmation, extraction and rules
+PASS: M02 output escapes model-sourced text
+M02 fixture checks passed: 34 checks. No live Revit integration was executed.
