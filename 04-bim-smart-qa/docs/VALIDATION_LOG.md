@@ -147,6 +147,18 @@ Revit 2024.3 showed all four profile choices. The Default run completed for 16 d
 
 Project evidence is now included in Git at the user's request. Earlier exclusions described in this log were superseded. The prior M02 through M04 screenshots and the M03 and M04 CSV exports are eligible for tracking alongside this evidence. Original screenshots are preserved, including the account label shown by pyRevit in some images.
 
+## M06 — Portfolio handoff and verification
+
+| Check | Evidence and status |
+|---|---|
+| REL-01 | Revit 2024.3 and pyRevit 7.1 sample-model workflow demonstrated through M05. Fresh registration on a separate installation and live alternate profiles remain pending. |
+| REL-02 | Existing buttons are visible in the supplied Revit screenshots. Their full workflows were outside this project’s validation. |
+| REL-03 | README, agent guide and handoff describe current implementation. The IronPython suite passed and 43 relative documentation links resolved locally. |
+| REL-04 | Scope reviewed against code/evidence baseline `da0f285`. The sample RVT remains ignored. Selected sample exports and original screenshots are tracked with the maintainer's approval. |
+| REL-05 | The maintainer requested the documentation closeout and approved keeping the account label visible. The M06 commit and public release are handled separately by the maintainer. |
+
+See the [technical handoff](HANDOFF.md) for module responsibilities and release history. Earlier phase notes reflect knowledge at the time of each check. M06 adds documentation and does not establish new live Revit or Excel behavior.
+
 ## Template for subsequent evidence
 
 - Date / tester:

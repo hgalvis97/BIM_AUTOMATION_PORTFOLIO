@@ -47,3 +47,9 @@ M00 approved and branch creation authorized by the user on 2026-11-29. No M01 Re
 - Added named profiles, per-run rule selection, validated JSON profiles and an example file.
 - Added an optional required instance Comments rule for configurable categories.
 - Report the active profile, version and rule applicability.
+
+### M06 portfolio handoff
+
+- Documented installation, the current rule and export behavior, and the verified Revit workflow.
+- Added scoped agent instructions, a code map and data contracts for maintainers.
+- Cross-linked the committed evidence and recorded pending live checks and publication status.

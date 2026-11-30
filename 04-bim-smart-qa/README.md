@@ -2,7 +2,9 @@
 
 Configurable model quality checks for Autodesk Revit.
 
-**Status:** M05 profile picker and Default audit verified in Revit. Alternative profiles have passed local checks and await Revit validation.
+**Status:** Portfolio prototype. The sample-model workflow from discovery to Revit navigation and CSV export has been demonstrated. M06 documentation is ready for review. The verification table below records the remaining live checks.
+
+![Smart QA Default audit results in Revit](screenshots/m05-default-audit-results.png)
 
 Project 04 extends the door QA concept of Project 01 into a read-only, category-aware auditor. The button inventories host model categories, runs rules for the selected categories, and produces navigable findings and an optional CSV.
 
@@ -14,6 +16,7 @@ M02 provides category rules. M03 covers reporting and CSV, M04 robustness, M05 r
 
 ## Documentation
 
+- [Agent instructions](AGENTS.md) and [technical handoff](docs/HANDOFF.md) for maintaining the extension.
 - [Master guide](docs/MASTER_GUIDE.md): original supplied specification, preserved unchanged.
 - [Shared context snapshot](docs/SHARED_CONTEXT_SNAPSHOT.md): historical v2.0 reference; current repository evidence takes precedence for implementation status.
 - [Preflight](docs/PREFLIGHT.md): observed environment, pending prerequisites and next steps.
@@ -21,7 +24,7 @@ M02 provides category rules. M03 covers reporting and CSV, M04 robustness, M05 r
 - [Validation log](docs/VALIDATION_LOG.md): actual evidence and pending tests.
 - [Decisions](docs/DECISIONS.md) and [changelog](CHANGELOG.md).
 
-## Planned environment
+## Supported environment
 
 Windows, Revit 2024.3 and pyRevit 7.1. The user confirmed the selected IronPython 2 (2712) engine by screenshot. The installed engine assemblies execute the fixtures as IronPython 2.7.12 on .NET Framework 4.8; this is not live button integration evidence. No external Python dependencies are required.
 
@@ -31,11 +34,11 @@ Windows, Revit 2024.3 and pyRevit 7.1. The user confirmed the selected IronPytho
 |---|---|---|
 | M00 | Repository and environment preflight | APPROVED by user, 2026-11-29 |
 | M01 | Model discovery and category selection | Demonstrated; user authorized progression, remaining test gaps recorded |
-| M02 | Rule engine for five categories | IMPLEMENTED; Revit validation pending |
+| M02 | Rule engine for five categories | Duplicate Marks demonstrated for doors and windows. Roof area observed. See validation log for remaining rule checks |
 | M03 | Interactive report and CSV export | Revit navigation and CSV contents verified. Excel import pending |
 | M04 | Safety and edge cases | Timings and repeat findings verified. Live cancellation pending |
 | M05 | Configurable rules | Profile picker and Default verified in Revit. Alternative profiles pending in Revit |
-| M06 | Portfolio release | NOT STARTED |
+| M06 | Portfolio release | Documentation prepared. Clean installation check and publication pending |
 
 ## Current structure
 
@@ -66,7 +69,7 @@ Actual M01 Revit evidence: extension/button loaded, category inventory shown wit
 
 M02 reads instance Mark, resolves type and caches type data, and reads category-specific built-in Width/Height with length-spec checks and millimeter conversion. Absent or empty type dimensions allow instance fallback. Zero, negative, wrong-storage/spec and read-error values are retained as distinct conditions.
 
-## Initial rules (M02)
+## Audit rules
 
 Doors and Windows use the seven `ID` and `DIM` rules below. Walls use `ID-003`, `DIM-005` and `DIM-006`. Floors and Roofs use `ID-003`, `AREA-001` and `AREA-002`.
 
@@ -83,15 +86,16 @@ Doors and Windows use the seven `ID` and `DIM` rules below. Walls use `ID-003`, 
 | DIM-006 | Wall length greater than zero | Non-positive: FAIL/ERROR; unavailable: SKIPPED |
 | AREA-001 | Floor or roof computed area available in m² | Unavailable: NOT_EVALUATED/REVIEW |
 | AREA-002 | Floor or roof computed area greater than zero | Non-positive: FAIL/ERROR; unavailable: SKIPPED |
+| TXT-001 | Non-empty instance Comments for categories opted in via JSON | Empty: FAIL/ERROR; unavailable: NOT_EVALUATED/REVIEW |
 
 Duplicate comparison trims surrounding whitespace and applies Unicode uppercase while preserving interior spaces, punctuation and leading zeros. Doors and Windows never share a duplicate domain. If some category Marks or instances could not be read, observed duplicates remain findings, but apparently unique Marks are not passed as unique. Dimension rules assess parameter data rather than geometry or building-code compliance.
 
-The local test copy is `sample-models/smart-qa-test.rvt` and is excluded by the repository's existing `*.rvt` rule. It was copied from Project 01's local Autodesk sample. The user screenshot shows a project with that name open. Baseline category counts remain unverified. Keep the source sample unchanged.
+The development runs used `sample-models/smart-qa-test.rvt`, a separate copy of the Autodesk sample project `racbasicsampleproject.rvt`. Git excludes Revit model files. To reproduce a run, open a local copy of the Autodesk sample or another host project with supported instances. The stored IDs and counts refer to the recorded sample runs.
 
-## Installation and M01 use
+## Installation and use
 
-1. Open the dedicated test project in Revit 2024.
-2. In pyRevit settings, add `04-bim-smart-qa/src/` from this checkout to the custom extension directories. Preserve the three existing project paths. Register the `src` folder, not the repository root or the button folder.
+1. Clone or download the repository. Launch Revit 2024.3 with pyRevit 7.1 attached and the IronPython 2 engine selected. Open a host project.
+2. In pyRevit settings, add the absolute path to `04-bim-smart-qa/src/` to **Custom Extension Directories**. Leave any existing entries in place.
 3. Save settings and reload pyRevit.
 4. Open **VDC > Quality Control > Smart QA** (coffee-cup icon).
 5. Read the inventory. Auditable categories show `Supported`.
@@ -114,7 +118,7 @@ Git tracks the selected sample-model evidence under `evidence/exports/` and `scr
 
 Copy [the example profile](profiles/door-comments.example.json) to a local directory and edit it as needed. Set `schema_version` to `1`, choose a `name`, list base rule IDs in `rules`, and list categories in optional `required_comments`. The allowlisted Comments parameter uses Revit's built-in instance ID and generates `TXT-001`. Blank text produces an error and unavailable text produces a review finding. Choose Rules adds missing availability prerequisites and lists them at confirmation. JSON profiles require prerequisites in the file. Available pairs are `DIM-001`/`DIM-002`, `DIM-003`/`DIM-004`, `DIM-005`/`DIM-006` and `AREA-001`/`AREA-002`. The report lists the profile and active rules. CSV v1 records its name in `ProfileName`.
 
-Existing installations can use pyRevit Reload. [M03 validation steps](docs/TEST_PLAN.md#m03-manual-validation)
+For updates to an existing installation, use **Reload** in pyRevit. See the [manual validation steps](docs/TEST_PLAN.md).
 
 The [CSV v1 schema](docs/MASTER_GUIDE.md#72-csv-schema-v1) uses comma separation, UTF-8 with BOM and one row per finding. Units include `mm` for length and `m2` for area. In Excel, import via **Data > From Text/CSV** and set ID and Mark value columns to **Text** to preserve long IDs and leading zeros. The writer prefixes spreadsheet formula-like text with an apostrophe and requires confirmation before replacing an existing file.
 
@@ -126,12 +130,20 @@ Run from the repository root in Windows PowerShell:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\04-bim-smart-qa\tests\run_ironpython_checks.ps1
 ```
 
-The runner loads the installed pyRevit IronPython 2 engine. Override `-EngineDirectory` if the installation uses a different location. The local suite covers discovery, rules, report link formatting and CSV writes. The user demonstrated duplicate Mark detection in Revit. Live M03 navigation and Excel import remain pending.
+The runner loads the installed pyRevit IronPython 2 engine. Override `-EngineDirectory` if the installation uses a different location. The local suite covers discovery, rules, coverage and cancellation behavior, report link formatting, CSV writes and profile validation. Live behavior is documented separately below.
 
-## Planned boundaries
+## Verified workflow and limitations
+
+| Scenarios | Evidence |
+|---|---|
+| Discovery and selection | [Revit multi-category selection](screenshots/03-multi-category-selection.png) |
+| Duplicate Mark findings and element navigation | [Revit finding and highlighted window](screenshots/local/m03-element-navigation.png) and [four exported findings](evidence/exports/m03-audit-findings-doors-windows.csv) |
+| Repeat run | [Revit summary](screenshots/local/m04-audit-results.png) and [matching ordered findings](evidence/exports/m04-repeat-findings-doors-windows.csv) |
+| Profile picker and Default | [Profile picker](screenshots/m05-profile-picker.png), [completed Revit audit](screenshots/m05-default-audit-results.png) and [two exported findings](evidence/exports/m05-default-findings-doors-floors.csv) |
+| Alternate profiles, cancellation, Excel | Rule selection and profile schema checks passed locally. Alternate profile runs, JSON loading, cancellation and Excel import await live checks. |
 
 - Category selection within the host project document.
 - No transactions, model edits, automatic fixes, linked-model audits or external services.
 - Findings and evaluation coverage remain distinct; unavailable data must not become a false PASS.
 - Incomplete audits with findings require confirmation before export. The CSV flags the execution status on every finding row.
-- Gates require evidence and user approval before the next milestone. The user authorized a local Project 04 implementation/documentation commit; this does not approve M02 as verified in Revit or authorize push/merge.
+- Future work includes profiling larger models, support for linked models and rule packs for inventory-only categories.
