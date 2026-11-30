@@ -114,7 +114,7 @@ class Collector(object):
 
 builtins = Object(ALL_MODEL_MARK="Mark", SYMBOL_FAMILY_NAME_PARAM="Family", SYMBOL_NAME_PARAM="Type",
                   DOOR_WIDTH="DoorWidth", DOOR_HEIGHT="DoorHeight", WINDOW_WIDTH="WindowWidth", WINDOW_HEIGHT="WindowHeight",
-                  CURVE_ELEM_LENGTH="Length", HOST_AREA_COMPUTED="Area")
+                  CURVE_ELEM_LENGTH="Length", HOST_AREA_COMPUTED="Area", ALL_MODEL_INSTANCE_COMMENTS="Comments")
 db = Object(ElementId=ElementId, ElementType=ElementType, BuiltInParameter=builtins,
             BuiltInCategory=Object(OST_Doors=DOORS, OST_Windows=WINDOWS,
                                    OST_Walls=WALLS, OST_Floors=FLOORS, OST_Roofs=ROOFS),
@@ -314,7 +314,8 @@ model = Document([instance(1, ""), instance(2, category=WINDOWS),
                   Element(4, FLOORS, {"Area": length(0, spec="Area")}),
                   Element(5, ROOFS)], {100: type_element()})
 pyrevit.revit = Object(doc=model)
-pyrevit.forms = Object(ProgressBar=Progress, SelectFromList=Object(show=lambda choices, **kwargs: choices),
+pyrevit.forms = Object(ProgressBar=Progress,
+                       SelectFromList=Object(show=lambda choices, **kwargs: choices if kwargs.get('multiselect') else choices[0]),
                        alert=lambda *args, **kwargs: True)
 pyrevit.coreutils = Object(reverse_html=lambda value: value.replace('&clt;', '<').replace('&cgt;', '>'))
 pyrevit.script = Object(get_output=lambda: output)
@@ -391,3 +392,50 @@ batch = extract_categories(model, [selected(count=2)])
 check(batch['category_complete'][DOORS] and batch['actual_counts'][DOORS] == 2,
       'detailed extraction applies discovery scope even if the collector returns an excluded instance')
 check(any('Processing time:' in text for text in output.text), 'report records processing time')
+
+from smartqa.profiles import DEFAULT_IDS, IDENTITY_IDS, build_profile, parse_profile
+
+model = Document([instance(1, 'DUP'), instance(2, 'DUP')], {100: type_element()})
+selection = [selected(count=2)]
+records = extract_categories(model, selection)['records']
+for name, rule_ids, expected in (('Default', DEFAULT_IDS, 14), ('Identity Only', IDENTITY_IDS, 6),
+                                  ('Choose Rules', ('ID-001', 'ID-003'), 4)):
+    profile = build_profile(name, rule_ids, ['Doors'])
+    result = run_audit(records, profile['rules'], {'selected_categories': selection, 'profile_name': name})
+    check(result['metrics']['planned'] == expected and result['profile_name'] == name,
+          'profile changes evaluation denominator and retains its name: ' + name)
+    if name == 'Choose Rules':
+        check(not result['findings'] and not states(result, 'ID-002'), 'disabled Duplicate Mark is not evaluated')
+
+profile = build_profile('Choose Rules', ['AREA-002'], ['Floors'], add_dependencies=True)
+check(profile['added_dependencies'] == ['AREA-001'] and len(profile['rules']) == 2,
+      'interactive profile supplies required availability rule')
+
+def expect_invalid(data):
+    try:
+        parse_profile(data, ['Doors'])
+    except ValueError:
+        return True
+    return False
+
+
+base = {'schema_version': 1, 'name': 'Door Comments', 'rules': ['ID-003'],
+        'required_comments': ['Doors']}
+check(all(expect_invalid(data) for data in (
+    dict(base, schema_version=2), dict(base, rules=['TYPO']),
+    dict(base, rules=['ID-003', 'ID-003']), dict(base, rules=['DIM-002']),
+    dict(base, required_comments=['Furniture']), dict(base, required_comments=['Doors', 'Doors']),
+    dict(base, guid='unsupported'), dict(base, rules=[], required_comments=[]))),
+      'custom profiles reject unknown IDs, duplicates, missing dependencies and unsupported fields')
+model.elements[0].parameters['Comments'] = Parameter(' ')
+profile = parse_profile(base, ['Doors'])
+batch = extract_categories(model, selection, comments_categories=profile['comments_categories'])
+result = run_audit(batch['records'], profile['rules'], {'selected_categories': selection})
+check(states(result, 'TXT-001') == ['FAIL', 'NOT_EVALUATED'],
+      'required instance Comments distinguishes blank and unavailable values')
+model.elements[0].parameters['Comments'] = Parameter('Checked')
+model.elements[1].parameters['Comments'] = length(5)
+batch = extract_categories(model, selection, comments_categories=profile['comments_categories'])
+result = run_audit(batch['records'], profile['rules'], {'selected_categories': selection})
+check(states(result, 'TXT-001') == ['PASS', 'NOT_EVALUATED'],
+      'required instance Comments passes text and reviews a storage mismatch')

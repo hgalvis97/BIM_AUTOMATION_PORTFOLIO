@@ -9,6 +9,7 @@ from System.Diagnostics import Stopwatch
 from smartqa.model_scanner import document_problem, scan_model
 from smartqa.element_extractor import extract_categories
 from smartqa.qa_rules import get_rules
+from smartqa.profiles import DEFAULT_IDS, IDENTITY_IDS, build_profile, load_profile
 from smartqa.rule_engine import run_audit
 from smartqa.csv_exporter import write_findings
 
@@ -98,13 +99,54 @@ def offer_export(output, result):
         return
 
 
+def choose_profile(selected_rows):
+    categories = [row['category_name'] for row in selected_rows]
+    choice = forms.SelectFromList.show(['Default', 'Identity Only', 'Choose Rules', 'Load JSON Profile'],
+                                       title='Smart QA - Rule Profile', button_name='Continue')
+    if not choice:
+        return None
+    try:
+        if choice == 'Default':
+            return build_profile(choice, DEFAULT_IDS, categories)
+        if choice == 'Identity Only':
+            return build_profile(choice, IDENTITY_IDS, categories)
+        if choice == 'Choose Rules':
+            labels = ['{} | {}'.format(rule['rule_id'], rule['name']) for rule in get_rules()
+                      if set(categories).intersection(rule['supported_categories'])]
+            checked = forms.SelectFromList.show(
+                [forms.TemplateListItem(label, checked=True) for label in labels],
+                title='Smart QA - Choose Rules', button_name='Use Selected Rules', multiselect=True)
+            if checked is None:
+                return None
+            return build_profile(choice, [label.split(' | ', 1)[0] for label in checked],
+                                 categories, add_dependencies=True)
+        path = forms.pick_file(file_ext='json', title='Open Smart QA Profile')
+        return load_profile(path, categories) if path else None
+    except ValueError as error:
+        forms.alert(unicode(error), title='Smart QA - Invalid Profile')
+    except Exception as error:
+        script.get_logger().debug('Profile could not be loaded: %s', type(error).__name__)
+        forms.alert('The profile could not be read. Choose a valid local UTF-8 JSON file.',
+                    title='Smart QA - Invalid Profile')
+    return None
+
+
 def audit_selected(document, selected_rows, inventory, output, discovery_seconds):
+    profile = choose_profile(selected_rows)
+    if profile is None:
+        output.print_md('**Audit stopped before extraction.**')
+        return
+    rule_ids = [rule['rule_id'] for rule in profile['rules']]
     scope = ", ".join("{} ({})".format(row["category_name"], row["count"])
                       for row in selected_rows)
+    duplicate_policy = ('Duplicate Marks are checked within each category, ignoring case and surrounding whitespace.'
+                        if 'ID-002' in rule_ids else 'Duplicate Mark check is inactive for this run.')
+    prerequisites = ''
+    if profile['added_dependencies']:
+        prerequisites = '\nRequired availability checks added: ' + ', '.join(profile['added_dependencies'])
     if not forms.alert(
-            "Audit scope: {}\nHost project only. Rules vary by category.\n"
-            "Door and window Marks: duplicates checked within each category, ignoring "
-            "case and surrounding whitespace.\nRead-only audit.\nRun audit?".format(scope),
+            u"Audit scope: {}\nProfile: {}\nRules: {}{}\n{}\nRun audit?".format(
+                scope, profile['name'], ', '.join(rule_ids), prerequisites, duplicate_policy),
             title="Smart QA - Confirm Audit Scope", ok=False, yes=True, no=True):
         output.print_md("**Audit cancelled before extraction.**")
         return
@@ -114,7 +156,8 @@ def audit_selected(document, selected_rows, inventory, output, discovery_seconds
         def extraction_progress(processed):
             progress.update_progress(processed, max(processed, 1))
             return not progress.cancelled
-        batch = extract_categories(document, selected_rows, extraction_progress)
+        batch = extract_categories(document, selected_rows, extraction_progress,
+                                   comments_categories=profile['comments_categories'])
     extraction_seconds = audit_timer.Elapsed.TotalSeconds
     if batch["cancelled"]:
         output.print_md("## Audit Cancelled")
@@ -125,14 +168,15 @@ def audit_selected(document, selected_rows, inventory, output, discovery_seconds
                "technical_issues": batch["technical_issues"],
                "audit_id": str(Guid.NewGuid()),
                "audit_timestamp_utc": DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'"),
-               "model_name": unicode(document.Title)}
+               "model_name": unicode(document.Title),
+               "profile_name": profile['name'], "profile_version": profile['version']}
     with forms.ProgressBar(title="Evaluating QA rules: {value}/{max_value}",
                            cancellable=True, step=1) as progress:
         def evaluation_progress(processed, total):
             if processed % 10 == 0 or processed == total:
                 progress.update_progress(processed, max(total, 1))
             return not progress.cancelled
-        result = run_audit(batch["records"], get_rules(), context, evaluation_progress)
+        result = run_audit(batch["records"], profile['rules'], context, evaluation_progress)
         progress.update_progress(result["metrics"]["executed"], max(result["metrics"]["planned"], 1))
         evaluation_cancelled = progress.cancelled
     if result["audit_status"] == "CANCELLED" or evaluation_cancelled:
@@ -143,8 +187,14 @@ def audit_selected(document, selected_rows, inventory, output, discovery_seconds
     output.print_md("## Audit Results")
     output.print_md("**Processing time:** {:.2f} s discovery | {:.2f} s extraction | {:.2f} s rules.".format(
         discovery_seconds, extraction_seconds, audit_timer.Elapsed.TotalSeconds - extraction_seconds))
-    print_table(output, ["Audit ID", "UTC", "Status", "Rule set"], [[
-        result["audit_id"], result["audit_timestamp_utc"], result["audit_status"], result["rule_set_version"]]])
+    print_table(output, ["Audit ID", "UTC", "Status", "Rule set", "Profile", "Profile version"], [[
+        result["audit_id"], result["audit_timestamp_utc"], result["audit_status"], result["rule_set_version"],
+        result['profile_name'], result['profile_version']]])
+    print_table(output, ['Active rule', 'Name', 'Selected categories'], [
+        [rule['rule_id'], rule['name'], ', '.join(row['category_name'] for row in selected_rows
+                                                if row['category_name'] in rule['supported_categories'])]
+        for rule in profile['rules']
+    ])
     print_table(output, ["Metric", "Count"], [
         ["Scoped instances", metrics["scoped_elements"]],
         ["Extracted instances", metrics["extracted_elements"]],
@@ -186,7 +236,7 @@ def audit_selected(document, selected_rows, inventory, output, discovery_seconds
         return "{} [{} / {}]".format(
             read["value"] if read["value"] is not None else "", read["state"], read["source"])
     fields = [("Mark", "Mark"), ("Width", "Width (mm)"), ("Height", "Height (mm)"),
-              ("Length", "Length (mm)"), ("Area", "Area (m2)")]
+              ("Length", "Length (mm)"), ("Area", "Area (m2)"), ("Comments", "Comments")]
     active_fields = [(key, label) for key, label in fields
                      if any(key in record["parameters"] for record in batch["records"])]
     print_table(output, ["Category", "Element ID", "Type ID", "Type"] + [label for key, label in active_fields], [

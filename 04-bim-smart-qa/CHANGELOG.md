@@ -41,3 +41,9 @@ M00 approved and branch creation authorized by the user on 2026-11-29. No M01 Re
 - Show processing time and extraction status by category.
 - Preserve finding order across collector runs and honor cancellation at the end of evaluation.
 - Record local verification and the Revit checks for the updated audit flow.
+
+### M05 configurable rules
+
+- Added named profiles, per-run rule selection, validated JSON profiles and an example file.
+- Added an optional required instance Comments rule for configurable categories.
+- Report the active profile, version and rule applicability.

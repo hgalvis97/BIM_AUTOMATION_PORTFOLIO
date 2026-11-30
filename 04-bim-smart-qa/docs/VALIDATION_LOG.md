@@ -131,6 +131,22 @@ The screenshot shows a `COMPLETED` audit on Revit 2024.3 with 16 doors and 17 wi
 
 The CSV is archived locally as `evidence/exports/m04-repeat-findings-doors-windows.csv`. The original screenshot is at `screenshots/local/m04-audit-results.png`. Both folders are excluded from Git. Live cancellation during processing and cancellation in the save dialog remain unverified.
 
+## M05 — Audit profiles
+
+Added Default, Identity Only, interactive rule selection and local JSON profile loading. The optional `TXT-001` policy checks the Revit built-in instance Comments field for selected categories. Local IronPython fixtures passed checks for evaluation counts, disabled duplicates, rule prerequisites, schema validation and Comments read states. Live pyRevit dialogs and JSON file loading await Revit validation. The existing CSV schema continues to store the active profile name.
+
+### M05 Revit evidence, 2026-11-29 local time
+
+Revit 2024.3 showed all four profile choices. The Default run completed for 16 doors and 8 floors in `smart-qa-test`. The report shows profile version `1`, rule set `1.1` and the categories for each displayed rule. CSV audit ID `ea09ffdf-0c2b-49ed-a665-acc60ac15e78` matches the report. The CSV contains two `ID-002` warnings for door IDs `485679` and `505974`, both with Mark `207`. CSV scope and results are evidence for the Default run. Identity Only, Choose Rules and JSON loading remain pending in Revit.
+
+- [Profile picker](../screenshots/m05-profile-picker.png)
+- [Model category inventory](../screenshots/m05-model-category-inventory.png)
+- [Default scope confirmation](../screenshots/m05-default-audit-confirmation.png)
+- [Default audit results](../screenshots/m05-default-audit-results.png)
+- [Default findings CSV](../evidence/exports/m05-default-findings-doors-floors.csv)
+
+Project evidence is now included in Git at the user's request. Earlier exclusions described in this log were superseded. The prior M02 through M04 screenshots and the M03 and M04 CSV exports are eligible for tracking alongside this evidence. Original screenshots are preserved, including the account label shown by pyRevit in some images.
+
 ## Template for subsequent evidence
 
 - Date / tester:

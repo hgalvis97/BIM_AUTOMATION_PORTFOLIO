@@ -2,7 +2,7 @@
 
 Configurable model quality checks for Autodesk Revit.
 
-**Status:** M03 navigation and CSV contents verified. M04 timings and matching findings observed in Revit. Live cancellation remains pending.
+**Status:** M05 profile picker and Default audit verified in Revit. Alternative profiles have passed local checks and await Revit validation.
 
 Project 04 extends the door QA concept of Project 01 into a read-only, category-aware auditor. The button inventories host model categories, runs rules for the selected categories, and produces navigable findings and an optional CSV.
 
@@ -34,7 +34,7 @@ Windows, Revit 2024.3 and pyRevit 7.1. The user confirmed the selected IronPytho
 | M02 | Rule engine for five categories | IMPLEMENTED; Revit validation pending |
 | M03 | Interactive report and CSV export | Revit navigation and CSV contents verified. Excel import pending |
 | M04 | Safety and edge cases | Timings and repeat findings verified. Live cancellation pending |
-| M05 | Configurable rules | NOT STARTED |
+| M05 | Configurable rules | Profile picker and Default verified in Revit. Alternative profiles pending in Revit |
 | M06 | Portfolio release | NOT STARTED |
 
 ## Current structure
@@ -48,6 +48,7 @@ src/SmartQATools.extension/
     qa_rules.py
     rule_engine.py
     csv_exporter.py
+    profiles.py
   VDC.tab/Quality Control.panel/Smart QA.pushbutton/
     script.py
     icon.png
@@ -94,13 +95,24 @@ The local test copy is `sample-models/smart-qa-test.rvt` and is excluded by the 
 3. Save settings and reload pyRevit.
 4. Open **VDC > Quality Control > Smart QA** (coffee-cup icon).
 5. Read the inventory. Auditable categories show `Supported`.
-6. Select the categories to audit and click **Confirm Categories**. Read the scope and select **Yes** to run the audit.
+6. Select the categories, click **Confirm Categories**, then choose an audit profile. Review the active rules and select **Yes** to run the audit.
 7. In **Audit Results**, review counts and severity totals. In **Findings**, click an element ID to select it, or the adjacent icon to show it. Keep the audited model active.
 8. Confirm **Export Findings** and choose a CSV destination. The report shows up to 500 findings. The export includes the full finding set.
 
 The M04 report shows processing time for discovery, extraction and rule evaluation. The category summary compares discovered and extracted counts. If the scope cannot be fully read, the report identifies it as incomplete. Cancellation during processing skips the normal report and export prompt.
 
-Use `evidence/exports/` for local CSVs that document test runs and `screenshots/` for images. Original screenshots that show account information belong in `screenshots/local/`. Git ignores both local evidence folders.
+Git tracks the selected sample-model evidence under `evidence/exports/` and `screenshots/`. Generated CSVs saved in `tests/` are temporary until selected and moved into the evidence folder. Some original screenshots show the pyRevit account label. Review these before publication.
+
+## Audit profiles
+
+| Option | Rules |
+|---|---|
+| Default | All applicable built-in rules |
+| Identity Only | Applicable Mark, duplicate Mark and valid type rules (`ID-001` through `ID-003`) |
+| Choose Rules | Select applicable built-in rules for this run. Uncheck `ID-002` to skip duplicate Mark checks. |
+| Load JSON Profile | Reuse a saved list of rule IDs and optionally require instance Comments by category. |
+
+Copy [the example profile](profiles/door-comments.example.json) to a local directory and edit it as needed. Set `schema_version` to `1`, choose a `name`, list base rule IDs in `rules`, and list categories in optional `required_comments`. The allowlisted Comments parameter uses Revit's built-in instance ID and generates `TXT-001`. Blank text produces an error and unavailable text produces a review finding. Choose Rules adds missing availability prerequisites and lists them at confirmation. JSON profiles require prerequisites in the file. Available pairs are `DIM-001`/`DIM-002`, `DIM-003`/`DIM-004`, `DIM-005`/`DIM-006` and `AREA-001`/`AREA-002`. The report lists the profile and active rules. CSV v1 records its name in `ProfileName`.
 
 Existing installations can use pyRevit Reload. [M03 validation steps](docs/TEST_PLAN.md#m03-manual-validation)
 

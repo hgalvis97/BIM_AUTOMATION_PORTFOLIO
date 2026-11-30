@@ -37,7 +37,8 @@ def run_audit(records, rules, context, progress_callback=None):
     result = dict((key, context.get(key)) for key in
                   ("audit_id", "audit_timestamp_utc", "model_name", "inventory"))
     result.update({"scope": "HOST_SELECTED_CATEGORIES", "rule_set_version": RULE_SET_VERSION,
-                   "profile_name": "Default", "selected_categories": selected,
+                   "profile_name": context.get("profile_name", "Default"),
+                   "profile_version": context.get("profile_version", "1"), "selected_categories": selected,
                    "enabled_rule_ids": [r["rule_id"] for r in rules],
                    "audit_status": "COMPLETED" if all(complete.values()) else "INCOMPLETE",
                    "evaluations": [], "findings": [],

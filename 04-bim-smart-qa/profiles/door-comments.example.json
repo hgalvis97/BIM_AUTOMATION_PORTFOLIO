@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "name": "Door Comments",
+  "rules": ["ID-003"],
+  "required_comments": ["Doors"]
+}

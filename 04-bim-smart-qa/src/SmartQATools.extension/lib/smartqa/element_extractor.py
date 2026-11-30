@@ -75,7 +75,7 @@ def resolve_type(document, element, type_cache):
         return {"type_id": None, "state": "READ_ERROR", "detail": type(error).__name__}
 
 
-def extract_element(document, element, type_cache):
+def extract_element(document, element, type_cache, comments_categories=()):
     category_key = id_value(element.Category.Id)
     category_name = supported_categories()[category_key]
     type_data = resolve_type(document, element, type_cache)
@@ -118,6 +118,9 @@ def extract_element(document, element, type_cache):
                 DB.BuiltInParameter, prefix + "_" + logical.upper()), "INSTANCE", length=True))
             value["type_attempt"] = type_read
         record["parameters"][logical.title()] = value
+    if category_name in comments_categories:
+        record["parameters"]["Comments"] = read_parameter(
+            element, DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS, "INSTANCE")
     if record["type_state"] == "READ_ERROR":
         record["extraction_errors"].append("Type: " + record["type_detail"])
     for name, value in record["parameters"].items():
@@ -126,7 +129,7 @@ def extract_element(document, element, type_cache):
     return record
 
 
-def extract_categories(document, selected, progress_callback=None):
+def extract_categories(document, selected, progress_callback=None, comments_categories=()):
     """Collect only selected built-in categories; cache type data per run."""
     records, issues, completeness = [], [], {}
     type_cache = {}
@@ -156,7 +159,7 @@ def extract_categories(document, selected, progress_callback=None):
                     category = inventory_category(element, excluded_types)
                     if category is None or id_value(category.Id) != key:
                         continue
-                    record = extract_element(document, element, type_cache)
+                    record = extract_element(document, element, type_cache, comments_categories)
                     records.append(record)
                     category_records.append(record)
                 except Exception as error:

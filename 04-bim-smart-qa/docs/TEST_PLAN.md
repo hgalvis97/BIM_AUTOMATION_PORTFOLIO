@@ -74,3 +74,10 @@ Reload pyRevit and open Smart QA in `smart-qa-test`. Select **Walls**, **Floors*
 3. With a finding present, accept export and then cancel the save dialog. Confirm the navigation report remains available. Optionally retry with an existing CSV open in another application and verify that a save failure allows choosing another path.
 
 The local fixtures cover incomplete extraction, unreadable values, controlled rule errors, stable ordering, and a cancellation received at the end of evaluation. Those fixtures do not establish live Revit behavior.
+
+## M05 manual validation
+
+1. Reload pyRevit and audit Doors and Windows in the same test model. Select **Default**, then repeat with **Identity Only**. With 33 instances, expect 231 and 99 planned evaluations respectively. The four seeded duplicate Mark warnings should appear in both runs if the same marks remain.
+2. Choose **Choose Rules**, uncheck `ID-002`, confirm the active rule list and run. Expect 198 planned evaluations for the same 33 instances and no `ID-002` findings. Clear the rules to check empty selection handling.
+3. Select Doors and use **Load JSON Profile** with `profiles/door-comments.example.json`. For 16 doors, expect 32 planned evaluations for `ID-003` and `TXT-001`. Compare one blank and one filled instance Comments value in the test copy. For an invalid profile test, copy the example and replace `ID-003` with `UNKNOWN`. Expect a profile error before extraction. The profile can be rerun on another model to check portability.
+4. Capture one **Rule Profile** or **Choose Rules** dialog and one **Audit Results** view showing the profile and active rules.
