@@ -20,6 +20,7 @@ class ElementId(object):
 
 ElementId.InvalidElementId = ElementId(-1)
 DOORS, WINDOWS = -2000023, -2000014
+WALLS, FLOORS, ROOFS = -2000011, -2000032, -2000035
 
 
 class Spec(object):
@@ -112,13 +113,16 @@ class Collector(object):
 
 
 builtins = Object(ALL_MODEL_MARK="Mark", SYMBOL_FAMILY_NAME_PARAM="Family", SYMBOL_NAME_PARAM="Type",
-                  DOOR_WIDTH="DoorWidth", DOOR_HEIGHT="DoorHeight", WINDOW_WIDTH="WindowWidth", WINDOW_HEIGHT="WindowHeight")
+                  DOOR_WIDTH="DoorWidth", DOOR_HEIGHT="DoorHeight", WINDOW_WIDTH="WindowWidth", WINDOW_HEIGHT="WindowHeight",
+                  CURVE_ELEM_LENGTH="Length", HOST_AREA_COMPUTED="Area")
 db = Object(ElementId=ElementId, ElementType=ElementType, BuiltInParameter=builtins,
-            BuiltInCategory=Object(OST_Doors=DOORS, OST_Windows=WINDOWS),
+            BuiltInCategory=Object(OST_Doors=DOORS, OST_Windows=WINDOWS,
+                                   OST_Walls=WALLS, OST_Floors=FLOORS, OST_Roofs=ROOFS),
             CategoryType=Object(Model="Model"), FilteredElementCollector=Collector,
             StorageType=Object(String="String", Double="Double"),
-            SpecTypeId=Object(Length=Spec("Length")), UnitTypeId=Object(Millimeters="mm"),
-            UnitUtils=Object(ConvertFromInternalUnits=lambda value, unit: value * 304.8))
+            SpecTypeId=Object(Length=Spec("Length"), Area=Spec("Area")),
+            UnitTypeId=Object(Millimeters="mm", SquareMeters="m2"),
+            UnitUtils=Object(ConvertFromInternalUnits=lambda value, unit: value * (304.8 if unit == "mm" else 0.09290304)))
 pyrevit = type(sys)("pyrevit")
 pyrevit.DB = db
 sys.modules["pyrevit"] = pyrevit
@@ -302,7 +306,10 @@ class Progress(object):
 
 
 output = Output()
-model = Document([instance(1, ""), instance(2, category=WINDOWS)], {100: type_element()})
+model = Document([instance(1, ""), instance(2, category=WINDOWS),
+                  Element(3, WALLS, {"Length": length(3)}),
+                  Element(4, FLOORS, {"Area": length(0, spec="Area")}),
+                  Element(5, ROOFS)], {100: type_element()})
 pyrevit.revit = Object(doc=model)
 pyrevit.forms = Object(ProgressBar=Progress, SelectFromList=Object(show=lambda choices, **kwargs: choices),
                        alert=lambda *args, **kwargs: True)
@@ -314,4 +321,16 @@ check(any("M02 - Initial QA Results" in t for t in output.text) and any("ID-001"
       "button flow connects inventory, selection, confirmation, extraction and rules")
 check(not any("<model>" in t for t in output.text) and any("&lt;model&gt;" in t for t in output.text),
       "M02 output escapes model-sourced text")
+selection = [{"category_key": key, "category_name": name, "count": 1}
+             for key, name in ((WALLS, "Walls"), (FLOORS, "Floors"), (ROOFS, "Roofs"))]
+batch = extract_categories(model, selection)
+result = audit(batch["records"], selection, category_complete=batch["category_complete"])
+check(result["metrics"]["planned"] == result["metrics"]["executed"] == 9
+      and not states(result, "ID-001") and not states(result, "ID-002"),
+      "three applicable checks per wall, floor and roof without opening Mark rules")
+check(set((f["element_id"], f["rule_id"], f["severity"], f["unit"]) for f in result["findings"])
+      == set([(4, "AREA-002", "ERROR", "m2"), (5, "AREA-001", "REVIEW", "")]),
+      "zero floor area fails while unavailable roof area is review")
+check(any("Length (mm)" in t and "Area (m2)" in t for t in output.text),
+      "mixed audit shows length and area columns")
 print("M02 fixture checks passed: {} checks. No live Revit integration was executed.".format(checks[0]))

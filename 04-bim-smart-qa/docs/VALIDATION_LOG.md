@@ -101,6 +101,14 @@ Master guide copy: SHA-256 equality checked against supplied file. No guide cont
 - User approval of M03: PENDING; M03 NOT STARTED.
 - Local implementation/documentation commit: explicitly authorized by user, distinct from approval of M02 runtime behavior. No publication or merge.
 
+## M02 — Category expansion, 2026-11-29
+
+The user requested more selectable model categories before further work. Walls now have type and length checks. Floors and Roofs have type and computed area checks. The original seven Door and Window checks remain in use. Rule set version is `1.1`.
+
+IronPython 2.7.12 compiled all six production modules. The discovery suite and 37 rule and integration-fixture checks passed, including mixed category selection, zero area, and unavailable area.
+
+The user ran Smart QA in `smart-qa-test` on Revit 2024.3. The output shows door dimensions and two roof instances with positive computed areas, approximately 173.14 m² and 70.79 m². The findings table shows no findings for the evaluated rules. The screenshot does not show coverage counters or wall and floor rows, so those checks remain pending. The original screenshot is kept in the ignored `screenshots/local/` folder because the output header contains an account label.
+
 ## Template for subsequent evidence
 
 - Date / tester:

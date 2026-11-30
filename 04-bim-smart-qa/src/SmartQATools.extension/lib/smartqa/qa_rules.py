@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """Pure category-aware rule definitions and evaluators. No Revit imports."""
 
-RULE_SET_VERSION = "1.0"
+RULE_SET_VERSION = "1.1"
+OPENINGS = ("Doors", "Windows")
+HOSTS = ("Walls", "Floors", "Roofs")
 
 
 def outcome(status, severity="", issue="", detail="", related_ids=None):
@@ -65,29 +67,35 @@ def dimension_positive(record, context, parameter):
         return outcome("SKIPPED", detail="Availability rule reports unreadable dimension.")
     if value["value"] <= 0:
         return outcome("FAIL", "ERROR", "Invalid " + parameter,
-                       parameter + " must be greater than zero millimeters.")
+                       parameter + " must be greater than zero.")
     return outcome("PASS")
 
 
 def get_rules():
     definitions = [
-        ("ID-001", "Missing Mark", "Mark", "ERROR", "Non-empty instance Mark", missing_mark),
-        ("ID-002", "Duplicate Mark", "Mark", "WARNING", "Unique normalized Mark within category", duplicate_mark),
-        ("ID-003", "Valid type", "", "ERROR", "Valid and resolvable type", valid_type),
+        ("ID-001", "Missing Mark", "Mark", "ERROR", "Non-empty instance Mark", missing_mark, OPENINGS),
+        ("ID-002", "Duplicate Mark", "Mark", "WARNING", "Unique normalized Mark within category", duplicate_mark, OPENINGS),
+        ("ID-003", "Valid type", "", "ERROR", "Valid and resolvable type", valid_type, OPENINGS + HOSTS),
     ]
-    for rule_id, parameter, positive in (("DIM-001", "Width", False),
-                                         ("DIM-002", "Width", True),
-                                         ("DIM-003", "Height", False),
-                                         ("DIM-004", "Height", True)):
+    for rule_id, parameter, positive, categories, unit in (
+            ("DIM-001", "Width", False, OPENINGS, "mm"),
+            ("DIM-002", "Width", True, OPENINGS, "mm"),
+            ("DIM-003", "Height", False, OPENINGS, "mm"),
+            ("DIM-004", "Height", True, OPENINGS, "mm"),
+            ("DIM-005", "Length", False, ("Walls",), "mm"),
+            ("DIM-006", "Length", True, ("Walls",), "mm"),
+            ("AREA-001", "Area", False, ("Floors", "Roofs"), "m2"),
+            ("AREA-002", "Area", True, ("Floors", "Roofs"), "m2")):
         evaluator = dimension_positive if positive else dimension_available
         # Bind defaults now, avoiding the late-binding loop-variable trap.
         def evaluate(record, context, parameter=parameter, evaluator=evaluator):
             return evaluator(record, context, parameter)
         definitions.append((rule_id, parameter + (" positive" if positive else " available"),
                             parameter, "ERROR" if positive else "REVIEW",
-                            parameter + (" > 0 mm" if positive else " is a readable finite length"), evaluate))
-    return [{"rule_id": rid, "name": name, "supported_categories": ("Doors", "Windows"),
+                            parameter + (" > 0 " + unit if positive else " is readable and finite"),
+                            evaluate, categories))
+    return [{"rule_id": rid, "name": name, "supported_categories": categories,
              "parameter_key": parameter, "default_severity": severity,
              "expected_condition": expected, "enabled_by_default": True,
              "scope": "HOST_CATEGORY", "evaluate": evaluate}
-            for rid, name, parameter, severity, expected, evaluate in definitions]
+            for rid, name, parameter, severity, expected, evaluate, categories in definitions]

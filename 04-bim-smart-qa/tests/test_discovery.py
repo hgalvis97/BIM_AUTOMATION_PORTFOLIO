@@ -82,7 +82,8 @@ class Collector(object):
 
 db = Object(ElementId=ElementId, ElementType=ElementType, Group=Group,
             RevitLinkInstance=RevitLinkInstance, ImportInstance=ImportInstance,
-            BuiltInCategory=Object(OST_Doors=-2000023, OST_Windows=-2000014),
+            BuiltInCategory=Object(OST_Doors=-2000023, OST_Windows=-2000014,
+                                   OST_Walls=-2000011, OST_Floors=-2000032, OST_Roofs=-2000035),
             CategoryType=Object(Model="Model"), FilteredElementCollector=Collector)
 pyrevit = type(sys)("pyrevit")
 pyrevit.DB = db
@@ -124,8 +125,8 @@ check(result["status"] == "COMPLETED", "mixed inventory completes")
 check(by_key[-2000023]["count"] == 2 and by_key[-2000023]["category_name"] == "Doors",
       "localized category identity, counts and accessible group members")
 check(by_key[-2000014]["count"] == 1 and by_key[-2000014]["supported"], "window support")
-check(not by_key[-2000011]["supported"] and not by_key[-99]["supported"],
-      "unsupported model categories remain visible")
+check(by_key[-2000011]["supported"] and not by_key[-99]["supported"],
+      "walls are auditable and unsupported model categories remain visible")
 check(sum(r["count"] for r in result["inventory"]) == 5,
       "types, annotations, view-specific, containers and invalid categories excluded")
 check(result["processed_count"] == result["excluded_count"] + 5,
@@ -190,7 +191,7 @@ class Selection(object):
 
 alerts = []
 output = Output()
-pyrevit.revit = Object(doc=doc([Element(), Element(-2000014), Element(-2000011)]))
+pyrevit.revit = Object(doc=doc([Element(), Element(-2000014), Element(-99)]))
 pyrevit.forms = Object(ProgressBar=Progress, SelectFromList=Selection,
                        alert=lambda text, **kwargs: alerts.append(text))
 pyrevit.script = Object(get_output=lambda: output)
@@ -210,10 +211,10 @@ output.text = []
 button["main"]()
 check(any("Selection cancelled or empty" in t for t in output.text)
       and not any("## Selected Categories" in t for t in output.text), "empty selection exits")
-pyrevit.revit.doc = doc([Element(-2000011)])
+pyrevit.revit.doc = doc([Element(-99)])
 Selection.shown = False
 button["main"]()
-check(not Selection.shown and "No supported categories found" in alerts[-1],
+check(not Selection.shown and "No auditable categories found" in alerts[-1],
       "unsupported-only project does not open selector")
 pyrevit.revit.doc = doc([BrokenElement(), Element()])
 Selection.shown = False

@@ -4,13 +4,13 @@ Configurable model quality checks for Autodesk Revit.
 
 **Status: M01 demonstrated in Revit; M02 implemented and locally tested, awaiting Revit validation.**
 
-Project 04 extends the door-only QA concept of Project 01 into an independent, category-aware auditor. The planned MVP discovers host-model categories, allows supported category selection, evaluates Doors and Windows, presents navigable findings, and exports CSV. Model access will be read-only.
+Project 04 extends the door QA concept of Project 01 into a read-only, category-aware auditor. The button inventories host model categories and runs the rules for the categories selected. Navigable findings and CSV export are planned for M03.
 
 ## Discovery versus audit coverage
 
-**Discovery inventories eligible categories across the host model. Audit rules currently cover Doors and Windows only.** Walls, Floors, Rooms, Furniture and other eligible categories remain visible as inventory data. They cannot be audited until category-specific rules are defined, implemented and tested. Discovery does not certify every model element. Types, view-specific objects, non-model categories and explicit container/internal classes are outside its declared scope.
+Discovery inventories eligible categories across the host model. Audit rules cover **Doors, Windows, Walls, Floors and Roofs** when present. Rooms, Furniture, Ceilings and other eligible categories appear in the inventory. Discovery excludes types, view-specific objects, non-model categories and explicit container/internal classes.
 
-The agreed order is: M02 initial rules for Doors/Windows, M03 reporting and CSV, M04 robustness, M05 bounded rule configuration, and M06 portfolio release. Additional category rule packs are a post-MVP enhancement requiring a separate applicability matrix and controlled validation; M05 configuration does not automatically make all discovered categories auditable.
+M02 provides category rules. M03 covers reporting and CSV, M04 robustness, M05 rule configuration, and M06 portfolio release.
 
 ## Documentation
 
@@ -31,7 +31,7 @@ Windows, Revit 2024.3 and pyRevit 7.1. The user confirmed the selected IronPytho
 |---|---|---|
 | M00 | Repository and environment preflight | APPROVED by user, 2026-11-29 |
 | M01 | Model discovery and category selection | Demonstrated; user authorized progression, remaining test gaps recorded |
-| M02 | Doors and Windows rule engine | IMPLEMENTED; 34 fixture checks pass; Revit validation pending |
+| M02 | Rule engine for five categories | IMPLEMENTED; Revit validation pending |
 | M03 | Interactive report and CSV export | NOT STARTED |
 | M04 | Safety and edge cases | NOT STARTED |
 | M05 | Configurable rules | NOT STARTED |
@@ -56,7 +56,7 @@ tests/
   test_rules.py
 ```
 
-The button validates the document, inventories model categories, displays counts and lets users confirm one or both of Doors and Windows when present. Unsupported categories appear only in the inventory. Discovery includes accessible group members and has no phase/design-option/view filter. Types, annotations, view-specific elements, links/imports, group/assembly containers and known datum/internal classes are excluded. Counts describe this declared scope, not every internal Revit object.
+The button validates the document, displays inventory counts and lets users select one or more auditable categories present in the model. Discovery includes accessible group members across phases, design options and views. It excludes types, annotations, view-specific elements, links/imports, group/assembly containers and known datum/internal classes.
 
 Model content is HTML-escaped. Cancellation does not produce a normal audit result. Incomplete discovery disables selection; incomplete detailed extraction produces an explicit INCOMPLETE audit with pending evaluations and uncertain duplicate coverage. Rule exceptions generate NOT_EVALUATED/REVIEW results and do not become PASS.
 
@@ -66,7 +66,7 @@ M02 reads instance Mark, resolves type and caches type data, and reads category-
 
 ## Initial rules (M02)
 
-Both supported categories use these seven rules; defaults are project policies rather than universal BIM standards.
+Doors and Windows use the seven `ID` and `DIM` rules below. Walls use `ID-003`, `DIM-005` and `DIM-006`. Floors and Roofs use `ID-003`, `AREA-001` and `AREA-002`.
 
 | Rule | Requirement | Result when unmet/unavailable |
 |---|---|---|
@@ -77,6 +77,10 @@ Both supported categories use these seven rules; defaults are project policies r
 | DIM-002 | Width greater than zero | Non-positive: FAIL/ERROR; unavailable: SKIPPED |
 | DIM-003 | Height available as finite length | Unavailable: NOT_EVALUATED/REVIEW |
 | DIM-004 | Height greater than zero | Non-positive: FAIL/ERROR; unavailable: SKIPPED |
+| DIM-005 | Wall length available in mm | Unavailable: NOT_EVALUATED/REVIEW |
+| DIM-006 | Wall length greater than zero | Non-positive: FAIL/ERROR; unavailable: SKIPPED |
+| AREA-001 | Floor or roof computed area available in m² | Unavailable: NOT_EVALUATED/REVIEW |
+| AREA-002 | Floor or roof computed area greater than zero | Non-positive: FAIL/ERROR; unavailable: SKIPPED |
 
 Duplicate comparison trims surrounding whitespace and applies Unicode uppercase while preserving interior spaces, punctuation and leading zeros. Doors and Windows never share a duplicate domain. If some category Marks or instances could not be read, observed duplicates remain findings, but apparently unique Marks are not passed as unique. Dimension rules assess parameter data rather than geometry or building-code compliance.
 
@@ -88,8 +92,8 @@ The local test copy is `sample-models/smart-qa-test.rvt` and is excluded by the 
 2. In pyRevit settings, add `04-bim-smart-qa/src/` from this checkout to the custom extension directories. Preserve the three existing project paths. Register the `src` folder, not the repository root or the button folder.
 3. Save settings and reload pyRevit.
 4. Open **VDC > Quality Control > Smart QA** (coffee-cup icon).
-5. Read the inventory. Doors/Windows show `Supported: 7 initial rules`; other rows say `Inventory only - no rules`.
-6. Select Doors and/or Windows and click **Confirm Categories**. Read the scope and duplicate policy; select **Yes** to run the audit or **No** to cancel before extraction.
+5. Read the inventory. Auditable categories show `Supported`.
+6. Select the categories to audit and click **Confirm Categories**. Read the scope and select **Yes** to run the audit.
 7. Review M02 execution status, planned/executed/pending evaluation counts, severity totals, extracted values with read states/sources, and finding IDs. Baseline and findings tables each show at most 500 rows with an explicit preview label when exceeded; full results are counted internally. This is interim validation output; navigation and CSV arrive in M03.
 
 Existing installations only require pyRevit Reload for this code update. Follow [M02 validation steps](docs/TEST_PLAN.md#m02-manual-validation) and supply real evidence before M03. No installed settings were automatically modified during development.
@@ -102,11 +106,11 @@ Run from the repository root in Windows PowerShell:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\04-bim-smart-qa\tests\run_ironpython_checks.ps1
 ```
 
-The process-only execution-policy option permits the local test runner; it does not persist a policy change. The runner loads the installed pyRevit IronPython 2 engine without installing anything. Override `-EngineDirectory` if the existing installation uses a different location. Six source files compile; M01 regression fixtures and 34 M02 extraction/rule/button-flow checks passed on 2026-11-29. DB/UI are doubles. M01 ribbon/forms were demonstrated by the user; M02 actual parameter identities, values, defects and coverage remain pending Revit validation.
+The runner loads the installed pyRevit IronPython 2 engine. Override `-EngineDirectory` if the installation uses a different location. Six source files compiled and 37 M02 checks passed with simulated DB and UI objects. The user demonstrated the M01 ribbon and selector in Revit. Live M02 validation remains pending.
 
 ## Planned boundaries
 
-- Host project document only; category selection, initially Doors and Windows.
+- Category selection within the host project document.
 - No transactions, model edits, automatic fixes, linked-model audits or external services.
 - Findings and evaluation coverage remain distinct; unavailable data must not become a false PASS.
 - CSV schema and file handling follow the master guide and remain unimplemented; HTML model text is already escaped.

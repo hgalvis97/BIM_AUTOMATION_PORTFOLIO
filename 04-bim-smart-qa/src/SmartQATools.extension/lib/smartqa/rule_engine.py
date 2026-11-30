@@ -24,7 +24,9 @@ def run_audit(records, rules, context, progress_callback=None):
     mark_complete = dict(complete)
     index = {}
     for record in records:
-        value = record["parameters"]["Mark"]
+        value = record["parameters"].get("Mark")
+        if value is None:
+            continue
         key = record["category_key"]
         if value["state"] == "VALUE":
             index.setdefault((key, normalize_mark(value["value"])), []).append(record["element_id"])
@@ -69,7 +71,8 @@ def run_audit(records, rules, context, progress_callback=None):
                                "category_name": record["category_name"], "rule_id": rule["rule_id"],
                                "parameter": rule["parameter_key"], "expected_condition": rule["expected_condition"],
                                "current_value": value.get("value"), "parameter_source": value.get("source", ""),
-                               "read_state": value.get("state", ""), "record": record})
+                               "read_state": value.get("state", ""), "unit": value.get("unit", ""),
+                               "record": record})
             result["evaluations"].append(evaluation)
             counts[evaluation["status"]] += 1
             evaluated_ids.add(record["element_id"])

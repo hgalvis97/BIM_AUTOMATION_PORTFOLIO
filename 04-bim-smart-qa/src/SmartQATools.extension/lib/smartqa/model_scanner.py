@@ -19,12 +19,19 @@ def id_value(element_id):
         return element_id.IntegerValue
 
 
+def audit_categories():
+    """Map stable category IDs to the collector enum and display name."""
+    return {id_value(DB.ElementId(category)): (category, name) for category, name in (
+        (DB.BuiltInCategory.OST_Doors, "Doors"),
+        (DB.BuiltInCategory.OST_Windows, "Windows"),
+        (DB.BuiltInCategory.OST_Walls, "Walls"),
+        (DB.BuiltInCategory.OST_Floors, "Floors"),
+        (DB.BuiltInCategory.OST_Roofs, "Roofs"),
+    )}
+
+
 def supported_categories():
-    """Use built-in category identity rather than localized display names."""
-    return {
-        id_value(DB.ElementId(DB.BuiltInCategory.OST_Doors)): "Doors",
-        id_value(DB.ElementId(DB.BuiltInCategory.OST_Windows)): "Windows",
-    }
+    return {key: entry[1] for key, entry in audit_categories().items()}
 
 
 def document_problem(document):

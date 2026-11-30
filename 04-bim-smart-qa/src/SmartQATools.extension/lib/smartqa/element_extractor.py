@@ -3,37 +3,44 @@
 
 import math
 from pyrevit import DB
-from smartqa.model_scanner import id_value, supported_categories
+from smartqa.model_scanner import audit_categories, id_value, supported_categories
 
 
 def reading(state, value=None, source="", detail=""):
     return {"state": state, "value": value, "source": source, "detail": detail}
 
 
-def read_parameter(element, parameter_id, source, length=False):
+def read_parameter(element, parameter_id, source, length=False, area=False):
     try:
         parameter = element.get_Parameter(parameter_id) if element is not None else None
         if parameter is None:
             return reading("MISSING", source=source, detail="Parameter not found.")
-        expected = DB.StorageType.Double if length else DB.StorageType.String
+        numeric = length or area
+        expected = DB.StorageType.Double if numeric else DB.StorageType.String
         if parameter.StorageType != expected:
             return reading("WRONG_STORAGE", source=source, detail="Unexpected storage type.")
-        if length and not parameter.Definition.GetDataType().Equals(DB.SpecTypeId.Length):
-            return reading("WRONG_SPEC", source=source, detail="Parameter is not a length.")
+        if numeric:
+            spec = DB.SpecTypeId.Area if area else DB.SpecTypeId.Length
+            if not parameter.Definition.GetDataType().Equals(spec):
+                return reading("WRONG_SPEC", source=source, detail="Unexpected measurement spec.")
         if not parameter.HasValue:
             return reading("EMPTY", source=source, detail="Parameter has no value.")
-        if length:
+        if numeric:
             value = parameter.AsDouble()
             if math.isnan(value) or math.isinf(value):
-                return reading("READ_ERROR", source=source, detail="Non-finite length.")
-            value = DB.UnitUtils.ConvertFromInternalUnits(value, DB.UnitTypeId.Millimeters)
+                return reading("READ_ERROR", source=source, detail="Non-finite measurement.")
+            unit = DB.UnitTypeId.SquareMeters if area else DB.UnitTypeId.Millimeters
+            value = DB.UnitUtils.ConvertFromInternalUnits(value, unit)
             if math.isnan(value) or math.isinf(value):
-                return reading("READ_ERROR", source=source, detail="Non-finite converted length.")
+                return reading("READ_ERROR", source=source, detail="Non-finite converted measurement.")
         else:
             value = parameter.AsString()
             if value is None or not unicode(value).strip():
                 return reading("EMPTY", value, source, "Text is empty or whitespace.")
-        return reading("VALUE", value, source)
+        result = reading("VALUE", value, source)
+        if numeric:
+            result["unit"] = "m2" if area else "mm"
+        return result
     except Exception as error:
         return reading("READ_ERROR", source=source, detail=type(error).__name__)
 
@@ -85,10 +92,20 @@ def extract_element(document, element, type_cache):
         record[logical] = name_read["value"] if name_read["state"] == "VALUE" else ""
         if name_read["state"] == "READ_ERROR":
             record["extraction_errors"].append(logical + ": " + name_read["detail"])
-    record["parameters"]["Mark"] = read_parameter(
-        element, DB.BuiltInParameter.ALL_MODEL_MARK, "INSTANCE")
-    prefix = "DOOR" if category_name == "Doors" else "WINDOW"
-    for logical in ("width", "height"):
+    if category_name in ("Doors", "Windows"):
+        record["parameters"]["Mark"] = read_parameter(
+            element, DB.BuiltInParameter.ALL_MODEL_MARK, "INSTANCE")
+        dimensions = ("width", "height")
+        prefix = "DOOR" if category_name == "Doors" else "WINDOW"
+    else:
+        dimensions = ()
+        if category_name == "Walls":
+            record["parameters"]["Length"] = read_parameter(
+                element, DB.BuiltInParameter.CURVE_ELEM_LENGTH, "INSTANCE", length=True)
+        else:
+            record["parameters"]["Area"] = read_parameter(
+                element, DB.BuiltInParameter.HOST_AREA_COMPUTED, "INSTANCE", area=True)
+    for logical in dimensions:
         value = type_data.get((category_name, logical), reading(
             "READ_ERROR" if type_data["state"] == "READ_ERROR" else "MISSING",
             source="TYPE", detail=type_data["detail"]))
@@ -114,13 +131,12 @@ def extract_categories(document, selected, progress_callback=None):
     type_cache = {}
     cancelled = False
     actual_counts = {}
-    mapping = supported_categories()
+    mapping = audit_categories()
     for row in selected:
         key = row["category_key"]
         if key not in mapping:
             raise ValueError("Unsupported audit category.")
-        builtin = (DB.BuiltInCategory.OST_Doors if mapping[key] == "Doors"
-                   else DB.BuiltInCategory.OST_Windows)
+        builtin, category_name = mapping[key]
         category_records = []
         collector = None
         complete = True
@@ -149,7 +165,7 @@ def extract_categories(document, selected, progress_callback=None):
         if len(category_records) != row["count"]:
             complete = False
             issues.append("{}: expected {} instances, extracted {}.".format(
-                mapping[key], row["count"], len(category_records)))
+                category_name, row["count"], len(category_records)))
         completeness[key] = complete
         if cancelled:
             break

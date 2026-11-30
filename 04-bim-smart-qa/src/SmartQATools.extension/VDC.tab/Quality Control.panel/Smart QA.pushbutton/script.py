@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Discover host model categories and run initial Doors/Windows QA rules."""
+"""Discover host model categories and audit supported instances."""
 
 from pyrevit import revit, forms, script
 from System import DateTime, Guid
@@ -12,7 +12,7 @@ from smartqa.rule_engine import run_audit
 
 
 __title__ = "Smart QA"
-__doc__ = "Inventory host model categories; audit Doors and Windows. Read-only."
+__doc__ = "Inventory host categories and audit doors, windows, walls, floors and roofs."
 __author__ = "BIM Automation Portfolio"
 __min_revit_ver__ = 2024
 
@@ -48,8 +48,8 @@ def audit_selected(document, selected_rows, inventory, output):
     scope = ", ".join("{} ({})".format(row["category_name"], row["count"])
                       for row in selected_rows)
     if not forms.alert(
-            "Audit scope: {}\nHost project only. Seven rules per instance.\n"
-            "Duplicate Marks: within each category across the host, ignoring "
+            "Audit scope: {}\nHost project only. Rules vary by category.\n"
+            "Door and window Marks: duplicates checked within each category, ignoring "
             "case and surrounding whitespace.\nNo model changes or CSV export.\nRun audit?".format(scope),
             title="Smart QA - Confirm Audit Scope", ok=False, yes=True, no=True):
         output.print_md("**Audit cancelled before extraction.**")
@@ -98,20 +98,26 @@ def audit_selected(document, selected_rows, inventory, output):
       + [[severity, metrics["severity_counts"][severity]] for severity in ("ERROR", "WARNING", "REVIEW")])
     output.print_md("### Extracted Values - Validation Baseline")
     def display_value(read):
+        if read is None:
+            return ""
         return "{} [{} / {}]".format(
             read["value"] if read["value"] is not None else "", read["state"], read["source"])
-    print_table(output, ["Category", "Element ID", "Type ID", "Type", "Mark", "Width (mm)", "Height (mm)"], [
+    fields = [("Mark", "Mark"), ("Width", "Width (mm)"), ("Height", "Height (mm)"),
+              ("Length", "Length (mm)"), ("Area", "Area (m2)")]
+    active_fields = [(key, label) for key, label in fields
+                     if any(key in record["parameters"] for record in batch["records"])]
+    print_table(output, ["Category", "Element ID", "Type ID", "Type"] + [label for key, label in active_fields], [
         [r["category_name"], r["element_id"], r["type_id"], r["type_name"],
-         display_value(r["parameters"]["Mark"]), display_value(r["parameters"]["Width"]),
-         display_value(r["parameters"]["Height"])] for r in batch["records"][:500]
+         ] + [display_value(r["parameters"].get(key)) for key, label in active_fields]
+        for r in batch["records"][:500]
     ])
     if len(batch["records"]) > 500:
         output.print_md("Showing first 500 of {} extracted instances.".format(len(batch["records"])))
     output.print_md("### Findings - Validation Preview")
-    print_table(output, ["Category", "Element ID", "Rule ID", "Parameter", "Current Value",
+    print_table(output, ["Category", "Element ID", "Rule ID", "Parameter", "Current Value", "Unit",
                          "Read State", "Status", "Severity", "Description"], [
         [f["category_name"], f["element_id"], f["rule_id"], f["parameter"],
-         f["current_value"] if f["current_value"] is not None else "", f["read_state"],
+         f["current_value"] if f["current_value"] is not None else "", f["unit"], f["read_state"],
          f["status"], f["severity"], f["description"]] for f in result["findings"][:500]
     ])
     if len(result["findings"]) > 500:
@@ -154,7 +160,7 @@ def main():
 
     output.print_md("# BIM Smart QA - Model Discovery")
     output.print_html("<p><b>Model:</b> {}</p>".format(html_text(document.Title)))
-    output.print_md("**Milestone:** M02 - host category inventory and initial Doors/Windows rules.")
+    output.print_md("**Milestone:** M02 - host category inventory and category-specific rules.")
     output.print_md(
         "**Scope:** Host project model instances; no view, phase, level or "
         "design-option filter. Group members are included when accessible; "
@@ -164,7 +170,7 @@ def main():
     output.print_md("## Model Category Inventory")
     print_table(output, ["Category", "Category ID", "Instances", "Audit Support"], [
         [row["category_name"], row["category_key"], row["count"],
-         "Supported: 7 initial rules" if row["supported"] else "Inventory only - no rules"]
+         "Supported" if row["supported"] else "Inventory only"]
         for row in result["inventory"]
     ])
     output.print_md(
@@ -186,16 +192,15 @@ def main():
     choices = [CategoryOption(row) for row in result["inventory"] if row["supported"]]
     if not choices:
         output.print_md("**No supported categories found.** No audit has run.")
-        forms.alert("No supported categories found. Doors and Windows are "
-                    "the initial supported selection categories.", title="Smart QA")
+        forms.alert("No auditable categories found. Supported categories: "
+                    "Doors, Windows, Walls, Floors and Roofs.", title="Smart QA")
         return
 
-    output.print_md("The inventory covers eligible host model categories. "
-                    "Only Doors and Windows have audit rules in this MVP. "
-                    "Other categories require their own rules in later development.")
+    output.print_md("**Audit rules:** Doors and Windows: Mark, type and dimensions. "
+                    "Walls: type and length. Floors and Roofs: type and area.")
     selected = forms.SelectFromList.show(
         choices, name_attr="name", multiselect=True,
-        title="Select categories to audit - Doors and Windows MVP",
+        title="Select categories to audit",
         button_name="Confirm Categories", width=520, height=400,
     )
     if not selected:

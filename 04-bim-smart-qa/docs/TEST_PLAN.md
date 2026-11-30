@@ -54,4 +54,8 @@ Before M03, supply the baseline and core Mark/dimension evidence for both catego
 
 ## Automated suite after M02
 
-The same runner now compiles six source files and runs M01 regression fixtures plus `test_rules.py`. Expected final line: `M02 fixture checks passed: 34 checks. No live Revit integration was executed.` Each suite uses a fresh IronPython engine and mock DB/UI. No external packages, Revit UI automation or model writes occur.
+The runner compiles six source files and runs the discovery fixtures and `test_rules.py`. The expanded suite reports 37 M02 checks. Each suite uses a fresh IronPython engine and simulated DB and UI objects.
+
+## Revit check for the added categories
+
+Reload pyRevit and open Smart QA in `smart-qa-test`. Select **Walls**, **Floors**, and **Roofs** where present. Confirm the run and capture the selector and results. Expect three planned checks per selected instance. Compare one wall length and one available floor or roof area to the Revit properties for the same element. Record unavailable measurements as `REVIEW`. A mixed run adds seven checks for each selected door or window.
