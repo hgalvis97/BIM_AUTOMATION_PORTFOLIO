@@ -3,7 +3,8 @@
 
 import math
 from pyrevit import DB
-from smartqa.model_scanner import audit_categories, id_value, supported_categories
+from smartqa.model_scanner import (audit_categories, excluded_element_types, id_value,
+                                  inventory_category, supported_categories)
 
 
 def reading(state, value=None, source="", detail=""):
@@ -132,6 +133,8 @@ def extract_categories(document, selected, progress_callback=None):
     cancelled = False
     actual_counts = {}
     mapping = audit_categories()
+    excluded_types = excluded_element_types()
+    examined = 0
     for row in selected:
         key = row["category_key"]
         if key not in mapping:
@@ -144,11 +147,15 @@ def extract_categories(document, selected, progress_callback=None):
             collector = (DB.FilteredElementCollector(document).OfCategory(builtin)
                          .WhereElementIsNotElementType().WhereElementIsViewIndependent())
             for element in collector:
-                if progress_callback and not progress_callback(len(records)):
+                if progress_callback and not progress_callback(examined):
                     cancelled = True
                     complete = False
                     break
+                examined += 1
                 try:
+                    category = inventory_category(element, excluded_types)
+                    if category is None or id_value(category.Id) != key:
+                        continue
                     record = extract_element(document, element, type_cache)
                     records.append(record)
                     category_records.append(record)
@@ -169,6 +176,8 @@ def extract_categories(document, selected, progress_callback=None):
         completeness[key] = complete
         if cancelled:
             break
+    if not cancelled and progress_callback:
+        cancelled = not progress_callback(examined)
     return {"records": records, "technical_issues": issues,
             "category_complete": completeness, "actual_counts": actual_counts,
             "cancelled": cancelled}

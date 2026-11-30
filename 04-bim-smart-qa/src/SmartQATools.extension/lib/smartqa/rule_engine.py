@@ -23,7 +23,8 @@ def run_audit(records, rules, context, progress_callback=None):
                      and expected[key] == actual[key]) for key in selected_keys)
     mark_complete = dict(complete)
     index = {}
-    for record in records:
+    ordered_records = sorted(records, key=lambda item: (item["category_key"], item["element_id"]))
+    for record in ordered_records:
         value = record["parameters"].get("Mark")
         if value is None:
             continue
@@ -49,7 +50,7 @@ def run_audit(records, rules, context, progress_callback=None):
     counts = dict((state, 0) for state in ("PASS", "FAIL", "NOT_EVALUATED", "SKIPPED"))
     evaluated_ids = set()
     cancelled = False
-    for record in sorted(records, key=lambda item: (item["category_key"], item["element_id"])):
+    for record in ordered_records:
         for issue in record["extraction_errors"]:
             result["technical_issues"].append("{}: {}".format(record["element_id"], issue))
         for rule in rules:
@@ -80,6 +81,8 @@ def run_audit(records, rules, context, progress_callback=None):
                 result["findings"].append(evaluation)
         if cancelled:
             break
+    if not cancelled and progress_callback:
+        cancelled = not progress_callback(len(result["evaluations"]), planned)
     if cancelled:
         result["audit_status"] = "CANCELLED"
     executed = len(result["evaluations"])

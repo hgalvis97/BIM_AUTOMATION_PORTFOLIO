@@ -3,6 +3,7 @@
 
 from pyrevit import revit, forms, script
 from System import DateTime, Guid
+from System.Diagnostics import Stopwatch
 
 # Resolve the extension-local package through pyRevit's extension lib path.
 from smartqa.model_scanner import document_problem, scan_model
@@ -97,7 +98,7 @@ def offer_export(output, result):
         return
 
 
-def audit_selected(document, selected_rows, inventory, output):
+def audit_selected(document, selected_rows, inventory, output, discovery_seconds):
     scope = ", ".join("{} ({})".format(row["category_name"], row["count"])
                       for row in selected_rows)
     if not forms.alert(
@@ -107,12 +108,14 @@ def audit_selected(document, selected_rows, inventory, output):
             title="Smart QA - Confirm Audit Scope", ok=False, yes=True, no=True):
         output.print_md("**Audit cancelled before extraction.**")
         return
+    audit_timer = Stopwatch.StartNew()
     with forms.ProgressBar(title="Reading selected category parameters...",
                            cancellable=True, indeterminate=True, step=10) as progress:
         def extraction_progress(processed):
             progress.update_progress(processed, max(processed, 1))
             return not progress.cancelled
         batch = extract_categories(document, selected_rows, extraction_progress)
+    extraction_seconds = audit_timer.Elapsed.TotalSeconds
     if batch["cancelled"]:
         output.print_md("## Audit Cancelled")
         output.print_md("Extraction stopped. No normal audit result or CSV was produced.")
@@ -124,17 +127,22 @@ def audit_selected(document, selected_rows, inventory, output):
                "audit_timestamp_utc": DateTime.UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'"),
                "model_name": unicode(document.Title)}
     with forms.ProgressBar(title="Evaluating QA rules: {value}/{max_value}",
-                           cancellable=True, step=10) as progress:
+                           cancellable=True, step=1) as progress:
         def evaluation_progress(processed, total):
-            progress.update_progress(processed, max(total, 1))
+            if processed % 10 == 0 or processed == total:
+                progress.update_progress(processed, max(total, 1))
             return not progress.cancelled
         result = run_audit(batch["records"], get_rules(), context, evaluation_progress)
-    if result["audit_status"] == "CANCELLED":
+        progress.update_progress(result["metrics"]["executed"], max(result["metrics"]["planned"], 1))
+        evaluation_cancelled = progress.cancelled
+    if result["audit_status"] == "CANCELLED" or evaluation_cancelled:
         output.print_md("## Audit Cancelled")
         output.print_md("Rule evaluation stopped. No normal audit result or CSV was produced.")
         return
     metrics = result["metrics"]
     output.print_md("## Audit Results")
+    output.print_md("**Processing time:** {:.2f} s discovery | {:.2f} s extraction | {:.2f} s rules.".format(
+        discovery_seconds, extraction_seconds, audit_timer.Elapsed.TotalSeconds - extraction_seconds))
     print_table(output, ["Audit ID", "UTC", "Status", "Rule set"], [[
         result["audit_id"], result["audit_timestamp_utc"], result["audit_status"], result["rule_set_version"]]])
     print_table(output, ["Metric", "Count"], [
@@ -149,6 +157,14 @@ def audit_selected(document, selected_rows, inventory, output):
     ] + [[state, metrics["evaluation_counts"][state]]
          for state in ("PASS", "FAIL", "NOT_EVALUATED", "SKIPPED")]
       + [[severity, metrics["severity_counts"][severity]] for severity in ("ERROR", "WARNING", "REVIEW")])
+    if result["audit_status"] == "INCOMPLETE":
+        output.print_md("### Incomplete audit")
+        output.print_md("The extracted scope differs from discovery or a category could not be fully read.")
+    print_table(output, ["Selected category", "Discovered", "Extracted", "Extraction status"], [
+        [row["category_name"], row["count"], batch["actual_counts"].get(row["category_key"], 0),
+         "Complete" if batch["category_complete"].get(row["category_key"]) else "Incomplete"]
+        for row in selected_rows
+    ])
     output.print_md("### Findings")
     output.print_md("Use the Element ID link to select an element or the adjacent icon to show it. "
                     "Keep the audited model active in Revit.")
@@ -199,6 +215,7 @@ def main():
 
     output = script.get_output()
     output.set_title("BIM Smart QA - Audit Report")
+    discovery_timer = Stopwatch.StartNew()
     with forms.ProgressBar(title="Discovering host model categories...",
                            cancellable=True, indeterminate=True) as progress:
         def update_progress(processed):
@@ -206,6 +223,7 @@ def main():
             return not progress.cancelled
 
         result = scan_model(document, update_progress)
+    discovery_seconds = discovery_timer.Elapsed.TotalSeconds
 
     if result["status"] == "CANCELLED":
         output.print_md("## Discovery Cancelled")
@@ -267,7 +285,8 @@ def main():
     ])
     output.print_md("**Selected instances:** {}".format(
         sum(option.record["count"] for option in selected)))
-    audit_selected(document, [option.record for option in selected], result["inventory"], output)
+    audit_selected(document, [option.record for option in selected], result["inventory"], output,
+                   discovery_seconds)
 
 
 if __name__ == "__main__":

@@ -373,3 +373,21 @@ try:
 finally:
     File.Delete(csv_path)
 print('M03 report and CSV fixture checks passed.')
+
+# M04: collector order and a cancellation on the last callback are observable.
+model = Document([instance(8, 'DUP'), instance(2, 'DUP'), instance(5, 'DUP')], {100: type_element()})
+selection = [selected(count=3)]
+batch = extract_categories(model, selection)
+records = batch['records']
+forward = audit(records, selection)
+backward = audit(list(reversed(records)), selection)
+check(forward['findings'] == backward['findings'] and forward['findings'][0]['related_element_ids'] == [5, 8],
+      'findings and related IDs are deterministic across collector orders')
+late = run_audit(records, get_rules(), {'selected_categories': selection}, lambda done, total: done < total)
+check(late['audit_status'] == 'CANCELLED' and late['metrics']['executed'] == 21,
+      'late cancellation suppresses a completed audit even after the last evaluation')
+model.elements[0].ViewSpecific = True
+batch = extract_categories(model, [selected(count=2)])
+check(batch['category_complete'][DOORS] and batch['actual_counts'][DOORS] == 2,
+      'detailed extraction applies discovery scope even if the collector returns an excluded instance')
+check(any('Processing time:' in text for text in output.text), 'report records processing time')

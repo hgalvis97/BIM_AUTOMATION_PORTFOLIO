@@ -66,3 +66,11 @@ Reload pyRevit and open Smart QA in `smart-qa-test`. Select **Walls**, **Floors*
 2. Save the findings CSV to a local folder outside the repository. Click an element ID in **Findings** and use the adjacent show icon. Confirm the element and Mark in Revit. Capture `m03-element-navigation.png`.
 3. In Excel, use **Data > From Text/CSV**, choose UTF-8 and comma, and import ID and Mark value fields as Text. Compare the `ElementId`, `RuleId` and row count against the report. With the same four findings, expect four data rows plus the header. Capture `m03-findings-csv.png`.
 4. Run the audit again and cancel the save dialog. Confirm the report stays available and no new file is created.
+
+## M04 manual validation
+
+1. In `smart-qa-test`, reload pyRevit and run Smart QA twice with the same selection. Compare counts, findings and order. Check that **Processing time** is shown and discovered and extracted counts agree for each complete category. Capture the summary.
+2. Run again and cancel the category selector. If a model scan runs long enough, also try cancelling during processing. Expect the command to end without offering CSV. If processing finishes too quickly, record that live mid-run cancellation was not exercised.
+3. With a finding present, accept export and then cancel the save dialog. Confirm the navigation report remains available. Optionally retry with an existing CSV open in another application and verify that a save failure allows choosing another path.
+
+The local fixtures cover incomplete extraction, unreadable values, controlled rule errors, stable ordering, and a cancellation received at the end of evaluation. Those fixtures do not establish live Revit behavior.

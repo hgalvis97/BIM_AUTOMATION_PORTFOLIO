@@ -119,7 +119,17 @@ The audit report includes native pyRevit element links and prompts for CSV expor
 
 ### Revit and CSV evidence
 
-The user demonstrated the show link for window `457479` in `smart-qa-test` on Revit 2024.3. The screenshot shows the highlighted window and all four `ID-002` warnings. The exported CSV was read back with PowerShell and contains four `COMPLETED` findings with matching IDs, Marks, and related IDs. The UTF-8 BOM was verified. Excel import and save cancellation remain unverified. The original screenshot is in the ignored `screenshots/local/` folder because the report header includes an account label. The generated CSV remains in `tests/` and is covered by the local export ignore pattern.
+The user demonstrated the show link for window `457479` in `smart-qa-test` on Revit 2024.3. The screenshot shows the highlighted window and all four `ID-002` warnings. The exported CSV was read back with PowerShell and contains four `COMPLETED` findings with matching IDs, Marks, and related IDs. The UTF-8 BOM was verified. Excel import and save cancellation remain unverified. The original screenshot is in the ignored `screenshots/local/` folder because the report header includes an account label. The generated CSV is archived locally as `evidence/exports/m03-audit-findings-doors-windows.csv`.
+
+## M04 — Audit resilience implementation
+
+Discovery and detailed extraction share element eligibility. The results show per-category reconciliation and elapsed time by phase. The engine reads findings and related IDs in deterministic order and checks for cancellation at completion before offering export. The local IronPython suite passed, including new checks for scope parity, collector ordering, late cancellation and the processing-time output. Timings and cancellation in Revit await user verification.
+
+### M04 Revit evidence, 2026-11-29 local time
+
+The screenshot shows a `COMPLETED` audit on Revit 2024.3 with 16 doors and 17 windows selected, 33 instances extracted, zero unprocessed instances and four findings. Discovery took 0.29 s, extraction 0.33 s and rule evaluation 3.62 s. The M03 and M04 CSV exports contain the same four findings in the same order. Every field matches apart from `AuditId` and `AuditTimestampUtc`. The screenshot and M04 CSV share audit ID `da5478dc-9e4c-4c28-9c59-4748b5eb30df`.
+
+The CSV is archived locally as `evidence/exports/m04-repeat-findings-doors-windows.csv`. The original screenshot is at `screenshots/local/m04-audit-results.png`. Both folders are excluded from Git. Live cancellation during processing and cancellation in the save dialog remain unverified.
 
 ## Template for subsequent evidence
 

@@ -34,6 +34,22 @@ def supported_categories():
     return {key: entry[1] for key, entry in audit_categories().items()}
 
 
+def excluded_element_types():
+    return tuple(getattr(DB, name) for name in EXCLUDED_CLASS_NAMES if hasattr(DB, name))
+
+
+def inventory_category(element, excluded_types):
+    """Apply the same host-instance scope during discovery and extraction."""
+    if isinstance(element, excluded_types) or element.ViewSpecific:
+        return None
+    category = element.Category
+    if category is None or category.CategoryType != DB.CategoryType.Model:
+        return None
+    if id_value(category.Id) == id_value(DB.ElementId.InvalidElementId):
+        return None
+    return category
+
+
 def document_problem(document):
     """Return a product message when the document cannot be scanned."""
     if document is None or not document.IsValidObject:
@@ -57,10 +73,7 @@ def scan_model(document, progress_callback=None):
         raise ValueError(problem)
 
     supported = supported_categories()
-    excluded_types = tuple(
-        getattr(DB, name) for name in EXCLUDED_CLASS_NAMES
-        if hasattr(DB, name)
-    )
+    excluded_types = excluded_element_types()
     result = {
         "status": "COMPLETED", "inventory": [], "processed_count": 0,
         "excluded_count": 0, "error_count": 0, "technical_issues": [],
@@ -90,17 +103,11 @@ def scan_model(document, progress_callback=None):
                     break
             result["processed_count"] += 1
             try:
-                if isinstance(element, excluded_types) or element.ViewSpecific:
-                    result["excluded_count"] += 1
-                    continue
-                category = element.Category
-                if category is None or category.CategoryType != DB.CategoryType.Model:
+                category = inventory_category(element, excluded_types)
+                if category is None:
                     result["excluded_count"] += 1
                     continue
                 category_key = id_value(category.Id)
-                if category_key == id_value(DB.ElementId.InvalidElementId):
-                    result["excluded_count"] += 1
-                    continue
                 if category_key not in rows:
                     rows[category_key] = {
                         "category_key": category_key,

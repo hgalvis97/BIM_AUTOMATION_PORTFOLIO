@@ -2,7 +2,7 @@
 
 Configurable model quality checks for Autodesk Revit.
 
-**Status:** M02 duplicate Mark detection demonstrated in Revit. M03 report and CSV implemented and locally checked. Live M03 validation is pending.
+**Status:** M03 navigation and CSV contents verified. M04 timings and matching findings observed in Revit. Live cancellation remains pending.
 
 Project 04 extends the door QA concept of Project 01 into a read-only, category-aware auditor. The button inventories host model categories, runs rules for the selected categories, and produces navigable findings and an optional CSV.
 
@@ -32,8 +32,8 @@ Windows, Revit 2024.3 and pyRevit 7.1. The user confirmed the selected IronPytho
 | M00 | Repository and environment preflight | APPROVED by user, 2026-11-29 |
 | M01 | Model discovery and category selection | Demonstrated; user authorized progression, remaining test gaps recorded |
 | M02 | Rule engine for five categories | IMPLEMENTED; Revit validation pending |
-| M03 | Interactive report and CSV export | IMPLEMENTED. Revit and Excel validation pending |
-| M04 | Safety and edge cases | NOT STARTED |
+| M03 | Interactive report and CSV export | Revit navigation and CSV contents verified. Excel import pending |
+| M04 | Safety and edge cases | Timings and repeat findings verified. Live cancellation pending |
 | M05 | Configurable rules | NOT STARTED |
 | M06 | Portfolio release | NOT STARTED |
 
@@ -97,6 +97,10 @@ The local test copy is `sample-models/smart-qa-test.rvt` and is excluded by the 
 6. Select the categories to audit and click **Confirm Categories**. Read the scope and select **Yes** to run the audit.
 7. In **Audit Results**, review counts and severity totals. In **Findings**, click an element ID to select it, or the adjacent icon to show it. Keep the audited model active.
 8. Confirm **Export Findings** and choose a CSV destination. The report shows up to 500 findings. The export includes the full finding set.
+
+The M04 report shows processing time for discovery, extraction and rule evaluation. The category summary compares discovered and extracted counts. If the scope cannot be fully read, the report identifies it as incomplete. Cancellation during processing skips the normal report and export prompt.
+
+Use `evidence/exports/` for local CSVs that document test runs and `screenshots/` for images. Original screenshots that show account information belong in `screenshots/local/`. Git ignores both local evidence folders.
 
 Existing installations can use pyRevit Reload. [M03 validation steps](docs/TEST_PLAN.md#m03-manual-validation)
 
