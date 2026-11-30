@@ -288,6 +288,9 @@ class Output(object):
     def print_html(self, text):
         self.text.append(text)
 
+    def linkify(self, element_id):
+        return '&clt;a&cgt;{}&clt;/a&cgt;'.format(element_id.Value)
+
 
 class Progress(object):
     cancelled = False
@@ -313,11 +316,14 @@ model = Document([instance(1, ""), instance(2, category=WINDOWS),
 pyrevit.revit = Object(doc=model)
 pyrevit.forms = Object(ProgressBar=Progress, SelectFromList=Object(show=lambda choices, **kwargs: choices),
                        alert=lambda *args, **kwargs: True)
+pyrevit.coreutils = Object(reverse_html=lambda value: value.replace('&clt;', '<').replace('&cgt;', '>'))
 pyrevit.script = Object(get_output=lambda: output)
 button = {"__name__": "fixture_button"}
 execfile(project_root + "/src/SmartQATools.extension/VDC.tab/Quality Control.panel/Smart QA.pushbutton/script.py", button)
+exported_results = []
+button['offer_export'] = lambda output, result: exported_results.append(result)
 button["main"]()
-check(any("M02 - Initial QA Results" in t for t in output.text) and any("ID-001" in t for t in output.text),
+check(any("Audit Results" in t for t in output.text) and any("ID-001" in t for t in output.text),
       "button flow connects inventory, selection, confirmation, extraction and rules")
 check(not any("<model>" in t for t in output.text) and any("&lt;model&gt;" in t for t in output.text),
       "M02 output escapes model-sourced text")
@@ -334,3 +340,36 @@ check(set((f["element_id"], f["rule_id"], f["severity"], f["unit"]) for f in res
 check(any("Length (mm)" in t and "Area (m2)" in t for t in output.text),
       "mixed audit shows length and area columns")
 print("M02 fixture checks passed: {} checks. No live Revit integration was executed.".format(checks[0]))
+
+from System import Guid
+from System.IO import File, Path
+from smartqa.csv_exporter import HEADERS, write_findings
+
+report = exported_results[0]
+linked_model = Object(GetElement=lambda element_id: model.elements[0])
+check(button['element_link'](output, linked_model, 5000000000) == '<a>5000000000</a>'
+      and button['element_link'](output, Object(GetElement=lambda element_id: None), 1) == '1',
+      'report preserves native 64-bit links and falls back when an element is absent')
+csv_path = Path.Combine(Path.GetTempPath(), 'smartqa-test-' + str(Guid.NewGuid()) + '.csv')
+try:
+    report['findings'][0]['record']['family'] = u'Familia \u00e1, "linea"\nsegunda'
+    report['findings'][0]['current_value'] = u'  =1+1'
+    report['findings'][0]['element_id'] = 5000000000
+    count = write_findings(csv_path, report)
+    csv_text = File.ReadAllText(csv_path)
+    check(count == len(report['findings']) and list(File.ReadAllBytes(csv_path))[:3] == [239, 187, 191]
+          and csv_text.startswith(','.join(HEADERS) + '\r\n'), 'CSV contains the complete findings and BOM/schema')
+    check(u'"Familia \u00e1, ""linea""\nsegunda"' in csv_text and u'"\'  =1+1"' in csv_text
+          and u',5000000000,' in csv_text, 'CSV preserves Unicode, quotes, newlines and long IDs, and escapes formula text')
+    try:
+        write_findings(csv_path, report)
+        raise AssertionError('Unexpected overwrite')
+    except IOError:
+        pass
+    check(File.ReadAllText(csv_path) == csv_text, 'Existing file is preserved without replacement permission')
+    header_only = dict(report, findings=[])
+    write_findings(csv_path, header_only, replace_existing=True)
+    check(File.ReadAllText(csv_path) == ','.join(HEADERS) + '\r\n', 'Confirmed replacement supports header-only CSV')
+finally:
+    File.Delete(csv_path)
+print('M03 report and CSV fixture checks passed.')

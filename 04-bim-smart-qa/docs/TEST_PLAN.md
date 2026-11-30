@@ -59,3 +59,10 @@ The runner compiles six source files and runs the discovery fixtures and `test_r
 ## Revit check for the added categories
 
 Reload pyRevit and open Smart QA in `smart-qa-test`. Select **Walls**, **Floors**, and **Roofs** where present. Confirm the run and capture the selector and results. Expect three planned checks per selected instance. Compare one wall length and one available floor or roof area to the Revit properties for the same element. Record unavailable measurements as `REVIEW`. A mixed run adds seven checks for each selected door or window.
+
+## M03 manual validation
+
+1. Reload pyRevit and audit **Doors** and **Windows** in `smart-qa-test` with the same seeded duplicates. If those marks remain, expect four `ID-002` warnings for IDs `485679`, `505974`, `457479` and `706288`.
+2. Save the findings CSV to a local folder outside the repository. Click an element ID in **Findings** and use the adjacent show icon. Confirm the element and Mark in Revit. Capture `m03-element-navigation.png`.
+3. In Excel, use **Data > From Text/CSV**, choose UTF-8 and comma, and import ID and Mark value fields as Text. Compare the `ElementId`, `RuleId` and row count against the report. With the same four findings, expect four data rows plus the header. Capture `m03-findings-csv.png`.
+4. Run the audit again and cancel the save dialog. Confirm the report stays available and no new file is created.

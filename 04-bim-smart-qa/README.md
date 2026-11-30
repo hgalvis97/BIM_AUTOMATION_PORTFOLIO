@@ -2,9 +2,9 @@
 
 Configurable model quality checks for Autodesk Revit.
 
-**Status: M01 demonstrated in Revit; M02 implemented and locally tested, awaiting Revit validation.**
+**Status:** M02 duplicate Mark detection demonstrated in Revit. M03 report and CSV implemented and locally checked. Live M03 validation is pending.
 
-Project 04 extends the door QA concept of Project 01 into a read-only, category-aware auditor. The button inventories host model categories and runs the rules for the categories selected. Navigable findings and CSV export are planned for M03.
+Project 04 extends the door QA concept of Project 01 into a read-only, category-aware auditor. The button inventories host model categories, runs rules for the selected categories, and produces navigable findings and an optional CSV.
 
 ## Discovery versus audit coverage
 
@@ -32,7 +32,7 @@ Windows, Revit 2024.3 and pyRevit 7.1. The user confirmed the selected IronPytho
 | M00 | Repository and environment preflight | APPROVED by user, 2026-11-29 |
 | M01 | Model discovery and category selection | Demonstrated; user authorized progression, remaining test gaps recorded |
 | M02 | Rule engine for five categories | IMPLEMENTED; Revit validation pending |
-| M03 | Interactive report and CSV export | NOT STARTED |
+| M03 | Interactive report and CSV export | IMPLEMENTED. Revit and Excel validation pending |
 | M04 | Safety and edge cases | NOT STARTED |
 | M05 | Configurable rules | NOT STARTED |
 | M06 | Portfolio release | NOT STARTED |
@@ -47,6 +47,7 @@ src/SmartQATools.extension/
     element_extractor.py
     qa_rules.py
     rule_engine.py
+    csv_exporter.py
   VDC.tab/Quality Control.panel/Smart QA.pushbutton/
     script.py
     icon.png
@@ -62,7 +63,7 @@ Model content is HTML-escaped. Cancellation does not produce a normal audit resu
 
 Actual M01 Revit evidence: extension/button loaded, category inventory shown with 5,126 processed instances, 4,149 exclusions and zero discovery errors; Doors 16 (`-2000023`) and Windows 17 (`-2000014`) selected, totaling 33 instances. These are observed tool results, not independently reconciled schedule counts. Multiple unsupported categories were visible only in inventory. [Multi-category selection screenshot](screenshots/03-multi-category-selection.png). Remaining M01 edge-case evidence is tracked in the validation log.
 
-M02 reads instance Mark, resolves type and caches type data, and reads category-specific built-in Width/Height with length-spec checks and millimeter conversion. Only absent/empty type dimensions allow instance fallback. Zero, negative, wrong-storage/spec and read-error values are retained as distinct conditions. No model edits, element navigation or CSV export are implemented; M03 adds navigation and export.
+M02 reads instance Mark, resolves type and caches type data, and reads category-specific built-in Width/Height with length-spec checks and millimeter conversion. Absent or empty type dimensions allow instance fallback. Zero, negative, wrong-storage/spec and read-error values are retained as distinct conditions.
 
 ## Initial rules (M02)
 
@@ -94,9 +95,12 @@ The local test copy is `sample-models/smart-qa-test.rvt` and is excluded by the 
 4. Open **VDC > Quality Control > Smart QA** (coffee-cup icon).
 5. Read the inventory. Auditable categories show `Supported`.
 6. Select the categories to audit and click **Confirm Categories**. Read the scope and select **Yes** to run the audit.
-7. Review M02 execution status, planned/executed/pending evaluation counts, severity totals, extracted values with read states/sources, and finding IDs. Baseline and findings tables each show at most 500 rows with an explicit preview label when exceeded; full results are counted internally. This is interim validation output; navigation and CSV arrive in M03.
+7. In **Audit Results**, review counts and severity totals. In **Findings**, click an element ID to select it, or the adjacent icon to show it. Keep the audited model active.
+8. Confirm **Export Findings** and choose a CSV destination. The report shows up to 500 findings. The export includes the full finding set.
 
-Existing installations only require pyRevit Reload for this code update. Follow [M02 validation steps](docs/TEST_PLAN.md#m02-manual-validation) and supply real evidence before M03. No installed settings were automatically modified during development.
+Existing installations can use pyRevit Reload. [M03 validation steps](docs/TEST_PLAN.md#m03-manual-validation)
+
+The [CSV v1 schema](docs/MASTER_GUIDE.md#72-csv-schema-v1) uses comma separation, UTF-8 with BOM and one row per finding. Units include `mm` for length and `m2` for area. In Excel, import via **Data > From Text/CSV** and set ID and Mark value columns to **Text** to preserve long IDs and leading zeros. The writer prefixes spreadsheet formula-like text with an apostrophe and requires confirmation before replacing an existing file.
 
 ## Automated checks
 
@@ -106,12 +110,12 @@ Run from the repository root in Windows PowerShell:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\04-bim-smart-qa\tests\run_ironpython_checks.ps1
 ```
 
-The runner loads the installed pyRevit IronPython 2 engine. Override `-EngineDirectory` if the installation uses a different location. Six source files compiled and 37 M02 checks passed with simulated DB and UI objects. The user demonstrated the M01 ribbon and selector in Revit. Live M02 validation remains pending.
+The runner loads the installed pyRevit IronPython 2 engine. Override `-EngineDirectory` if the installation uses a different location. The local suite covers discovery, rules, report link formatting and CSV writes. The user demonstrated duplicate Mark detection in Revit. Live M03 navigation and Excel import remain pending.
 
 ## Planned boundaries
 
 - Category selection within the host project document.
 - No transactions, model edits, automatic fixes, linked-model audits or external services.
 - Findings and evaluation coverage remain distinct; unavailable data must not become a false PASS.
-- CSV schema and file handling follow the master guide and remain unimplemented; HTML model text is already escaped.
+- Incomplete audits with findings require confirmation before export. The CSV flags the execution status on every finding row.
 - Gates require evidence and user approval before the next milestone. The user authorized a local Project 04 implementation/documentation commit; this does not approve M02 as verified in Revit or authorize push/merge.

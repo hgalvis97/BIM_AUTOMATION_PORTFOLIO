@@ -28,3 +28,9 @@ M00 approved and branch creation authorized by the user on 2026-11-29. No M01 Re
 - Connected confirmation, extraction, rules and interim result tables to the button; navigation and CSV remain M03.
 - M01 regression fixtures and 34 M02 checks passed on installed IronPython 2.7.12; actual M02 Revit validation remains pending.
 - User authorized local Project 04 implementation/documentation commit. No push or merge authorized.
+
+### M03 report and export
+
+- Added native Revit selection and show links to the findings table.
+- Added optional CSV export with complete findings, a stable schema and explicit overwrite confirmation.
+- Verified file serialization locally with IronPython. Live navigation and Excel import are pending.

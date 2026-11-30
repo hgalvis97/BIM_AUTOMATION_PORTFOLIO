@@ -9,6 +9,7 @@ from smartqa.model_scanner import document_problem, scan_model
 from smartqa.element_extractor import extract_categories
 from smartqa.qa_rules import get_rules
 from smartqa.rule_engine import run_audit
+from smartqa.csv_exporter import write_findings
 
 
 __title__ = "Smart QA"
@@ -24,12 +25,13 @@ def html_text(value):
             .replace(u'"', u"&quot;").replace(u"'", u"&#39;"))
 
 
-def print_table(output, headings, rows):
+def print_table(output, headings, rows, element_link=None):
     """Keep model text out of Markdown and trusted markup."""
     header = "".join("<th>{}</th>".format(html_text(h)) for h in headings)
     body = "".join(
         "<tr>{}</tr>".format("".join(
-            "<td>{}</td>".format(html_text(cell)) for cell in row
+            "<td>{}</td>".format(element_link(cell) if index == 1 and element_link else html_text(cell))
+            for index, cell in enumerate(row)
         )) for row in rows
     )
     output.print_html("<table><thead><tr>{}</tr></thead><tbody>{}</tbody></table>"
@@ -44,13 +46,64 @@ class CategoryOption(object):
         self.name = "{} ({})".format(record["category_name"], record["count"])
 
 
+def element_link(output, document, element_id):
+    from pyrevit import DB, coreutils
+    from System import Int64
+
+    try:
+        native_id = DB.ElementId(Int64(element_id))
+        if document.GetElement(native_id) is not None:
+            return coreutils.reverse_html(output.linkify(native_id))
+    except Exception as error:
+        script.get_logger().debug("Element link unavailable: %s", type(error).__name__)
+    return html_text(element_id)
+
+
+def offer_export(output, result):
+    from System.IO import File
+
+    incomplete = result['audit_status'] == 'INCOMPLETE'
+    if incomplete and not result['findings']:
+        return
+    prompt = 'Save the findings as CSV?'
+    if incomplete:
+        prompt = 'This audit is incomplete. Export the available findings as an INCOMPLETE CSV?'
+    elif not result['findings']:
+        prompt = 'No findings were reported. Save a CSV containing only the column headers?'
+    if not forms.alert(prompt, title='Smart QA - Export Findings', ok=False, yes=True, no=True):
+        return
+    default_name = DateTime.UtcNow.ToString("'BIM_QA_Findings_'yyyyMMdd_HHmmss'.csv'")
+    while True:
+        path = forms.save_file(files_filter='CSV files (*.csv)|*.csv', default_name=default_name,
+                               title='Save Smart QA Findings')
+        if not path:
+            return
+        if not path.lower().endswith('.csv'):
+            path += '.csv'
+        replace_existing = File.Exists(path)
+        if replace_existing and not forms.alert('Replace the existing CSV?', title='Smart QA',
+                                                ok=False, yes=True, no=True):
+            continue
+        try:
+            count = write_findings(path, result, replace_existing=replace_existing)
+        except Exception as error:
+            script.get_logger().debug('CSV export failed: %s', type(error).__name__)
+            if forms.alert('The CSV could not be saved. Choose another destination?',
+                           title='Smart QA - Export Failed', ok=False, yes=True, no=True):
+                continue
+            return
+        output.print_md('**CSV saved.** {} findings exported.'.format(count))
+        forms.alert('CSV saved. {} findings exported.'.format(count), title='Smart QA', warn_icon=False)
+        return
+
+
 def audit_selected(document, selected_rows, inventory, output):
     scope = ", ".join("{} ({})".format(row["category_name"], row["count"])
                       for row in selected_rows)
     if not forms.alert(
             "Audit scope: {}\nHost project only. Rules vary by category.\n"
             "Door and window Marks: duplicates checked within each category, ignoring "
-            "case and surrounding whitespace.\nNo model changes or CSV export.\nRun audit?".format(scope),
+            "case and surrounding whitespace.\nRead-only audit.\nRun audit?".format(scope),
             title="Smart QA - Confirm Audit Scope", ok=False, yes=True, no=True):
         output.print_md("**Audit cancelled before extraction.**")
         return
@@ -81,7 +134,7 @@ def audit_selected(document, selected_rows, inventory, output):
         output.print_md("Rule evaluation stopped. No normal audit result or CSV was produced.")
         return
     metrics = result["metrics"]
-    output.print_md("## M02 - Initial QA Results")
+    output.print_md("## Audit Results")
     print_table(output, ["Audit ID", "UTC", "Status", "Rule set"], [[
         result["audit_id"], result["audit_timestamp_utc"], result["audit_status"], result["rule_set_version"]]])
     print_table(output, ["Metric", "Count"], [
@@ -96,7 +149,21 @@ def audit_selected(document, selected_rows, inventory, output):
     ] + [[state, metrics["evaluation_counts"][state]]
          for state in ("PASS", "FAIL", "NOT_EVALUATED", "SKIPPED")]
       + [[severity, metrics["severity_counts"][severity]] for severity in ("ERROR", "WARNING", "REVIEW")])
-    output.print_md("### Extracted Values - Validation Baseline")
+    output.print_md("### Findings")
+    output.print_md("Use the Element ID link to select an element or the adjacent icon to show it. "
+                    "Keep the audited model active in Revit.")
+    print_table(output, ["Category", "Element ID", "Rule ID", "Parameter", "Current Value", "Unit",
+                         "Read State", "Status", "Severity", "Expected Condition", "Description"], [
+        [f["category_name"], f["element_id"], f["rule_id"], f["parameter"],
+         f["current_value"] if f["current_value"] is not None else "", f["unit"],
+         f["read_state"], f["status"], f["severity"], f["expected_condition"], f["description"]]
+        for f in result["findings"][:500]
+    ], element_link=lambda value: element_link(output, document, value))
+    if len(result["findings"]) > 500:
+        output.print_md("Showing first 500 of {} findings. CSV export includes all findings.".format(len(result["findings"])))
+    if not result["findings"]:
+        output.print_md("No findings for evaluated rules. Check coverage and execution status.")
+    output.print_md("### Extracted Values")
     def display_value(read):
         if read is None:
             return ""
@@ -113,26 +180,13 @@ def audit_selected(document, selected_rows, inventory, output):
     ])
     if len(batch["records"]) > 500:
         output.print_md("Showing first 500 of {} extracted instances.".format(len(batch["records"])))
-    output.print_md("### Findings - Validation Preview")
-    print_table(output, ["Category", "Element ID", "Rule ID", "Parameter", "Current Value", "Unit",
-                         "Read State", "Status", "Severity", "Description"], [
-        [f["category_name"], f["element_id"], f["rule_id"], f["parameter"],
-         f["current_value"] if f["current_value"] is not None else "", f["unit"], f["read_state"],
-         f["status"], f["severity"], f["description"]] for f in result["findings"][:500]
-    ])
-    if len(result["findings"]) > 500:
-        output.print_md("Showing first 500 of {} findings. Totals cover all findings.".format(len(result["findings"])))
-    if not result["findings"]:
-        output.print_md("No findings for evaluated rules. Check coverage and execution status.")
     if metrics["evaluation_counts"]["NOT_EVALUATED"] or metrics["pending"]:
         output.print_md("**Coverage is partial or indeterminate. Unavailable checks are not PASS.**")
     if result["technical_issues"]:
         output.print_md("### Technical Issues")
         output.print_md("Total technical issues: {} (showing up to 20).".format(len(result["technical_issues"])))
         print_table(output, ["Issue"], [[issue] for issue in result["technical_issues"][:20]])
-    output.print_md("**M02:** Initial validation output only. Navigation and CSV export follow in M03. "
-                    "Positive parameter dimensions do not certify geometry or code compliance. "
-                    "The auditor did not edit the model.")
+    offer_export(output, result)
 
 
 def main():
@@ -144,7 +198,7 @@ def main():
         return
 
     output = script.get_output()
-    output.set_title("BIM Smart QA - Initial Audit")
+    output.set_title("BIM Smart QA - Audit Report")
     with forms.ProgressBar(title="Discovering host model categories...",
                            cancellable=True, indeterminate=True) as progress:
         def update_progress(processed):
@@ -160,7 +214,6 @@ def main():
 
     output.print_md("# BIM Smart QA - Model Discovery")
     output.print_html("<p><b>Model:</b> {}</p>".format(html_text(document.Title)))
-    output.print_md("**Milestone:** M02 - host category inventory and category-specific rules.")
     output.print_md(
         "**Scope:** Host project model instances; no view, phase, level or "
         "design-option filter. Group members are included when accessible; "

@@ -109,6 +109,18 @@ IronPython 2.7.12 compiled all six production modules. The discovery suite and 3
 
 The user ran Smart QA in `smart-qa-test` on Revit 2024.3. The output shows door dimensions and two roof instances with positive computed areas, approximately 173.14 m² and 70.79 m². The findings table shows no findings for the evaluated rules. The screenshot does not show coverage counters or wall and floor rows, so those checks remain pending. The original screenshot is kept in the ignored `screenshots/local/` folder because the output header contains an account label.
 
+## M02 — Duplicate Marks in Revit, 2026-11-29
+
+RULE-02 observed in `smart-qa-test` on Revit 2024.3. Smart QA reported `ID-002`, `FAIL/WARNING`, on both instances in each pair. Doors `485679` and `505974` shared Mark `207`. Windows `457479` and `706288` shared Mark `93`. The screenshot also shows positive dimensions for several windows. Coverage totals and missing Mark were outside this screenshot. Original evidence is in the ignored `screenshots/local/m02-duplicate-marks.png` because the output header includes an account label.
+
+## M03 — Report and CSV implementation, 2026-11-29
+
+The audit report includes native pyRevit element links and prompts for CSV export. The IronPython suite passed the navigation formatting fixture and real temporary-file checks for UTF-8 BOM, headers, Unicode, quoting, embedded newlines, 64-bit IDs, formula-like text, overwrite protection and header-only export. Live navigation, save dialog and Excel import remain pending. The user will commit after testing in Revit.
+
+### Revit and CSV evidence
+
+The user demonstrated the show link for window `457479` in `smart-qa-test` on Revit 2024.3. The screenshot shows the highlighted window and all four `ID-002` warnings. The exported CSV was read back with PowerShell and contains four `COMPLETED` findings with matching IDs, Marks, and related IDs. The UTF-8 BOM was verified. Excel import and save cancellation remain unverified. The original screenshot is in the ignored `screenshots/local/` folder because the report header includes an account label. The generated CSV remains in `tests/` and is covered by the local export ignore pattern.
+
 ## Template for subsequent evidence
 
 - Date / tester:
