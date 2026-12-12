@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0",
+  "standard_id": "portfolio-family-content",
+  "standard_version": "0.1.0",
+  "status": "DRAFT_PENDING_REVIT_CATEGORY_INSPECTION",
+  "parameter_definition": {
+    "parameter_name": "Portfolio_ContentCode",
+    "shared_guid": "f19af914-3a22-451e-b58d-4f82c4903b87",
+    "definition_group": "Portfolio_Standards",
+    "data_type": "Text",
+    "binding": "type",
+    "required_value": "nonblank",
+    "value_scope": "every_family_type",
+    "whitespace_policy": "trim_before_nonblank_check"
+  },
+  "rules": []
+}

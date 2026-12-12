@@ -1,0 +1,36 @@
+# Environment baseline
+
+Recorded: 2026-12-11 (America/New_York).
+
+Repository: `hgalvis97/BIM_AUTOMATION_PORTFOLIO`.
+Base commit: `d905e09dfa965e478b2670abbf33b547209ac11a`.
+Project branch: `feature/05-family-library-auditor`.
+
+| Component | Target | Observed evidence | Verification |
+|---|---|---|---|
+| OS | Windows | Local PowerShell workspace | Observed |
+| Revit | 2024.3, Spanish UI | Revit 2024 executable exists; ProductVersion `20250516_1515(x64)` | Exact update and UI language NOT VERIFIED |
+| pyRevit | 7.1 | `pyrevit env` reports clone `master`, version `7.1.0.26319+1907` | Clone observed; attachment NOT VERIFIED |
+| Runtime | IronPython | Not inspected inside Revit | NOT VERIFIED |
+| Editor | VS Code | Not inspected | NOT VERIFIED |
+| Source control | Git / GitHub | Local repository and origin URL inspected | Local access verified; remote connectivity NOT TESTED |
+
+`pyrevit env` partially completed, then returned `Requested registry access is not allowed` while reading attachments. This does not establish an active Revit attachment or engine. The executable version is recorded verbatim; it is not interpreted as proof of Revit 2024.3.
+
+## Local content paths
+
+- `sample-models/01-original-families/`: five existing source RFA files; preserve unchanged.
+- `sample-models/02-controlled-test-families/`: five existing working copies; do not overwrite them.
+- `outputs/`: future local reports.
+
+Source and output paths are relative to the project folder. RFA files, generated reports and private planning documents are ignored. Empty local content/output folders are recreated when needed; Git does not track them.
+
+## Revit verification still required
+
+1. Record the release and build from Revit About and the actual UI language.
+2. Record pyRevit attachment and IronPython engine from inside Revit.
+3. Open only a working copy, confirm it is compatible without upgrade, and record its actual category and family types.
+4. Confirm the shared parameter file loads and its identity, type binding and values in Family Types.
+5. Close working documents before hashing. One controlled door file could not be hashed because another process held it; it was left untouched.
+
+No Revit UI actions, document upgrades, family saves, installations or extension attachments were performed for this commit.
