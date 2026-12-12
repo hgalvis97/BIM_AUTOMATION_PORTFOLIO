@@ -9,11 +9,11 @@ Project branch: `feature/05-family-library-auditor`.
 | Component | Target | Observed evidence | Verification |
 |---|---|---|---|
 | OS | Windows | Local PowerShell workspace | Observed |
-| Revit | 2024.3, Spanish UI | Revit 2024 executable exists; ProductVersion `20250516_1515(x64)` | Exact update and UI language NOT VERIFIED |
+| Revit | 2024.3, English UI | Revit 2024 executable exists; ProductVersion `20250516_1515(x64)`; English UI visible in preparation screenshot | Exact update NOT VERIFIED; English UI observed in supplied screenshot |
 | pyRevit | 7.1 | `pyrevit env` reports clone `master`, version `7.1.0.26319+1907` | Clone observed; attachment NOT VERIFIED |
 | Runtime | IronPython | Not inspected inside Revit | NOT VERIFIED |
 | Editor | VS Code | Not inspected | NOT VERIFIED |
-| Source control | Git / GitHub | Local repository and origin URL inspected | Local access verified; remote connectivity NOT TESTED |
+| Source control | Git / GitHub | Successful pushes of `main` and project branch | Remote read and write verified |
 
 `pyrevit env` partially completed, then returned `Requested registry access is not allowed` while reading attachments. This does not establish an active Revit attachment or engine. The executable version is recorded verbatim; it is not interpreted as proof of Revit 2024.3.
 
@@ -31,6 +31,10 @@ Source and output paths are relative to the project folder. RFA files, generated
 2. Record pyRevit attachment and IronPython engine from inside Revit.
 3. Open only a working copy, confirm it is compatible without upgrade, and record its actual category and family types.
 4. Confirm the shared parameter file loads and its identity, type binding and values in Family Types.
-5. Close working documents before hashing. One controlled door file could not be hashed because another process held it; it was left untouched.
+5. Hash working copies only when the user has finished and closed them. The user confirmed the controlled door was open for editing; its lock is expected and it was left untouched.
 
 No Revit UI actions, document upgrades, family saves, installations or extension attachments were performed for this commit.
+
+## Reconciled preparation context
+
+See [test-environment.md](test-environment.md) for acquisition steps, the change from Spanish to English, reported family characteristics and the agreed fixture assignments. Preparation observations supplied by the user are distinct from independent inspection of the saved RFA files and from automated auditor acceptance.

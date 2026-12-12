@@ -23,16 +23,16 @@ Branch: `feature/05-family-library-auditor`. Work is restricted to this project 
 
 ## Environment and selected content
 
-Target: Windows, Revit 2024.3 with Spanish UI, pyRevit 7.1 and IronPython. See [environment evidence](docs/ENVIRONMENT.md) for what was actually observed and what remains unverified.
+Target: Windows, Revit 2024.3 with English UI, pyRevit 7.1 and IronPython. English replaced Spanish during family acquisition. See [environment evidence](docs/ENVIRONMENT.md) for what was actually observed and what remains unverified.
 
-Five existing local families were selected: a door, a window, a base cabinet, a PVC elbow and timber. These are filename-based descriptions; Revit categories, author, release and type counts still require inspection. See [family selection](examples/family_selection.json). No family binaries are distributed in this repository.
+Five local families were acquired individually through Load Autodesk Family: a door, a fixed window, a base cabinet, a PVC elbow and timber. Categories and characteristics reported during preparation are documented in [test environment and preparation](docs/test-environment.md); independent inspection of the saved RFA inventories remains pending. See [family selection and original hashes](examples/family_selection.json). No family binaries are distributed in this repository.
 
 ## BIM standard
 
-`Portfolio_ContentCode` must be a shared **Text / Type** parameter with GUID `f19af914-3a22-451e-b58d-4f82c4903b87` and a nonblank value for every audited type. The existing definition is preserved in [shared_parameters.txt](config/shared_parameters.txt). [family_standards.json](config/family_standards.json) records the initial standard; its category rules remain empty until actual categories are verified. It is not an executable audit configuration yet.
+`Portfolio_ContentCode` must be a shared **Text / Type** parameter under **Identity Data**, with GUID `f19af914-3a22-451e-b58d-4f82c4903b87` and a nonblank value for every audited type. The existing definition is preserved in [shared_parameters.txt](config/shared_parameters.txt). [family_standards.json](config/family_standards.json) records the initial standard; its category rules remain empty until actual categories are verified. It is not an executable audit configuration yet.
 
 Read [BIM standards](docs/BIM_STANDARDS.md) and the [manual checklist](tests/manual_test_plan.md) before preparing variants. Do not edit original RFA files.
 
 ## Next milestone
 
-Confirm the installed Revit release and pyRevit engine in Revit, inspect all selected family categories and types, and create separate controlled fixtures. Then implement family discovery and freeze the executable rules contract. See [verification log](docs/VALIDATION_LOG.md) for current limitations.
+Resume **M00.3 — Controlled Test Fixtures** with the door PASS case already being edited by the user. Follow the [family-specific expected results](examples/expected_results.csv) and [resumption checklist](docs/test-environment.md#resumption-checklist). Commit 02 will record completed fixture preparation and expected findings. Then finish configurable rules and begin M01 discovery. See [verification log](docs/VALIDATION_LOG.md) for current limitations.

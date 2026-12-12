@@ -9,6 +9,7 @@
     "definition_group": "Portfolio_Standards",
     "data_type": "Text",
     "binding": "type",
+    "family_ui_group": "Identity Data",
     "required_value": "nonblank",
     "value_scope": "every_family_type",
     "whitespace_policy": "trim_before_nonblank_check"
