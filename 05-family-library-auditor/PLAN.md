@@ -1,8 +1,8 @@
 # Project 05 — Revit Family Library Auditor
 
-Technical development plan v4.1 — M00 finalized for staging.
+Technical development plan v4.2 — M00 published; M01 implemented with scoped local acceptance recorded.
 
-Branch: `feature/05-family-library-auditor`. Target: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows. Actual integration status: **NOT_RUN**. No auditor code exists yet.
+Branch: `feature/05-family-library-auditor`. Target: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows. M01 local acceptance: **RECORDED** (four screenshot-observed cases, two user-reported cancellations); M02–M06 integration remains **NOT_RUN**. M01 configuration/discovery code exists; document opening and audit evaluation are not implemented.
 
 ## Objective and scope
 
@@ -88,7 +88,7 @@ Acceptance: errors do not stop unrelated files, totals reconcile, readable CSV, 
 
 Suggested commit: `feat(p05): export audit results and batch summary`.
 
-## Proposed export contract (freeze during M01)
+## Export contract v1.0.0 (frozen conventions for future M05)
 
 - `families.csv`: audit_run_id, library_id, file_id, content_hash, relative_path, internal_family_name, category_key, type_count, scan_status, error_code.
 - `family_types.csv`: audit_run_id, file_id, type_key, type_name.
@@ -97,7 +97,7 @@ Suggested commit: `feat(p05): export audit results and batch summary`.
 - `findings.csv`: audit_run_id, file_id, target_key, rule_id, result, severity, expected, actual, message.
 - `manifest.json`: schema/standard versions, UTC timestamps, counts and exported filenames.
 
-File identity derives deterministically from library_id and normalized relative path; content hash identifies a revision, not business identity. Type/parameter keys are file/revision-local; shared GUIDs identify definitions. Do not use Revit element IDs as global keys. Specify UTF-8, comma delimiter, quoting, invariant numbers, null/value-status semantics and key normalization before freezing exports. Breaking changes require schema version/migration notes. The M00 input CSVs are fixtures, not fabricated audit exports.
+File identity derives deterministically from library_id and normalized relative path; content hash identifies a revision, not business identity. Type/parameter keys are file/revision-local; shared GUIDs identify definitions. Do not use Revit element IDs as global keys. The frozen encoding, null/value-status, key-normalization and enum conventions are in [EXPORT_CONTRACT.md](docs/EXPORT_CONTRACT.md); no exporter is implemented yet. Breaking changes require schema version/migration notes. The M00 input CSVs are fixtures, not fabricated audit exports.
 
 ## M06 — Local acceptance and handoff
 

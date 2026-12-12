@@ -52,3 +52,61 @@ This supersedes earlier proposal-only/staging-prohibited notes for tracking purp
 The eleven manifest hashes and sizes were rechecked, and five originals still match the initial baseline. Canonical and conflict shared definition bytes remain unchanged. Available screenshots 06–09 document visible preparation only; Timber GUID evidence is pending. All actual Revit integration results remain NOT_RUN. No auditor code was added. Exact staged paths and total bytes are reviewed through the Git index before final approval is requested.
 
 Index review detected automatic EOL normalization of the intentionally invalid text RFA (166 working bytes versus 164 staged bytes). Added a project `.gitattributes` rule disabling text conversion for all sample-model RFA paths, without editing any fixture. Restaged with that rule and verified raw blob identities and sizes for all eleven fixtures, so the Cloud checkout can reproduce manifest hashes exactly.
+
+## M01 — configuration validation and family discovery
+
+Date: 2026-12-11 (America/New_York). Implementation base: 444fab3. Working branch: feature/05-family-library-auditor. No commit or push performed for M01.
+
+IMPLEMENTED: one pyRevit button; JSON selection before folder selection; strict schema 1.0.0 loader; deterministic nonrecursive discovery; four-digit backup exclusion; case-insensitive .rfa matching; directory/symlink exclusion; explicit case-only collisions; controlled folder errors; quiet cancellation; escaped local output with counts and names. No Autodesk document API imports, document opening, Transactions, saves, parameter reading/evaluation or exports exist in M01.
+
+PURE_TESTED: 17 tests passed using bundled CPython 3.12.14:
+
+```powershell
+& 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe' -B -m unittest discover -s 05-family-library-auditor/tests -p test_m01.py -v
+```
+
+Result: Ran 17 tests; OK. Includes valid/alternate definition identity, malformed/BOM/duplicate-key/nonfinite JSON, unknown schema/fields, missing fields, strict boolean policies, empty/incomplete/duplicate/unsupported rules, invalid GUIDs, deterministic sorting, uppercase extensions, ignored backups/directories/links, case collisions, filesystem error handling, empty folder, both cancellation points and invalid configuration blocking downstream work. Test doubles are limited to pure filesystem/callback behavior, not simulated Revit integration.
+
+Actual controlled-folder discovery: five candidates, six backups excluded. Edge-case folder: one invalid-family.rfa candidate; no content validity is claimed. All eleven fixture sizes and SHA-256 values still match the M00 manifest. Temporary synthetic test files were created and removed only under ignored outputs.
+
+STATIC_CHECKED: five runtime sources compiled with the installed pyRevit IronPython 2.7.12.0 assembly:
+
+```powershell
+powershell.exe -NoProfile -File 05-family-library-auditor/tests/check_ironpython_syntax.ps1
+```
+
+The first restricted attempt could not start Windows PowerShell; the same command succeeded with approved execution outside that restriction. Compilation did not execute the sources, import pyRevit or confirm standard-library/runtime behavior inside Revit. Actual active Revit engine remains unverified.
+
+REVIT_TESTED: NOT_RUN. Extension registration, reload, button visibility, dialog behavior, counts in live output and cancellation need local acceptance using tests/M01_MANUAL.md. The installed forms.pick_file/pick_folder signatures and extension-path CLI syntax were inspected without changing pyRevit registration. The invalid RFA must remain a discovery candidate until M02. No parameter fixture acceptance results were changed.
+
+Export v1.0.0 header/key/enum conventions were documented for later M05; no report implementation or fabricated audit output was added. M02 remains outside this change.
+
+## M01 local evidence 01 — controlled family discovery
+
+User-supplied screenshot: [10-m01-controlled-family-discovery.png](../screenshots/10-m01-controlled-family-discovery.png). Recorded 2026-12-11 (America/New_York); uncommitted local M01 implementation based on 444fab3.
+
+Observed: Revit title displays Autodesk Revit 2024.3, English UI, reference project. Family Library Auditor appears under VDC / Content Tools with the requested icon. The pyRevit output banner reads `7.1.0.26319+1907:2712:2024.3.30`. The result shows Residential BIM Content Standard (1.0), seven validated checks, five controlled RFA candidates and six excluded numbered backups, with the expected sorted names.
+
+PASS for observed button loading and the controlled-folder discovery summary. This is partial M01 Revit evidence, not full milestone acceptance. Selection/cancellation/error paths, empty folder, invalid-fixture folder and independent before/after document/hash checks remain NOT_RUN locally. The output states no families were opened or audited; the screenshot does not independently prove API lifecycle behavior or validate any family parameter. No M02–M06 result is inferred.
+
+## M01 local evidence 02 — edge-case filename discovery
+
+Recorded 2026-12-11 (America/New_York). User supplied [11-m01-invalid-family-discovery.png](../screenshots/11-m01-invalid-family-discovery.png). Revit 2024.3 output shows Residential BIM Content Standard (1.0), seven validated checks, the selected 03-edge-cases folder, one RFA candidate named invalid-family.rfa and zero excluded backups.
+
+PASS for observed nonrecursive edge-folder discovery. M01 intentionally lists the .rfa extension without inspecting its contents. No FILE_OPEN_ERROR, family validity or M02 document lifecycle result is claimed. Controlled-folder and edge-folder summaries now have local evidence. Empty-folder, cancellation and invalid-configuration UI cases remain NOT_RUN. A disposable empty outputs/m01-empty directory was prepared for the next manual check. No fixtures changed; no commit or push.
+
+## M01 local evidence 03 — empty-folder discovery
+
+Recorded 2026-12-11 (America/New_York). User supplied [12-m01-empty-folder-discovery.png](../screenshots/12-m01-empty-folder-discovery.png) and confirmed completion. The Revit output shows seven validated configuration checks, selected outputs/m01-empty, zero RFA candidates, zero excluded backups and the normal message "No RFA candidates found in this folder." No error is visible.
+
+PASS for the observed empty-folder summary. Controlled-folder, edge-folder and empty-folder discovery now have local screenshot evidence. Both cancellation points and invalid-configuration UI behavior remain NOT_RUN. No document lifecycle, family metadata or full integration acceptance is inferred. No commit or push performed.
+
+## M01 local evidence 04 — unsupported schema rejection and acceptance summary
+
+Recorded 2026-12-12 (America/New_York). User supplied [13-m01-unsupported-schema-rejected.png](../screenshots/13-m01-unsupported-schema-rejected.png). The Revit 2024.3 alert reads "Unsupported schema_version; expected 1.0.0." under Family Library Auditor - Preflight failed. The disposable outputs/m01-invalid-standards.json sets schema_version to 2.0.0; the canonical configuration was not edited. PASS for observed live UI rejection. The screenshot alone does not establish dialog timing; the implemented preflight order and pure test establish that invalid configuration blocks folder selection/discovery.
+
+The user previously confirmed both requested cancellation checks were completed successfully: cancel configuration selection, and select valid configuration then cancel folder selection. These two results are USER_REPORTED_PASS, with no screenshot or independent UI recording. They must remain distinguished from the screenshot-observed cases.
+
+M01 local acceptance now covers observed controlled-folder discovery (5 candidates / 6 excluded backups), observed edge-folder discovery (1 / 0), observed empty-folder handling (0 / 0), observed unsupported-schema alert, and user-reported cancellation at both selection points. Combined with the 17 passing pure tests and IronPython syntax compilation, M01 implementation and its requested local acceptance are complete within that scope. Unsupported extra configuration variants/collision/failure paths have pure-test coverage only, not live UI evidence.
+
+After these user runs, all eleven fixture sizes and SHA-256 values were rechecked against the M00 manifest and match. This confirms bytes at the current snapshot; it is not an independent recording of Revit's open-document set. No family metadata audit, document lifecycle or M02–M06 result is inferred. No commit, push or next-milestone implementation was performed.

@@ -1,6 +1,6 @@
-# Codex Cloud handoff — M00
+# Codex Cloud handoff — M00 baseline and M01 update
 
-Technical preparation is finalized for staged review. No implementation work is authorized by this document alone. Commit and push require the user's approval; Cloud cannot use files that remain only in the local index until an approved commit is pushed to the branch.
+M00 preparation is committed and published as 444fab3. M01 is implemented locally; its current acceptance boundary is described below. This document does not authorize the next milestone or publication. Future Cloud continuation requires the appropriate approved commit to be pushed first.
 
 ## Start here
 
@@ -25,6 +25,12 @@ Cloud may inspect file existence/size/hash, parse JSON/CSV and run relevant pure
 
 ## Required reporting
 
-Report exact files changed and checks executed, expected/actual pure results, unimplemented scope and local acceptance steps. All real Revit integration results are currently NOT_RUN. Do not invent type counts, values, GUID inspection evidence or performance savings. Complete only the requested milestone and preserve meaningful milestone history.
+Report exact files changed and checks executed, expected/actual pure results, unimplemented scope and local acceptance steps. M01 has scoped local acceptance evidence; all M02–M06 integration results remain NOT_RUN. Do not invent type counts, values, GUID inspection evidence or performance savings. Complete only the requested milestone and preserve meaningful milestone history.
 
 The canonical GUID is `f19af914-3a22-451e-b58d-4f82c4903b87`; conflicting GUID is `2a34579b-a651-42e1-ba25-6deb7bf530f6`. Independent saved-family metadata verification and Timber GUID screenshot evidence remain pending. No current read-only auditor implementation exists.
+
+## Current local M01 status
+
+M00 is published as 444fab3. M01 was authorized and implemented locally after that baseline. Its loader, discovery and preflight have 17 passing CPython tests; five runtime sources compile with installed IronPython 2.7.12. M01 local evidence now covers button loading, controlled/edge/empty discovery summaries and unsupported-schema rejection, plus user-reported cancellation at both dialogs. Other live edge-case checks and M02–M06 remain NOT_RUN. Do not reimplement M01 from the historical starting instructions above without first inspecting the current branch. This milestone package is prepared for the authorized local M01 commit; no M01 push is authorized. The user is working locally; Cloud is a future continuation option, not a current requirement.
+
+The recorded M01 acceptance scope is in [M01_MANUAL.md](../tests/M01_MANUAL.md). Do not begin M02 until authorized. A READY preflight is not a family audit PASS.

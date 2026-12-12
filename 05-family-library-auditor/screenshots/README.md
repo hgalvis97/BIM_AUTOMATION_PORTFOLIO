@@ -10,3 +10,13 @@ These four user-supplied preparation screenshots were reviewed for visible techn
 | [09-elbow-incorrect-parameter-binding.png](09-elbow-incorrect-parameter-binding.png) | Shared parameter, Text, Identity Data, Instance selected | Does not prove final save or GUID |
 
 Timber GUID evidence and a complete type inventory remain pending. Screenshots numbered 01–05 are not available in the project and are not required to fabricate or block M00 technical staging; their subjects can be captured later if useful. All Revit integration results remain NOT_RUN.
+
+## M01 local discovery evidence
+
+[10-m01-controlled-family-discovery.png](10-m01-controlled-family-discovery.png) shows the loaded button in Revit 2024.3, seven validated configuration checks, five sorted candidates and six excluded backups. This verifies the observed discovery summary only. Other local M01 cases and all family-reading/auditing integration remain pending; see [validation log](../docs/VALIDATION_LOG.md).
+
+[11-m01-invalid-family-discovery.png](11-m01-invalid-family-discovery.png) confirms one candidate (invalid-family.rfa) and zero backups in the edge-case folder. This is filename discovery, not file-opening or validity verification.
+
+[12-m01-empty-folder-discovery.png](12-m01-empty-folder-discovery.png) confirms zero candidates and zero backups for outputs/m01-empty, with the normal empty-folder message and no visible error.
+
+[13-m01-unsupported-schema-rejected.png](13-m01-unsupported-schema-rejected.png) shows the expected unsupported-schema alert in Revit 2024.3. Both cancellation results are user-reported and have no screenshot. See the validation log for the exact M01 acceptance scope.

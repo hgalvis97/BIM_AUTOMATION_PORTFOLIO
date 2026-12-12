@@ -4,7 +4,7 @@
 
 M00 establishes test data and acceptance criteria for the Revit Family Library Auditor. The residential construction scenario covers architecture, structure and mechanical/plumbing content with varied metadata and parametric behavior. It uses a synthetic portfolio standard, with no company-specific rules.
 
-The five controlled conditions were prepared manually in Revit by the user. Their exact saved contents have not been independently verified through the Revit API. The auditor, discovery UI and reporting pipeline are not implemented. No integration tests have run.
+The five controlled conditions were prepared manually in Revit by the user. Their exact saved contents have not been independently verified through the Revit API. M01 now implements the discovery UI and structural configuration validation. Document reading, standards evaluation and reporting remain unimplemented. No Revit integration tests have run; see [M01 acceptance](../tests/M01_MANUAL.md).
 
 ## Development environment
 

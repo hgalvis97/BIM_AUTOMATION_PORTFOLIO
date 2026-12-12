@@ -1,6 +1,6 @@
 # Family standards configuration contract v1.0.0
 
-Source: [config/family_standards.json](../config/family_standards.json). This is a declarative contract for future implementation, not an implemented validator or an audit result.
+Source: [config/family_standards.json](../config/family_standards.json). The M01 loader and structural validator are implemented in `p05_family_audit.configuration`; evaluating Revit family metadata remains a future milestone. This document does not report audit results.
 
 ## Structure
 
@@ -51,4 +51,14 @@ Original manifest rows use BASELINE_ONLY and have no implied standards result. T
 
 ## Migration from the draft
 
-This replaces the `0.1.0` draft with empty rules and introduces the named residential standard, explicit shared/nonempty policies and check definitions. No configuration loader has shipped, so no executable migration is required. Future loaders must reject unknown schema versions and malformed or contradictory rules. `examples/family_selection.json` remains historical evidence; `tests/fixture_manifest.csv` is the current file snapshot. The former example expectations now point to the authoritative matrix under tests.
+This replaces the `0.1.0` draft with empty rules and introduces the named residential standard, explicit shared/nonempty policies and check definitions. The local M01 loader accepts only schema 1.0.0 and rejects the older empty/category-limited draft. It rejects unknown/missing fields, unsupported policy values, duplicate JSON keys/rule IDs/checks and incomplete rule sets before discovery. `examples/family_selection.json` remains historical evidence; `tests/fixture_manifest.csv` is the current file snapshot. The former example expectations now point to the authoritative matrix under tests.
+
+## M01 executable validation
+
+The loader reads UTF-8 JSON with an optional BOM, rejects malformed encodings and non-JSON NaN/Infinity constants, and requires exact documented keys at configuration, parameter-definition and rule levels. Names/IDs/versions/status are nonblank text without outer whitespace. Shared GUIDs must use hyphenated nonzero GUID syntax; the loader does not substitute the expected corporate GUID for the configured value. It does not require a particular UUID generation version.
+
+Shared-required/allow-empty must be JSON booleans true/false, not integer or string lookalikes. Supported policy values are exactly Text, type, Identity Data, nonblank, every_family_type and trim_before_nonblank_check. All seven checks must occur exactly once with unique rule IDs, their documented failure codes and ERROR severity. The schema currently does not accept optional or category-specific rules. Custom standard/parameter names and canonical GUIDs remain configurable within these supported semantics.
+
+Cancellation of configuration selection exits before loading. Invalid configuration exits before the folder picker or enumeration. Folder cancellation exits before discovery. A READY preflight result means the configuration and file list are available; it never means the families comply. M01 performs no document opening or parameter evaluation. See [M01 acceptance](../tests/M01_MANUAL.md) for local checks.
+
+Export header/key/enum conventions for the later producer are frozen in [EXPORT_CONTRACT.md](EXPORT_CONTRACT.md); no audit export is produced by M01.

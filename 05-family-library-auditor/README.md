@@ -1,6 +1,6 @@
 # Revit Family Library Auditor
 
-**M00 — Test Data Preparation:** finalized for staged review, including all eleven fixtures and the technical Cloud handoff. **Independent Revit/API verification: pending.** The auditor is not implemented and no integration tests have run.
+**M01 — Discovery and configuration validation: IMPLEMENTED / STATIC_CHECKED / PURE_TESTED.** Seventeen CPython tests pass; five runtime sources compile with IronPython 2.7.12. **REVIT_TESTED: M01 LOCAL ACCEPTANCE RECORDED** — four screenshot-observed cases and two user-reported cancellation cases. Full evidence and limitations are in [M01 acceptance](tests/M01_MANUAL.md). Document opening, metadata auditing and exports are not implemented yet.
 
 Project branch: `feature/05-family-library-auditor`. This project prepares a read-only audit of loadable Revit families for a multidisciplinary residential content library.
 
@@ -29,7 +29,7 @@ tests/           Expected matrix, manifest, inventory and manual checks
 examples/        Historical original baseline and matrix pointer
 screenshots/     Four user-supplied Revit preparation screenshots
 sample-models/   Five originals, five controlled copies, invalid text (eleven selected files tracked; backups ignored)
-src/             Reserved extension structure; no auditor code yet
+src/             M01 pyRevit entrypoint and pure configuration/discovery helpers
 outputs/         Local reports (ignored)
 ```
 
@@ -37,4 +37,8 @@ Original and controlled RFA files remain unchanged. Exact Git exceptions now all
 
 ## Next milestone
 
-Review the staged M00 resources and approve Commit 02 when ready. No commit or push has been performed. See [technical plan](PLAN.md), [Cloud handoff](docs/CODEX_CLOUD_HANDOFF.md), [repository readiness](docs/REPOSITORY_READINESS.md) and [local integration instructions](tests/REVIT_INTEGRATION.md). Cloud implementation begins with M01 only after authorization and availability of the approved branch. Independent saved-file verification and Timber GUID evidence remain pending; all real integration results are NOT_RUN.
+M00 was committed and published as `444fab3`. M01 is implemented locally; this package is prepared for its authorized milestone commit. No M01 push is authorized. [M01 local acceptance](tests/M01_MANUAL.md) is recorded for discovery, empty input, unsupported-schema rejection and user-reported cancellation. Review the local changes for a milestone commit before authorizing M02 document lifecycle work. Independent saved-file metadata verification and Timber GUID evidence remain pending.
+
+M01 validates the selected UTF-8 JSON before folder selection/discovery, excludes four-digit numbered backups case-insensitively, sorts names deterministically, skips subdirectories/symlinks and rejects case-only filename collisions. It lists RFA candidates without opening them, so the deliberately invalid fixture is still a candidate. Names and paths are escaped in the output. Both dialogs can be cancelled quietly.
+
+See the [configuration contract](docs/CONFIGURATION.md), [future export contract](docs/EXPORT_CONTRACT.md), [technical plan](PLAN.md) and [full later integration procedure](tests/REVIT_INTEGRATION.md). No Revit document API is imported by M01.
