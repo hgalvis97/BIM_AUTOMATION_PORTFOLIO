@@ -1,6 +1,2 @@
-fixture_id,relative_path,intended_condition,expected_result,expected_reason,preparation_status,actual_result
-P05-F01,sample-models/02-controlled-test-families/Door-Interior-Single-Flush_Panel-Wood.rfa,correct_shared_text_type_identity_data_and_all_types_nonblank,PASS,compliant,IN_PROGRESS,NOT_RUN
-P05-F02,sample-models/02-controlled-test-families/Window-Fixed.rfa,required_parameter_absent,FAIL,missing_parameter,PENDING,NOT_RUN
-P05-F03,sample-models/02-controlled-test-families/Base Cabinet-Double Door.rfa,correct_parameter_with_at_least_one_type_blank,FAIL,empty_value,PENDING,NOT_RUN
-P05-F04,sample-models/02-controlled-test-families/Elbow - PVC - Sch 40.rfa,correct_shared_parameter_with_instance_binding,FAIL,wrong_binding,PENDING,NOT_RUN
-P05-F05,sample-models/02-controlled-test-families/Timber.rfa,same_parameter_name_with_different_shared_guid,FAIL,guid_mismatch,PENDING,NOT_RUN
+"status","authoritative_matrix","note"
+"SUPERSEDED","tests/expected_results.csv","Use the six-case test matrix; original file hashes remain in examples/family_selection.json."

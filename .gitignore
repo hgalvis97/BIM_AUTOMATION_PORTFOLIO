@@ -50,3 +50,14 @@ Desktop.ini
 # Keep sample model directories
 # but ignore Revit files inside
 !**/sample-model/.gitkeep
+
+# Private AI development instructions
+/AGENTS.md
+/AGENTS.override.md
+/CONTEXT.md
+/00_PORTFOLIO_ROADMAP.md
+/*MASTER_ROADMAP*
+/private/
+/personal/
+/career/
+/.private/

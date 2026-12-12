@@ -1,38 +1,40 @@
 # Revit Family Library Auditor
 
-Commit 01 — Environment & BIM Standards
+**M00 — Test Data Preparation:** finalized for staged review, including all eleven fixtures and the technical Cloud handoff. **Independent Revit/API verification: pending.** The auditor is not implemented and no integration tests have run.
 
-Status: **IMPLEMENTED / STATIC_CHECKED** for environment documentation and BIM standard definition. **REVIT_TESTED: NOT RUN.** The auditor, discovery UI and export pipeline are not implemented yet.
+Project branch: `feature/05-family-library-auditor`. This project prepares a read-only audit of loadable Revit families for a multidisciplinary residential content library.
 
-This project will inspect local loadable Revit families without saving changes and report inventory and standards findings. This first commit establishes the workspace, selected family baseline and shared parameter identity.
+## Preparation deliverables
+
+- [Test environment and workflow](docs/test-environment.md): acquisition, family behavior, language issue, evidence and remaining checks.
+- [Residential BIM Content Standard v1.0](config/family_standards.json) and [configuration contract](docs/CONFIGURATION.md).
+- [Canonical shared definition](config/shared_parameters.txt) and [conflict definition](config/shared_parameters_conflict.txt), differing only by GUID.
+- [Expected results](tests/expected_results.csv): door PASS; window, cabinet, elbow and Timber FAIL for deliberate conditions; invalid file ERROR. Actual results remain NOT_RUN.
+- [Fixture manifest](tests/fixture_manifest.csv): actual sizes and SHA-256 for five originals, five controlled copies and one intentionally invalid text fixture.
+- [Full local fixture inventory](tests/fixture_inventory.csv): selected files and six preserved Revit backups.
+- [Manual verification checklist](tests/manual_test_plan.md), [validation log](docs/VALIDATION_LOG.md) and [applied Git tracking policy](docs/GIT_FIXTURE_TRACKING_PROPOSAL.md).
+
+## Environment and standard
+
+Target: Windows, Revit 2024.3 in English, pyRevit 7.1, IronPython and VS Code. See [observed environment evidence](docs/ENVIRONMENT.md); exact installed update and active engine remain unverified.
+
+The custom standard requires shared Text parameter `Portfolio_ContentCode`, GUID `f19af914-3a22-451e-b58d-4f82c4903b87`, Type scope, Identity Data group and nonblank text on every type. It applies to every selected input family without category restrictions. The conflict definition uses GUID `2a34579b-a651-42e1-ba25-6deb7bf530f6` with the same name and properties.
 
 ## Workspace
 
 ```text
-config/          Shared parameter definition and machine-readable standard
-docs/            Environment, BIM standards and verification evidence
-examples/        Sanitized family selection and original SHA-256 baseline
-src/             Reserved pyRevit extension structure (no installed button yet)
-tests/           Manual acceptance checklist
-screenshots/     Reserved for actual Revit evidence
-sample-models/   Local original and controlled RFA files; ignored by Git
-outputs/         Local generated reports; ignored by Git
+config/          Shared definitions and configurable requirements
+docs/            Technical workflow, contracts, evidence and Git proposal
+tests/           Expected matrix, manifest, inventory and manual checks
+examples/        Historical original baseline and matrix pointer
+screenshots/     Four user-supplied Revit preparation screenshots
+sample-models/   Five originals, five controlled copies, invalid text (eleven selected files tracked; backups ignored)
+src/             Reserved extension structure; no auditor code yet
+outputs/         Local reports (ignored)
 ```
 
-Branch: `feature/05-family-library-auditor`. Work is restricted to this project folder. Existing plans remain local context and are excluded from this commit.
-
-## Environment and selected content
-
-Target: Windows, Revit 2024.3 with English UI, pyRevit 7.1 and IronPython. English replaced Spanish during family acquisition. See [environment evidence](docs/ENVIRONMENT.md) for what was actually observed and what remains unverified.
-
-Five local families were acquired individually through Load Autodesk Family: a door, a fixed window, a base cabinet, a PVC elbow and timber. Categories and characteristics reported during preparation are documented in [test environment and preparation](docs/test-environment.md); independent inspection of the saved RFA inventories remains pending. See [family selection and original hashes](examples/family_selection.json). No family binaries are distributed in this repository.
-
-## BIM standard
-
-`Portfolio_ContentCode` must be a shared **Text / Type** parameter under **Identity Data**, with GUID `f19af914-3a22-451e-b58d-4f82c4903b87` and a nonblank value for every audited type. The existing definition is preserved in [shared_parameters.txt](config/shared_parameters.txt). [family_standards.json](config/family_standards.json) records the initial standard; its category rules remain empty until actual categories are verified. It is not an executable audit configuration yet.
-
-Read [BIM standards](docs/BIM_STANDARDS.md) and the [manual checklist](tests/manual_test_plan.md) before preparing variants. Do not edit original RFA files.
+Original and controlled RFA files remain unchanged. Exact Git exceptions now allow the eleven selected fixtures; backups, outputs and private context remain excluded. Commit approval is pending. Before pushing Autodesk content, confirm repository privacy and applicable content-use permissions.
 
 ## Next milestone
 
-Resume **M00.3 — Controlled Test Fixtures** with the door PASS case already being edited by the user. Follow the [family-specific expected results](examples/expected_results.csv) and [resumption checklist](docs/test-environment.md#resumption-checklist). Commit 02 will record completed fixture preparation and expected findings. Then finish configurable rules and begin M01 discovery. See [verification log](docs/VALIDATION_LOG.md) for current limitations.
+Review the staged M00 resources and approve Commit 02 when ready. No commit or push has been performed. See [technical plan](PLAN.md), [Cloud handoff](docs/CODEX_CLOUD_HANDOFF.md), [repository readiness](docs/REPOSITORY_READINESS.md) and [local integration instructions](tests/REVIT_INTEGRATION.md). Cloud implementation begins with M01 only after authorization and availability of the approved branch. Independent saved-file verification and Timber GUID evidence remain pending; all real integration results are NOT_RUN.

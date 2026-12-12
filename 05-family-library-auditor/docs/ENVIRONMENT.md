@@ -38,3 +38,7 @@ No Revit UI actions, document upgrades, family saves, installations or extension
 ## Reconciled preparation context
 
 See [test-environment.md](test-environment.md) for acquisition steps, the change from Spanish to English, reported family characteristics and the agreed fixture assignments. Preparation observations supplied by the user are distinct from independent inspection of the saved RFA files and from automated auditor acceptance.
+
+## Current M00 snapshot
+
+The user subsequently closed the working families. All eleven selected fixture hashes are now recorded in [tests/fixture_manifest.csv](../tests/fixture_manifest.csv); earlier door lock notes describe the historical snapshot. Manually prepared conditions are documented in [test-environment.md](test-environment.md); independent saved-file/API verification remains pending.

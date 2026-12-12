@@ -1,73 +1,116 @@
 # Test Environment & BIM Standards
 
-## Purpose and evidence
+## Scope and status
 
-Prepare a reproducible multidisciplinary residential content library before implementing the Family Library Auditor. This document reconciles the earlier preparation discussion with the files now present in the repository. It records technical decisions only.
+M00 establishes test data and acceptance criteria for the Revit Family Library Auditor. The residential construction scenario covers architecture, structure and mechanical/plumbing content with varied metadata and parametric behavior. It uses a synthetic portfolio standard, with no company-specific rules.
 
-Evidence levels are explicit: local files and original hashes were inspected; acquisition history and family characteristics below were reported during preparation; the supplied latest door screenshot was visually reviewed. These do not constitute automated Revit acceptance or independent inspection of every saved RFA.
+The five controlled conditions were prepared manually in Revit by the user. Their exact saved contents have not been independently verified through the Revit API. The auditor, discovery UI and reporting pipeline are not implemented. No integration tests have run.
 
-## Environment and language
+## Development environment
 
-Target: Windows, Revit 2024.3, English UI, pyRevit 7.1, IronPython, VS Code and Git/GitHub. See [ENVIRONMENT.md](ENVIRONMENT.md) for actual installation checks and remaining release/engine verification.
+Target: Autodesk Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows, Visual Studio Code, Git and GitHub. Branch: `feature/05-family-library-auditor`.
 
-The door type catalog produced warnings about English parameter names while Revit was running in Spanish. The user then reported switching Revit to English. The latest supplied Family Types / Parameter Properties screenshot also displays English UI. Language mismatch was the working explanation; resolution and dimensional correctness of every saved type still require verification.
+[ENVIRONMENT.md](ENVIRONMENT.md) separates the target from observed installation evidence. English UI is visible in supplied screenshots. Exact Revit update, active pyRevit attachment and runtime still require local confirmation. Registry restrictions prevented complete CLI attachment inspection. GitHub read/write access was verified previously; this finalization remains uncommitted and unpublished pending staged review.
 
-Use stable API identities for built-in parameters and category keys, and GUIDs for shared parameters. Translated labels and type names are presentation data, not substitutes for identity. Do not derive measured dimensions from type names.
+## Selected residential library
 
-## Family acquisition and selection
+The same filenames exist in `sample-models/01-original-families/` and `sample-models/02-controlled-test-families/`:
 
-Acquire only the required individual families; no full content library installation is needed for this workflow.
+| Filename | Reported category | Discipline | Preparation observations |
+|---|---|---|---|
+| `Door-Interior-Single-Flush_Panel-Wood.rfa` | Doors | Architecture | Type catalog and dimensional parameters; evidence includes a 24-inch by 80-inch type |
+| `Window-Fixed.rfa` | Windows | Architecture | Six loaded types reported during preparation |
+| `Base Cabinet-Double Door.rfa` | Casework | Architecture | Width, Height, Depth and material parameters reported |
+| `Elbow - PVC - Sch 40.rfa` | Pipe Fittings | Mechanical / Plumbing | One Standard type, instance defaults, formulas and lookup tables reported |
+| `Timber.rfa` | Structural Framing | Structure | Seven loaded types reported during preparation |
+
+Reported counts and category labels are context, not verified saved-file inventories. Exact type counts, affected type names, values and language-independent category identifiers remain pending local verification. Earlier door screenshots showed different current types; none establishes the complete saved inventory. Do not derive actual dimensions from type names.
+
+## Acquisition workflow and type catalogs
 
 1. Open a practice project and select Insert > Load Autodesk Family.
-2. Search for each selected family, using the appropriate English content region available in the service.
-3. Choose the needed types when a catalog is offered.
-4. Find the loaded family under Project Browser > Families and save it as an RFA, or use Edit and Save As > Family.
-5. Preserve the saved original in `sample-models/01-original-families/`; make working copies in `sample-models/02-controlled-test-families/`.
-6. Confirm the saved file's compatibility, category, actual types and dimensions independently before using it as ground truth.
+2. Search for each individual family in the appropriate available English content region. Do not install a full content package for this sample.
+3. Select the desired catalog entries when a type catalog is offered.
+4. Locate the loaded family under Project Browser > Families and save it as an independent RFA, or use Edit and Save As > Family.
+5. Preserve it in `01-original-families/` and prepare controlled copies in `02-controlled-test-families/`.
+6. Inspect the saved family independently for compatibility, category, type inventory and dimensions.
 
-| Local filename | Reported category | Discipline | Preparation observations |
-|---|---|---|---|
-| `Door-Interior-Single-Flush_Panel-Wood.rfa` | Doors | Architecture | Type catalog and dimensions; five 80-inch-high sizes were initially proposed, not confirmed as the saved inventory |
-| `Window-Fixed.rfa` | Windows | Architecture | Six loaded types reported |
-| `Base Cabinet-Double Door.rfa` | Casework | Architecture | Width, Height, Depth and material parameters reported |
-| `Elbow - PVC - Sch 40.rfa` | Pipe Fittings | Mechanical / Plumbing | One Standard type, instance defaults, formulas and lookup tables reported; retain the single type |
-| `Timber.rfa` | Structural Framing | Structure | Seven loaded types reported |
+Type catalogs select configurations during loading; the catalog choices initially proposed are not proof of which types were actually saved. The cabinet is a possible project 07 seed, subject to verifying editable type dimensions and geometry regeneration.
 
-The latest door screenshot shows the current type label `34" x 84"`, which differs from the initially proposed 80-inch selection. Record the actual saved type list instead of assuming the earlier proposal was used. Original hashes remain in [family_selection.json](../examples/family_selection.json); reported characteristics do not overwrite that baseline.
+## Type, instance, formulas and lookup tables
 
-The cabinet is a candidate for reuse in project 07. Its dimensions must be verified as editable type parameters that regenerate geometry before it can be accepted as a seed family. Project 06 must reuse the canonical shared GUID; retain the wrong-GUID case as a separate negative test rather than automatically replacing its definition.
+A type parameter is configured per family type; an instance parameter can vary between placed elements. The fixture standard requires a Type parameter. The elbow deliberately uses Instance scope to test rejection. Keep its single Standard type; no extra types are required for this case.
 
-## Shared parameter requirements
+The elbow's dimensional defaults, formulas and lookup tables illustrate behavior beyond a list of type sizes. Do not interpret an instance default in a family file as the value of every placed instance. Formula-driven values are not evidence of direct editability. This preparation does not modify formulas, lookup tables, connectors or geometry.
 
-The existing `config/shared_parameters.txt` defines `Portfolio_ContentCode`, GUID `f19af914-3a22-451e-b58d-4f82c4903b87`, Text, definition group `Portfolio_Standards`, visible and user modifiable, with Hide When No Value disabled. Preserve that file and GUID.
+## Language compatibility
 
-When adding it to a family, choose **Type** and **Identity Data**. Each audited type must have a nonblank value. Required/nonblank are audit rules, not restrictions automatically imposed by the text definition. This is a synthetic portfolio standard, not an employer standard.
+During door acquisition, English catalog parameter names produced warnings in Spanish Revit. The user subsequently changed Revit to English. Localization mismatch was the working explanation; a successful reload and all dimensional values still need independent confirmation.
 
-## Controlled cases and commit sequence
+Use stable API identifiers for built-in parameters and category identity, and GUIDs for shared parameters. Visible translated labels should not determine identity. The configuration's English Text and Identity Data labels are semantic requirements; the future reader must normalize API metadata without relying on UI language.
 
-| Working family | Intended condition | Expected result | Preparation status |
-|---|---|---|---|
-| Door | Correct GUID, Text, Type, Identity Data, values on every type | PASS | IN PROGRESS; user editing |
-| Window | Parameter absent | FAIL: missing parameter | PENDING |
-| Base cabinet | Correct parameter, blank on at least one type | FAIL: empty value | PENDING |
-| PVC elbow | Correct shared definition, Instance binding | FAIL: wrong binding | PENDING |
-| Timber | Same name, different shared GUID | FAIL: GUID mismatch | PENDING |
+## Shared parameter definitions
 
-The assignments describe deliberate fixtures, not defects attributed to Autodesk content. [expected_results.csv](../examples/expected_results.csv) stores planned outcomes separately from actual results, which remain NOT_RUN. Supplementary cases include an independent invalid file, non-applicable category and a document already open by the user.
+| Property | Canonical definition | Conflict definition |
+|---|---|---|
+| File | `config/shared_parameters.txt` | `config/shared_parameters_conflict.txt` |
+| GUID | `f19af914-3a22-451e-b58d-4f82c4903b87` | `2a34579b-a651-42e1-ba25-6deb7bf530f6` |
+| Definition group | Portfolio_Standards | Portfolio_Standards |
+| Name / data type | Portfolio_ContentCode / TEXT | Portfolio_ContentCode / TEXT |
+| Visible / user modifiable / hide when no value | 1 / 1 / 0 | 1 / 1 / 0 |
 
-- **Commit 01 — Environment & BIM Standards:** `43cf71b`; structure, selection, shared definition and initial documentation.
-- **Documentation reconciliation:** this update; records the preparation context and corrected language/group requirements.
-- **Commit 02 — Controlled Test Fixtures:** pending; record actual saved types, fixture hashes, independently inspected conditions and expected findings before developing the auditor.
-- **M01–M06:** discovery/rules, document lifecycle, inventory, standards validation, reports, then Revit acceptance. Fixture preparation is M00 and does not complete these implementation milestones.
+Both definitions retain UTF-16 LE with BOM, tabs, headers and line endings. Replacing the conflict GUID with the canonical GUID reconstructs the original bytes exactly. Both GUIDs are valid, distinct UUID v4 values. Neither definition was changed during this M00 update. See [validation evidence](VALIDATION_LOG.md) for hashes.
 
-## Resumption checklist
+The definition group organizes the TXT file. **Type** scope and the **Identity Data** family UI group are assigned when adding the parameter to a family. Every type must contain nonblank text after trimming whitespace. Revit's definition file does not automatically enforce required values.
 
-1. Continue in `feature/05-family-library-auditor`, in the existing door working copy. Do not overwrite or forcibly close it.
-2. The latest screenshot has Shared parameter and Type selected, but says `<No parameter selected>` and still groups under Dimensions. Select `Portfolio_ContentCode` from `Portfolio_Standards`, change the group to Identity Data, and verify Text before accepting.
-3. Record the actual door type names and fill every type with a synthetic nonblank content code. The screenshot alone does not prove the parameter has been added or values saved.
-4. Save only the working copy when ready; after the user closes it, record its hash and manual expected findings. Keep original hashes unchanged.
-5. Prepare the other four agreed cases and record type-specific expected findings, then make Commit 02. Finish category keys and configurable rules before starting audit execution.
+[family_standards.json](../config/family_standards.json) defines Residential BIM Content Standard v1.0. Its structure and rule semantics are described in [configuration contract](CONFIGURATION.md). It applies to all selected input families without category restrictions. The configuration is defined; its loader and evaluator are not implemented.
 
-## Evidence to retain
+## Controlled expected results
 
-Capture the five-file library, actual door types, cabinet parameters, elbow formulas/lookup tables and shared parameter definition. The localization warning is useful optional evidence. Screenshots must be sanitized before publishing. No screenshots have been copied into the public repository by this documentation update; the source image was reviewed in place.
+| Fixture | Expected finding | Expected status |
+|---|---|---|
+| Door | NONE | PASS |
+| Window | MISSING_PARAMETER | FAIL |
+| Cabinet | EMPTY_VALUE | FAIL |
+| Elbow | WRONG_PARAMETER_SCOPE | FAIL |
+| Timber | GUID_MISMATCH | FAIL |
+| Intentional invalid text file | FILE_OPEN_ERROR | ERROR |
+
+[tests/expected_results.csv](../tests/expected_results.csv) is the authoritative six-case matrix. Expected outcomes do not assert that the auditor ran. Actual statuses are NOT_RUN; unavailable counts, values and affected types are explicitly PENDING_LOCAL_VERIFICATION. These deliberate conditions are not claims of defects in Autodesk content.
+
+The invalid fixture is a 166-byte UTF-8 text file at `sample-models/03-edge-cases/invalid-family.rfa`, containing an explicit intentional-invalid message. It was created independently; no valid family was corrupted.
+
+## Manifest, inventory and preservation
+
+[tests/fixture_manifest.csv](../tests/fixture_manifest.csv) records eleven selected fixtures: five originals, five controlled copies and the invalid file. Each has its actual size and SHA-256, with project-relative paths. Category labels are reported context, explicitly pending API verification. Original rows are BASELINE_ONLY and are not expected to pass the synthetic standard.
+
+All eleven were readable after the user closed working documents. All five originals match [the initial baseline](../examples/family_selection.json). Four controlled copies differ from their originals; the window is byte-identical to its original, consistent with an intentionally absent parameter but not proof of absence. Hashes identify bytes, not Revit parameter validity. Recalculate after any future save.
+
+[tests/fixture_inventory.csv](../tests/fixture_inventory.csv) identifies six numbered Revit backups in the controlled folder: cabinet .0001, door .0001 and .0002, elbow .0001, and Timber .0001 and .0002. They remain untouched and excluded from the selected fixtures. No additional temporary, journal, cache or unexpected files were found under sample-models during this inspection. No originals, controlled families or backups were renamed, overwritten or deleted.
+
+The initial examples baseline is historical evidence, including the earlier door lock. [examples/expected_results.csv](../examples/expected_results.csv) is now a pointer to the authoritative test matrix, preventing two conflicting copies of expectations.
+
+## Screenshots and evidence limits
+
+- [06 — Door content code](../screenshots/06-compliant-door-content-code.png): Identity Data shows Portfolio_ContentCode = DOOR-INT-2480 for the visible 24-inch by 80-inch type. It does not establish every type's value or the shared GUID.
+- [07 — Window missing parameter](../screenshots/07-window-missing-parameter.png): the visible parameter list has no Portfolio_ContentCode entry; full API absence still needs confirmation.
+- [08 — Cabinet empty value](../screenshots/08-cabinet-empty-parameter.png): Portfolio_ContentCode is visible and blank for the visible 36-inch type; GUID and all types remain unverified.
+- [09 — Elbow scope](../screenshots/09-elbow-incorrect-parameter-binding.png): Shared parameter, Text, Identity Data and Instance are selected. The screenshot alone does not prove the final saved state or GUID.
+
+Timber GUID evidence is still missing. Additional library/type-catalog/definition screenshots are useful but not fabricated. Evidence filenames do not constitute auditor PASS results.
+
+## Source control and next steps
+
+[Applied Git fixture tracking policy](GIT_FIXTURE_TRACKING_PROPOSAL.md) records the eleven exact RFA exceptions authorized for staged review. The technical plan and complete fixture package are prepared for Cloud; six backups, unrelated files, outputs and private context remain excluded. Original bytes are preserved. Commit requires final staged approval; pushing Autodesk-derived content additionally requires confirmation of repository privacy and content-use permissions.
+
+Commit 01 is `43cf71b`; preparation-context documentation is `a8079ae`. Commit 02 remains pending approval. M00 technical preparation is finalized for staging, including [PLAN.md](../PLAN.md), [Cloud handoff](CODEX_CLOUD_HANDOFF.md), [repository readiness](REPOSITORY_READINESS.md) and [local integration instructions](../tests/REVIT_INTEGRATION.md). This does not certify saved-family metadata or implement M01.
+
+Before implementation acceptance:
+
+1. Verify exact Revit release/build and active pyRevit engine.
+2. Independently inspect all saved categories, actual type names/counts and parameter metadata, including shared GUID, Text type, scope and Identity Data.
+3. Confirm all door type values, at least one blank cabinet value, window absence, elbow Instance scope and Timber conflict GUID. Record exact expected targets and evidence.
+4. Load both definition files manually in Revit and confirm compatibility. Restore the canonical definition selection after preparing the conflict case.
+5. Confirm file compatibility without unintended upgrade and retain unchanged original hashes. Record any save and refresh the manifest.
+6. Review the complete staged fixture package and obtain commit approval. Confirm repository privacy and content-use permissions before any push of Autodesk-derived content.
+7. Implement discovery and configuration validation in M01, then document lifecycle, inventory, rule evaluation, reporting and actual Revit acceptance.

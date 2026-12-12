@@ -1,0 +1,2 @@
+# Preserve exact fixture bytes, including the intentionally invalid text RFA.
+sample-models/**/*.rfa -text -diff
