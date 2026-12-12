@@ -4,7 +4,7 @@
 
 A collection of practical BIM automation projects focused on improving model data quality, reducing repetitive tasks, and connecting Building Information Modeling (BIM) with software development and data-driven construction workflows.
 
-This portfolio documents my development of automation tools using Python, the Autodesk Revit API, and pyRevit.
+This portfolio documents the development of automation tools using Python, the Autodesk Revit API, and pyRevit.
 
 **Focus Areas:** BIM Automation · VDC · AEC Technology · Data Analytics · Construction Technology
 
@@ -14,16 +14,17 @@ This portfolio documents my development of automation tools using Python, the Au
 
 ### 01 — BIM Model QA Checker
 
-**Status: Functional prototype — Tested in Revit 2024**
+**Status: Functional Prototype — Tested in Revit 2024**
 
 A custom pyRevit tool that analyzes door elements, extracts BIM parameters, identifies data quality issues, and generates an interactive quality assurance report.
 
 ![BIM QA Checker — Duplicate Mark Detection](01-bim-model-qa/screenshots/14-duplicate-mark-detection.png)
 
 **Key Features**
+
 - Automated collection of door instances using `FilteredElementCollector`.
 - Extraction of instance and type parameters.
-- Automatic conversion of dimensional values to millimeters.
+- Conversion of dimensional values to millimeters.
 - Detection of missing Marks, duplicate Marks, missing dimensions, and invalid dimensions.
 - Interactive QA reports with element navigation links.
 - Read-only model analysis.
@@ -31,10 +32,11 @@ A custom pyRevit tool that analyzes door elements, extracts BIM parameters, iden
 **Technologies:** Python, IronPython, pyRevit, Autodesk Revit API
 
 **Verified Results**
+
 - 16 door instances analyzed in an Autodesk sample model.
 - 5 distinct door types identified.
 - Missing Mark detection tested through controlled model changes.
-- Duplicate Mark detection verified using two door instances sharing Mark `206A`.
+- Duplicate Mark detection verified using two doors sharing Mark `206A`.
 
 [View Project Documentation](01-bim-model-qa/README.md) | [Explore Source Code](01-bim-model-qa/src/VDCTools.extension/VDC.tab/Quality%20Control.panel/Model%20QA.pushbutton/script.py)
 
@@ -42,34 +44,61 @@ A custom pyRevit tool that analyzes door elements, extracts BIM parameters, iden
 
 ### 02 — Batch Parameter Editor
 
-**Status: Planned**
+**Status: Functional Prototype — Published and Partially Verified in Revit 2024.3**
 
-A Revit automation tool designed to modify instance parameters across multiple selected elements through controlled API transactions.
+A custom pyRevit tool that enables controlled editing of instance text parameters across selected Revit elements.
 
-**Planned Features**
-- Multi-element selection.
-- Parameter validation.
-- Batch parameter updates.
-- Revit API transaction handling.
-- Operation summaries and error reporting.
+Unlike Project 01, which focuses on read-only model analysis, this project introduces model modifications through Revit API transactions.
 
-**Technologies:** Python, pyRevit, Autodesk Revit API
+![Batch Parameter Editor — Successful Update](02-batch-parameter-editor/screenshots/01-successful-batch-update.png)
+
+**Key Features**
+
+- Instance selection using the Revit API.
+- Batch editing of built-in `Comments`.
+- Single-element editing of `Mark`.
+- Automatic discovery of compatible instance text parameters.
+- Parameter validation based on availability, storage type, and editability.
+- Change preview and user confirmation.
+- Atomic updates using `DB.Transaction`.
+- Rollback handling and execution reports.
+
+**Technologies:** Python, IronPython, pyRevit 7.1, Autodesk Revit 2024.3 API
+
+**Verified Results**
+
+- Successfully updated 3 door instances.
+- Applied `QA TEST` to the Comments parameter.
+- Transaction committed successfully.
+- Verified updated values in Revit Properties.
+- Automatic parameter selection interface loaded with 2 selected doors.
+
+**Validation Notes**
+
+- Automatic discovery of custom parameters is implemented but has not received a complete controlled write test.
+- Transaction rollback handling is implemented; full test evidence remains pending.
+- Workshared model scenarios have not been validated.
+
+[View Project Documentation](02-batch-parameter-editor/README.md) | [Explore Source Code](02-batch-parameter-editor/src/BatchParameterTools.extension/VDC.tab/Parameter%20Tools.panel/Batch%20Editor.pushbutton/script.py)
 
 ---
 
 ### 03 — BIM Quantity Extractor
 
-**Status: Planned**
+**Status: Planned — Next Project**
 
-A BIM data extraction tool designed to collect model quantities, group elements by family and type, and prepare structured datasets for external analysis.
+A BIM data extraction tool designed to collect model quantities, group elements by category, family, and type, and prepare structured datasets for external analysis.
 
 **Planned Features**
-- Model quantity extraction.
-- Element grouping and aggregation.
-- Structured data export.
-- CSV reporting for Excel and Power BI workflows.
 
-**Technologies:** Python, Revit API, CSV, Data Analytics
+- Element collection using the Revit API.
+- Quantity extraction from supported model categories.
+- Family and type grouping.
+- Quantity aggregation.
+- Structured CSV export.
+- Data preparation for Excel and Power BI workflows.
+
+**Technologies:** Python, pyRevit, Autodesk Revit API, CSV, Data Analytics
 
 ---
 
@@ -79,42 +108,45 @@ A BIM data extraction tool designed to collect model quantities, group elements 
 |---|---|
 | Python | Automation logic and data processing |
 | Autodesk Revit API | Accessing and modifying BIM model data |
-| pyRevit | Custom Revit extensions and user interfaces |
-| IronPython | Python execution within the configured pyRevit environment |
-| Autodesk Revit 2024 | BIM development and testing |
+| pyRevit | Custom Revit extensions and interfaces |
+| IronPython | Scripting within pyRevit |
+| Autodesk Revit 2024.3 | BIM development and testing |
 | Visual Studio Code | Code development |
-| Git & GitHub | Version control and project documentation |
+| Git & GitHub | Version control and documentation |
 
 ## Development Approach
 
-Each project follows a structured development workflow:
+Each project follows an iterative workflow:
 
-1. **Problem Identification** — Define a practical BIM or construction workflow problem.
-2. **API Exploration** — Identify the relevant Revit elements, classes, and parameters.
-3. **Development** — Implement Python automation using reusable functions.
-4. **Validation** — Test functionality against sample BIM models.
-5. **Documentation** — Record the implementation, results, limitations, and future improvements.
+1. **Problem Identification** — Define a practical BIM workflow problem.
+2. **API Exploration** — Identify relevant Revit classes, elements, and parameters.
+3. **Development** — Implement a functional automation tool.
+4. **Validation** — Test against controlled Revit sample models.
+5. **Version Control** — Commit meaningful development milestones.
+6. **Documentation** — Record features, results, limitations, and future improvements.
+7. **Technical Review** — Review the Python concepts and Revit API decisions.
 
-The objective is to develop tools that solve practical problems while demonstrating an understanding of the underlying BIM data structures and software engineering concepts.
+The objective is to build practical solutions while developing a deeper understanding of BIM data structures and software engineering.
 
 ## Repository Structure
 
-```text
-BIM_AUTOMATION_PORTFOLIO/
-|
-|-- 01-bim-model-qa/
-|   |-- src/
-|   |-- screenshots/
-|   |-- sample-model/
-|   |-- README.md
-|
-|-- README.md
-|-- .gitignore
-```
+This repository is the complete portfolio. Each numbered folder is a separate project; development continues on a dedicated branch for each project.
 
-Projects 02 and 03 will be added as development progresses.
+| Project | Documentation | Current scope |
+|---|---|---|
+| 01 — BIM Model QA Checker | [README](01-bim-model-qa/README.md) | See project validation evidence |
+| 02 — Batch Parameter Editor | [README](02-batch-parameter-editor/README.md) | See project validation evidence |
+| 03 — BIM Quantity Extractor | [README](03-bim-quantity-extractor/README.md) | See project validation evidence |
+| 04 — BIM Smart QA | [README](04-bim-smart-qa/README.md) | See project validation evidence |
+| 05 — Family Library Auditor | [README](05-family-library-auditor/README.md) | Environment and BIM standards established; Revit validation pending |
+| 06 — Family Parameter Manager | [Plan](06-family-parameter-manager/PLAN.md) | Planned |
+| 07 — Parametric Family Generator | [Plan](07-parametric-family-generator/PLAN.md) | Planned |
+| 08 — Template Standards Auditor | [Plan](08-template-standards-auditor/PLAN.md) | Planned |
+| 09 — Template Standardizer | [Plan](09-template-standardizer/PLAN.md) | Planned |
+| 10 — Content Library Manager | [Plan](10-content-library-manager/PLAN.md) | Planned |
+| 11 — BIM Data Pipeline | [Plan](11-bim-data-pipeline/PLAN.md) | Planned |
 
-Revit project files and local development artifacts are excluded from version control.
+Code, configuration, technical plans, documentation and evidence are versioned. Local Revit models, backups, generated outputs and private context plans are excluded through `.gitignore`; project folders themselves are included.
 
 ## Professional Interests
 
@@ -122,7 +154,7 @@ My interests lie at the intersection of civil engineering, construction operatio
 
 I am particularly interested in applying automation and digital technologies to improve BIM coordination, construction productivity, information management, and decision-making in the Architecture, Engineering, and Construction (AEC) industry.
 
-This portfolio represents practical, hands-on learning and the progressive development of technical skills in BIM automation and VDC.
+This portfolio represents practical, hands-on learning and the progressive development of technical skills in BIM Automation, VDC, and Digital Construction.
 
 ## References
 
