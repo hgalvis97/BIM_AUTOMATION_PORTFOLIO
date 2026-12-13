@@ -110,3 +110,59 @@ The user previously confirmed both requested cancellation checks were completed 
 M01 local acceptance now covers observed controlled-folder discovery (5 candidates / 6 excluded backups), observed edge-folder discovery (1 / 0), observed empty-folder handling (0 / 0), observed unsupported-schema alert, and user-reported cancellation at both selection points. Combined with the 17 passing pure tests and IronPython syntax compilation, M01 implementation and its requested local acceptance are complete within that scope. Unsupported extra configuration variants/collision/failure paths have pure-test coverage only, not live UI evidence.
 
 After these user runs, all eleven fixture sizes and SHA-256 values were rechecked against the M00 manifest and match. This confirms bytes at the current snapshot; it is not an independent recording of Revit's open-document set. No family metadata audit, document lifecycle or M02–M06 result is inferred. No commit, push or next-milestone implementation was performed.
+
+## M01 publication and M02 implementation — 2026-12-12
+
+The user authorized pushing M01 and beginning M02. Commit 6154a66569db18f353a8c0c2a0480b0fe76d41a1 was pushed to origin/feature/05-family-library-auditor. No merge or unrelated project change was made.
+
+M02 IMPLEMENTED: a selectable M01/M02 workflow, dependency-injected lifecycle policy and Revit 2024 adapter. Before opening, enumerate user documents, compare canonical local paths, hash source bytes, extract/dispose BasicFileInfo, require the current host format/flags, recheck open-document state and verify bytes again. Unknown/failed version metadata never falls back to opening. It reports FILE_OPEN_ERROR with version_preflight phase, which does not itself prove corruption. Other readable versions are SKIPPED_INCOMPATIBLE.
+
+Owned documents are validated with IsFamilyDocument; OwnerFamily name and FamilyCategory are read with stable BuiltInCategory identity and ElementId.Value. Only newly owned documents are closed in finally with explicit Close(False). Read/close errors are retained; uncertain ownership, failed closure, changed source or final hash failure stops further inspection. Already-open/returned protected objects are never closed by policy. Final document counts are diagnostic only, not proof of identity preservation. No Transactions, parameter reads/edits, saves, upgrades, CSV exports or standards evaluation were added.
+
+API review: Revit 2024 references and installed RevitAPI.xml explicitly document BasicFileInfo.Extract for RFA, current/later version flags, in-memory OpenDocumentFile(String), Close(Boolean), family/category metadata and category BuiltInCategory. Installed pyRevit HOST_APP.app and CommandSwitchWindow signatures were inspected. This establishes the chosen documented route, not actual local API success. References and limitations are in M02_API_NOTES.md.
+
+PURE_TESTED: CPython 3.12.14 ran 40 tests successfully (17 M01 regression + 23 M02 controlled-adapter checks):
+
+```powershell
+& 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe' -B -m unittest discover -s 05-family-library-auditor/tests -p 'test_m0*.py' -q
+```
+
+Checks cover current/old/new/unknown versions, no fallback on BasicFileInfo failure, already-open detection including the second snapshot, returned protected object, uncertain ownership, null/open/read/non-family errors, close false/exception, hash changes/failures, info disposal and explicit False argument, stable category key versus localized name, and unknown category REVIEW. The doubles do not establish real Autodesk behavior. All eleven actual fixture sizes/hashes still match the M00 manifest through the M01 regression check.
+
+STATIC_CHECKED: seven runtime sources compiled with installed IronPython 2.7.12.0 via tests/check_ironpython_syntax.ps1. This is compilation only. M02 REVIT_TESTED: NOT_RUN, including known-current RFA preflight support, open/read/close, invalid-file result, user-document ownership and unchanged-source checks. Unsupported-release and forced close/read-error live fixtures/harnesses are not supplied. See tests/M02_MANUAL.md for independent acceptance.
+
+M02 changes remain local and uncommitted; no M02 push or M03 implementation was performed. Temporary pure-test files were created/removed only under ignored outputs; existing RFA files and definitions were not modified.
+
+## M02 local evidence 01 and empty-name correction — 2026-12-12
+
+User supplied [14-m02-first-inspection-empty-family-name.png](../screenshots/14-m02-first-inspection-empty-family-name.png). Revit 2024.3 displays complete rows for cabinet, door, elbow and Timber: COMPLETED, file format 2024, CLOSED_WITHOUT_SAVE, UNCHANGED and no read/close exception. Observed keys are OST_Casework, OST_Doors, OST_PipeFitting and OST_StructuralFraming. The window section is clipped after its COMPLETED line; its complete metadata/close/hash result and final application document counts are not visible and are not inferred.
+
+This provides partial real evidence of current-version BasicFileInfo preflight, open/read/category/close and reported source preservation for the visible rows. It also exposes a metadata presentation defect: Family is blank on those rows despite COMPLETED. Do not mark full M02 name acceptance PASS on this screenshot.
+
+Review of Revit 2024 Document.Title documentation, installed RevitAPI.xml and an Autodesk API forum report confirms OwnerFamily.Name may be empty and Document.Title is filename-derived. The adapter now preserves the actual internal_family_name, reads document_title separately and exposes display_family_name with family_name_source. It prefers a provided OwnerFamily.Name; otherwise Document.Title is display-only fallback with name status REVIEW. If neither exists, it reports UNAVAILABLE / REVIEW. It never silently substitutes the title or filename as an independently observed internal name. COMPLETED remains lifecycle completion, not a metadata-quality or standards PASS. No family is renamed or saved.
+
+Two regression checks were added for blank owner names and unavailable values; existing differing owner/title metadata checks confirm provenance. All 42 pure tests pass (17 M01 + 25 M02), and seven runtime sources compile with IronPython 2.7.12. Eleven fixture sizes/hashes still match the M00 manifest. Corrected display behavior in live Revit remains NOT_RUN pending a repeated controlled-folder run. Invalid-file and already-open cases, full document-set evidence and unavailable failure/version fixtures remain pending. No commit or push.
+
+## M02 local evidence 02 — name provenance and final document count
+
+Recorded 2026-12-12 (America/New_York). User supplied [15-m02-name-provenance-and-document-count.png](../screenshots/15-m02-name-provenance-and-document-count.png). Complete visible rows for elbow, Timber and Window-Fixed show COMPLETED, Document.Title display provenance, name status REVIEW, OwnerFamily.Name not provided, correct category/OST_* keys, format 2024, CLOSED_WITHOUT_SAVE, UNCHANGED and no read/close exception. The final line shows application document counts 2 before / 2 after. The top contains only the end of the door row; corrected door/cabinet name display is not independently inferred from the clipped screenshot.
+
+PASS for corrected fallback presentation in the three visible rows and for the visible window lifecycle result. REVIEW accurately preserves unavailable internal owner names; it is not a standards finding. Together with screenshot 14, all five fixture lifecycle/category results have visible evidence across the two runs, though their complete corrected name fields are not all shown in one capture. Equal document counts are diagnostic and do not independently prove document-set identity. Invalid-file, already-open and unavailable-version/failure live cases remain pending. No commit, push or fixture modification was performed for this evidence update.
+
+## M02 local evidence 03 — invalid file blocked before document open
+
+Recorded 2026-12-12 (America/New_York). User supplied [16-m02-invalid-family-blocked-at-preflight.png](../screenshots/16-m02-invalid-family-blocked-at-preflight.png). The edge folder contains one candidate. Its M02 record shows ERROR / FILE_OPEN_ERROR at version_preflight, close NOT_OPENED, source UNCHANGED, metadata NOT_READ, no read/close error and exception type displayed as Exception. Application document counts are 2 before / 2 after.
+
+PASS for the observed invalid-fixture preflight rejection and displayed preservation/count diagnostics. The metadata stays unread instead of being fabricated. No document-opening failure is inferred: the error was handled at BasicFileInfo preflight, and the code has no fallback to OpenDocumentFile. Equal document counts remain diagnostic only. The already-open protection check is the next local acceptance case; incompatible-release and induced read/close-failure live checks remain pending. No source/config changes, commit or push were performed for this evidence update.
+
+## Development tracking policy adjustment — 2026-12-12
+
+The user directed that resources not be excluded as private during active development, deferring privacy/publication cleanup. Removed privacy-only blocks from root/Project 05 ignore rules and made the current/historical Project 05 plans explicitly eligible. Older root-only privacy exclusions were also found in local .git/info/exclude; higher-priority root .gitignore negations override them without editing local Git metadata. Technical global rules follow those negations and still exclude generated/temp/environment artifacts within context folders.
+
+Verified both Project 05 plans, root/project instruction/context names and all eleven selected fixtures are eligible, while all six known backups, outputs, sample journals, unselected RFA and technical artifacts remain ignored. No existing RFA was modified; no staging, commit or push was performed. This supersedes prior privacy-based exclusion decisions for the adjusted scope; other project ignore files remain unchanged.
+
+## Authorized development publication for Cloud — 2026-12-12
+
+The user authorized publishing the current project resources and tracking-policy changes so Cloud can access them. Prepared the current M02 implementation, 42-test suite, source-labelled name handling, screenshots 14–16, local acceptance procedure, updated handoff, root instructions and historical plan. M02 remains partially locally verified; already-open and other recorded gaps are not promoted to PASS. No M03 implementation or main merge is authorized.
+
+Updated the handoff to a single current continuation state rather than conflicting historical starting prompts. The current PLAN.md/configuration/latest validation evidence are authoritative; the numbered plan is historical reference. No existing RFA or shared definition bytes were changed. The next commit/push transfers this development snapshot, not a claim of complete M02 integration acceptance.

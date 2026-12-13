@@ -1,8 +1,8 @@
 # Project 05 — Revit Family Library Auditor
 
-Technical development plan v4.2 — M00 published; M01 implemented with scoped local acceptance recorded.
+Technical development plan v4.3 — M00/M01 published; M02 implemented, local acceptance partial; development package authorized for publication.
 
-Branch: `feature/05-family-library-auditor`. Target: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows. M01 local acceptance: **RECORDED** (four screenshot-observed cases, two user-reported cancellations); M02–M06 integration remains **NOT_RUN**. M01 configuration/discovery code exists; document opening and audit evaluation are not implemented.
+Branch: `feature/05-family-library-auditor`. Target: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows. M01 local acceptance: **RECORDED** (four screenshot-observed cases, two user-reported cancellations); M02 integration is **PARTIAL**; M03–M06 remain **NOT_RUN**. M02 lifecycle/metadata reading is implemented locally; parameter inventory and audit evaluation are not implemented.
 
 ## Objective and scope
 
@@ -49,6 +49,8 @@ Acceptance: list/count match expected inputs, cancellation opens no documents, m
 Suggested commit: `feat(p05): discover family files and validate rules`.
 
 ## M02 — Family document lifecycle
+
+Implementation status: code and 25 controlled-adapter tests; Revit acceptance PARTIAL (screenshots 14–16). See [M02_MANUAL.md](tests/M02_MANUAL.md) and [API decisions](docs/M02_API_NOTES.md). The user authorized the current package commit/push for Cloud access; this does not complete pending M02 acceptance.
 
 Build: safe open/read/close wrapper, family-document/category checks, already-open skip, invalid/incompatible file errors and per-file outcome. Document how upgrade preflight is verified before relying on it.
 
@@ -130,4 +132,4 @@ Project 06 consumes the standard/findings, 10 consumes inventory and hashes, and
 
 ## Cloud starting task
 
-Read this plan, CONFIGURATION.md and CODEX_CLOUD_HANDOFF.md. Implement M01 only when authorized. Edit only this project. Preserve all eleven binary/text fixture bytes, private local plans and unrelated projects. Use fixture files for discovery/hash checks and synthetic DTOs for pure rule tests. Do not install Revit, claim Autodesk runtime execution, publish, merge, or advance milestones without authorization.
+Read this plan, CONFIGURATION.md and CODEX_CLOUD_HANDOFF.md. Resume only the milestone explicitly authorized by the user; M01 is complete and M02 has pending local acceptance. Edit only this project. Preserve all eleven binary/text fixture bytes, private local plans and unrelated projects. Use fixture files for discovery/hash checks and synthetic DTOs for pure rule tests. Do not install Revit, claim Autodesk runtime execution, publish, merge, or advance milestones without authorization.

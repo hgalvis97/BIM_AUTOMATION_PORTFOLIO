@@ -16,7 +16,7 @@ In Revit 2024, locate **VDC > Content Tools > Family Library Auditor**. Record t
 
 ## Execute M01 only
 
-1. Select `config/family_standards.json`. The dialog defaults to this project's config directory.
+1. In the updated workflow selector, choose **Discover files (M01)**, then select `config/family_standards.json`. The dialog defaults to this project's config directory.
 2. Select `sample-models/02-controlled-test-families/`. Expect **5 RFA candidates and 6 excluded backups**, sorted case-insensitively by filename. No parameter audit results should appear.
 3. Select `sample-models/03-edge-cases/` in a separate run. Expect **1 candidate**, invalid-family.rfa. M01 intentionally does not detect its invalid contents; FILE_OPEN_ERROR belongs to M02.
 4. Select an empty disposable folder under ignored outputs. Expect zero candidates and a normal summary.
@@ -43,7 +43,7 @@ The optional syntax check uses the already installed pyRevit IronPython 2.7 asse
 powershell.exe -NoProfile -File 05-family-library-auditor/tests/check_ironpython_syntax.ps1
 ```
 
-This compiles five runtime sources without executing them or importing pyRevit. It does not verify dialog behavior, JSON library availability inside the actual Revit engine or Revit integration. Pure-test mocks cover enumeration failures/collisions and callbacks, not Autodesk document behavior.
+This compiles the current runtime sources without executing them or importing pyRevit. It does not verify dialog behavior, JSON library availability inside the actual Revit engine or Revit integration. Pure-test mocks cover enumeration failures/collisions and callbacks, not Autodesk document behavior.
 
 Local evidence update: the user completed step 3; [11-m01-invalid-family-discovery.png](../screenshots/11-m01-invalid-family-discovery.png) shows one candidate and zero backups. Step 4 can use the prepared empty outputs/m01-empty directory. Remaining UI cases are NOT_RUN.
 

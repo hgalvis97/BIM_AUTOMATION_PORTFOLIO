@@ -8,7 +8,7 @@ def prepare_scan(select_configuration, select_folder):
     """Validate before folder selection/discovery; cancellation is terminal.
 
     Callbacks enable behavioral checks without mocking Autodesk documents.
-    This milestone intentionally has no document-opening callback at all.
+    Selection preflight intentionally has no document-opening callback at all.
     """
     configuration_path = select_configuration()
     if not configuration_path:

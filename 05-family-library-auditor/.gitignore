@@ -1,4 +1,7 @@
-/05_FAMILY_LIBRARY_AUDITOR_PLAN.md
+# Development resources are available to local and Cloud work.
+# PLAN.md is the current technical plan; the numbered plan is historical reference.
+!/PLAN.md
+!/05_FAMILY_LIBRARY_AUDITOR_PLAN.md
 /outputs/
 /sample-models/*
 !/sample-models/01-original-families/
@@ -18,13 +21,3 @@
 !/sample-models/03-edge-cases/
 /sample-models/03-edge-cases/*
 !/sample-models/03-edge-cases/invalid-family.rfa
-# Private local instructions and context (never part of the Cloud handoff)
-AGENTS.md
-AGENTS.override.md
-CONTEXT.md
-00_PORTFOLIO_ROADMAP.md
-*MASTER_ROADMAP*
-/private/
-/personal/
-/career/
-/.private/

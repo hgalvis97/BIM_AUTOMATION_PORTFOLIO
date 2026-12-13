@@ -20,3 +20,11 @@ Timber GUID evidence and a complete type inventory remain pending. Screenshots n
 [12-m01-empty-folder-discovery.png](12-m01-empty-folder-discovery.png) confirms zero candidates and zero backups for outputs/m01-empty, with the normal empty-folder message and no visible error.
 
 [13-m01-unsupported-schema-rejected.png](13-m01-unsupported-schema-rejected.png) shows the expected unsupported-schema alert in Revit 2024.3. Both cancellation results are user-reported and have no screenshot. See the validation log for the exact M01 acceptance scope.
+
+## M02 first inspection evidence
+
+[14-m02-first-inspection-empty-family-name.png](14-m02-first-inspection-empty-family-name.png) records four complete lifecycle/category rows and a clipped window row. It also exposes empty Family display values. A source-labelled document-title fallback was implemented afterward; its live result is pending. Final document counts are not visible.
+
+[15-m02-name-provenance-and-document-count.png](15-m02-name-provenance-and-document-count.png) shows corrected title provenance for elbow, Timber and window, explicit unavailable owner names, CLOSED_WITHOUT_SAVE / UNCHANGED, and application counts 2 before / 2 after. Corrected door/cabinet name fields are clipped.
+
+[16-m02-invalid-family-blocked-at-preflight.png](16-m02-invalid-family-blocked-at-preflight.png) shows FILE_OPEN_ERROR at version_preflight, NOT_OPENED, UNCHANGED and document counts 2 / 2 for the intentional invalid fixture.

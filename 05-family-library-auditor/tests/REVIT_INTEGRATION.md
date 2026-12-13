@@ -1,6 +1,6 @@
 # Local Revit integration procedure
 
-Status: **NOT_RUN**. This is a procedure for use after implementation, not an executed report. M01 provides a configuration/discovery preview button only; complete its [local acceptance](M01_MANUAL.md) first. The document reader and auditor described below are not implemented.
+Status: **NOT_RUN**. This is a procedure for use after implementation, not an executed report. M01 provides a configuration/discovery preview button only; complete its [local acceptance](M01_MANUAL.md) first. M02 now provides a lifecycle reader awaiting [local acceptance](M02_MANUAL.md). Parameter inventory, standards evaluation and exports described below remain unimplemented.
 
 ## Before implementation acceptance
 
