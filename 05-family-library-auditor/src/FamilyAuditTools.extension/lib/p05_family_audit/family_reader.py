@@ -30,7 +30,7 @@ def _open_match(path, documents, access):
     return False
 
 
-def inspect_family(path, access):
+def inspect_family(path, access, inventory_reader=None):
     """Open only a confirmed current-version, closed family; never save.
 
     Returned records contain plain metadata only, not live Revit objects.
@@ -46,7 +46,7 @@ def inspect_family(path, access):
               "opened_by_tool": False, "close_status": "NOT_OPENED",
               "hash_before": "", "hash_after": "", "preservation": "NOT_CHECKED",
               "stop_required": False}
-    document, owned = None, False
+    document, owned, protected = None, False, []
     try:
         protected = list(access.open_documents())
         result["documents_before"] = len(protected)
@@ -94,6 +94,8 @@ def inspect_family(path, access):
                       "category_id", "category_status", "document_title",
                       "display_family_name", "family_name_source", "family_name_status"):
             result[field] = metadata[field]
+        if inventory_reader is not None:
+            result["inventory"] = inventory_reader(document)
         result["scan_status"] = "COMPLETED"
         result["phase"] = "metadata_read"
     except Exception as error:
@@ -125,6 +127,18 @@ def inspect_family(path, access):
             if result["close_error"]:
                 result.update(scan_status="ERROR", error_code="CLOSE_FAILED",
                               close_status="FAILED", stop_required=True)
+        if owned and not result["close_error"]:
+            try:
+                remaining = list(access.open_documents())
+                preserved = all(any(access.same_document(old, now) for now in remaining)
+                                for old in protected)
+                leaked = any(access.same_document(document, now) for now in remaining)
+                result["document_identity_status"] = "PRESERVED" if preserved and not leaked else "CHANGED"
+                if not preserved or leaked:
+                    result.update(scan_status="ERROR", error_code="DOCUMENT_SET_CHANGED", stop_required=True)
+            except Exception as error:
+                result.update(scan_status="ERROR", error_code="DOCUMENT_SET_UNVERIFIED", stop_required=True,
+                              document_identity_status="UNVERIFIED")
         if result["hash_before"]:
             try:
                 result["hash_after"] = file_hash(path)

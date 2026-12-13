@@ -82,6 +82,25 @@ class LifecycleChecks(unittest.TestCase):
         assert os.path.realpath(self.temp).startswith(os.path.realpath(self.outputs) + os.sep)
         shutil.rmtree(self.temp)
 
+    def test_equal_counts_do_not_hide_replaced_user_document(self):
+        original, replacement = object(), object()
+        self.access.documents = [original]
+        def close(document):
+            self.access.documents = [replacement]
+            return True
+        self.access.close_without_saving = close
+        result = inspect_family(self.path, self.access)
+        self.assertEqual(result["error_code"], "DOCUMENT_SET_CHANGED")
+        self.assertTrue(result["stop_required"])
+
+    def test_inventory_failure_still_closes_and_hashes(self):
+        def fail(document):
+            raise RuntimeError("controlled")
+        result = inspect_family(self.path, self.access, fail)
+        self.assertEqual(result["error_code"], "METADATA_READ_ERROR")
+        self.assertEqual(result["close_status"], "CLOSED_WITHOUT_SAVE")
+        self.assertEqual(result["preservation"], "UNCHANGED")
+
     def test_current_closed_family_is_read_closed_and_hashed(self):
         result = inspect_family(self.path, self.access)
         self.assertEqual(result["scan_status"], "COMPLETED")
