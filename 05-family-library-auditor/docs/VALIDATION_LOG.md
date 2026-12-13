@@ -166,3 +166,20 @@ Verified both Project 05 plans, root/project instruction/context names and all e
 The user authorized publishing the current project resources and tracking-policy changes so Cloud can access them. Prepared the current M02 implementation, 42-test suite, source-labelled name handling, screenshots 14–16, local acceptance procedure, updated handoff, root instructions and historical plan. M02 remains partially locally verified; already-open and other recorded gaps are not promoted to PASS. No M03 implementation or main merge is authorized.
 
 Updated the handoff to a single current continuation state rather than conflicting historical starting prompts. The current PLAN.md/configuration/latest validation evidence are authoritative; the numbered plan is historical reference. No existing RFA or shared definition bytes were changed. The next commit/push transfers this development snapshot, not a claim of complete M02 integration acceptance.
+
+
+## 2026-12-13 — Cloud M02–M06 implementation preparation
+
+Starting revision: 2edf95310df335efdfafd56665ca3a54c2e6d667. Revit integration: NOT_RUN for this change; historical M02 PARTIAL evidence remains unchanged.
+
+- M02: document identity preservation is checked after tool-owned closure; controlled regression covers equal counts with replaced documents and read failure closure/hash preservation.
+- M03: plain-data family types, parameter metadata and storage-specific values implemented. Unknowns/errors are explicit; no CurrentType assignment. Duplicate parameter identities fail safely.
+- M04: pure configurable evaluator implements seven checks with prerequisite and per-type outcomes, ambiguity REVIEW and separate inspection/compliance statuses.
+- M05: sequential batch, between-file cancellation, safety stop, HTML summary, five frozen CSV tables, full audit.json and manifest implemented.
+- M06: milestone review guide and local evidence checklist prepared. No actual Revit outcome added to the expected matrix.
+
+Executed: `python3 -B -m unittest discover -s 05-family-library-auditor/tests -p 'test_m*.py' -q`: **58 tests PASS** (17 M01, 27 M02, 14 inventory/evaluation/batch/export tests). Includes all eleven manifest byte/hash checks, invalid preflight, relation/encoding checks, repeat file identity, cancellation, close-stop and read-failure isolation. Controlled adapters are not Autodesk integration evidence. The original M01 test assumed six ignored local backup files existed; it now compares discovery against backups actually present. Synthetic backup exclusion checks remain in M01.
+
+Static: all 11 runtime sources parsed with CPython AST and Python 2-compatible lib2to3 grammar. `git diff --check` passed. Installed IronPython syntax command: NOT_RUN in Cloud. CPython emits a utcnow deprecation warning; that UTC implementation is retained for Python 2 compatibility.
+
+Read-only preservation: fixture hash regression passed; no fixture or shared-definition modifications. Target API behavior, pyRevit forms, units/group identities and real export values require Windows acceptance. Follow MILESTONE_REVIEW.md and REVIT_INTEGRATION.md; do not infer acceptance from these tests.

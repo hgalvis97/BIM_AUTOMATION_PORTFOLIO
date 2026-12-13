@@ -1,3 +1,5 @@
+> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+
 # Project 05 — Cloud continuation handoff
 
 Updated 2026-12-12 (America/New_York). Branch: `feature/05-family-library-auditor`. The user authorized committing and pushing the current development package for Cloud access. This does not authorize starting another milestone. Do not merge into main.

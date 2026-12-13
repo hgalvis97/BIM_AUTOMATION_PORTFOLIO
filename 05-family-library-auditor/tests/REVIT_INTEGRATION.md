@@ -1,3 +1,5 @@
+> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](../docs/MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+
 # Local Revit integration procedure
 
 Status: **NOT_RUN**. This is a procedure for use after implementation, not an executed report. M01 provides a configuration/discovery preview button only; complete its [local acceptance](M01_MANUAL.md) first. M02 now provides a lifecycle reader awaiting [local acceptance](M02_MANUAL.md). Parameter inventory, standards evaluation and exports described below remain unimplemented.

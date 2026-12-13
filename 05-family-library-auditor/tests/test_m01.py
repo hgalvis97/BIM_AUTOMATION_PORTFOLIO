@@ -204,7 +204,10 @@ class M01Checks(unittest.TestCase):
         result = prepare_scan(lambda: CONFIG_PATH, lambda: folder)
         self.assertEqual(result["status"], "READY")
         self.assertEqual(len(result["discovery"]["files"]), 5)
-        self.assertEqual(len(result["discovery"]["excluded_backups"]), 6)
+        # Ignored local backups are not restored by a Git checkout.
+        from p05_family_audit.discovery import BACKUP_PATTERN
+        expected_backups = sorted(name for name in os.listdir(folder) if BACKUP_PATTERN.search(name))
+        self.assertEqual(sorted(result["discovery"]["excluded_backups"]), expected_backups)
         edge = discover_families(os.path.join(PROJECT_ROOT, "sample-models", "03-edge-cases"))
         self.assertEqual([r["file_name"] for r in edge["files"]], ["invalid-family.rfa"])
 

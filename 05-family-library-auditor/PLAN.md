@@ -1,3 +1,5 @@
+> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](docs/MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+
 # Project 05 — Revit Family Library Auditor
 
 Technical development plan v4.3 — M00/M01 published; M02 implemented, local acceptance partial; development package authorized for publication.

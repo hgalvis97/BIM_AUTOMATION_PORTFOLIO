@@ -1,3 +1,5 @@
+> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+
 # Audit export contract v1.0.0
 
 Frozen header/key conventions for later M05 implementation. **No audit exporter or generated audit dataset exists in M01.** M00 CSV fixtures are inputs and must not be presented as produced audit tables.

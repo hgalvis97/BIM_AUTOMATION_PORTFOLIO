@@ -1,6 +1,10 @@
+> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](docs/MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+
 # Revit Family Library Auditor
 
-**M02 — Family document lifecycle: IMPLEMENTED / STATIC_CHECKED / PURE_TESTED.** Forty-two pure tests pass (17 M01 + 25 M02); seven runtime sources compile with IronPython 2.7.12. **M02 REVIT_TESTED: PARTIAL** — initial lifecycle/category evidence has an empty-name issue; corrected display needs repeat verification. M01 scoped local acceptance remains recorded. Parameter inventory, standards evaluation and exports are not implemented.
+**M02 lifecycle corrections and M03–M05 inventory/audit/export: IMPLEMENTED. M06 local acceptance: PREPARED, NOT_RUN.** Cloud validation: 58 standalone tests pass and 11 runtime sources pass CPython AST / Python 2-compatible grammar parsing. These are not installed IronPython or Revit execution results. Historical M02 Revit acceptance remains PARTIAL.
+
+Start with [the milestone learning and acceptance guide](docs/MILESTONE_REVIEW.md). It explains API usage, architecture, review files, manual procedures, expected results and evidence per milestone. Select **Audit and export (M03-M05)** in the pyRevit command; provide a stable logical library ID. Reports are written to `outputs/<audit_run_id>/`. No family modifications, transactions, saves or upgrades are performed.
 
 Project branch: `feature/05-family-library-auditor`. This project prepares a read-only audit of loadable Revit families for a multidisciplinary residential content library.
 

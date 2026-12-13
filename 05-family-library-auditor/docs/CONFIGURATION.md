@@ -1,3 +1,5 @@
+> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+
 # Family standards configuration contract v1.0.0
 
 Source: [config/family_standards.json](../config/family_standards.json). The M01 loader and structural validator are implemented in `p05_family_audit.configuration`; evaluating Revit family metadata remains a future milestone. This document does not report audit results.

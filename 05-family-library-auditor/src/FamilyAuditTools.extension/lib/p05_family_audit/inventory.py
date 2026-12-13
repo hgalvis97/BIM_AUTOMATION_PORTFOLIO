@@ -69,6 +69,9 @@ def read_inventory(document, db):
             except Exception:
                 row['value_status'] = 'error'
             values.append(row)
+    keys = [p['parameter_key'] for p in definitions]
+    if len(keys) != len(set(keys)):
+        raise ValueError('Duplicate parameter identity; inventory cannot be exported safely')
     return {'types': [{'type_key': 'type:' + text(t.Name), 'type_name': text(t.Name)} for t in types],
             'parameters': sorted(definitions, key=lambda p: p['parameter_key']),
             'values': sorted(values, key=lambda v: (v['type_key'], v['parameter_key'])),
