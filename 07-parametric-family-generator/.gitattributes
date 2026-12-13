@@ -1,0 +1,11 @@
+# Revit binaries must retain their exact bytes in Git.
+*.rfa -text -diff -merge
+*.rvt -text -diff -merge
+*.rte -text -diff -merge
+*.rft -text -diff -merge
+*.png -text -diff -merge
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
