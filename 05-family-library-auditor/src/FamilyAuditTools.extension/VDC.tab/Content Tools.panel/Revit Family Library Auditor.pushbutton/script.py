@@ -9,7 +9,7 @@ from p05_family_audit.discovery import DiscoveryError
 from p05_family_audit.preflight import prepare_scan
 
 __title__ = "Family Library\nAuditor"
-__doc__ = "M01 discovery or M02 safe family inspection. No parameter audit or saves."
+__doc__ = "Read-only family inventory, standards evaluation and CSV/JSON export."
 __author__ = "BIM Automation Portfolio"
 __min_revit_ver__ = 2024
 
@@ -34,7 +34,7 @@ def project_root():
 def main():
     root = project_root()
     mode = forms.CommandSwitchWindow.show(
-        ["Discover files (M01)", "Inspect families (M02)"],
+        ["Discover files (M01)", "Inspect families (M02)", "Audit and export (M03-M05)"],
         message="Choose a workflow. M02 opens compatible closed families without saving.")
     if not mode:
         return
@@ -73,6 +73,8 @@ def main():
         output.print_html("<p>Excluded numbered backups:</p>")
         for name in discovery["excluded_backups"]:
             output.print_html("<div>{0}</div>".format(html_text(name)))
+    if mode == "Audit and export (M03-M05)":
+        audit_discovery(discovery, result["standards"], output, root)
     if mode == "Inspect families (M02)" and discovery["files"]:
         inspect_discovery(discovery, output)
 
@@ -129,6 +131,43 @@ def inspect_discovery(discovery, output):
     except Exception as error:
         output.print_html("<p>Could not verify the final document count: {0}.</p>".format(
             html_text(type(error).__name__)))
+
+
+def audit_discovery(discovery, standards, output, root):
+    from pyrevit import DB, HOST_APP
+    from p05_family_audit.revit_access import RevitFamilyAccess
+    from p05_family_audit.inventory import read_inventory
+    from p05_family_audit.batch import audit
+    from p05_family_audit.exports import export_run
+    library_id = forms.ask_for_string(prompt="Stable logical library ID (reuse for this library)",
+                                      title="Family Library Auditor")
+    if not library_id or not library_id.strip():
+        return
+    try:
+        access = RevitFamilyAccess(HOST_APP.app, DB)
+        with forms.ProgressBar(title="Family audit (cancel between files)", cancellable=True) as progress:
+            completed = [0]
+            def cancelled():
+                progress.update_progress(completed[0], len(discovery["files"]))
+                completed[0] += 1
+                return progress.cancelled
+            run = audit(discovery["files"], library_id, standards, access,
+                        lambda doc: read_inventory(doc, DB), cancelled)
+        output.print_html("<h2>Family Library Audit</h2>")
+        output.print_html("<p>Inspection totals: {0}</p>".format(html_text(run["counts"])))
+        for family in run["families"]:
+            output.print_html("<h3>{0}</h3><p>Inspection: {1}; compliance: {2}; close: {3}; source: {4}</p>".format(
+                html_text(family["relative_path"]), html_text(family["scan_status"]),
+                html_text(family["compliance_status"]), html_text(family.get("close_status", "NOT_OPENED")),
+                html_text(family.get("preservation", "NOT_CHECKED"))))
+            for finding in family["findings"]:
+                output.print_html("<div>{0}: {1}; {2}; {3}</div>".format(
+                    html_text(finding["target_key"]), html_text(finding["rule_id"]),
+                    html_text(finding["result"]), html_text(finding["message"])))
+        destination = export_run(run, os.path.join(root, "outputs"))
+        output.print_html("<p>CSV and JSON exports: {0}</p>".format(html_text(destination)))
+    except Exception as error:
+        forms.alert("Audit/export failed: " + type(error).__name__, title="Family Library Auditor")
 
 
 if __name__ == "__main__":
