@@ -84,3 +84,23 @@ class Revit(object):
                 'Invalid shared definition')
         p = doc.FamilyManager.AddParameter(definition, DB.GroupTypeId.IdentityData, False)
         require(not conflict(metadata(p)), 'Unexpected added parameter')
+
+    def assign(self, doc, assignments):
+        manager = doc.FamilyManager
+        parameter, = matching(manager)
+        require(not conflict(metadata(parameter)), 'Parameter changed')
+        types = {t.Name: t for t in manager.Types}
+        original = manager.CurrentType
+        for name in sorted(assignments):
+            manager.CurrentType = types[name]
+            manager.Set(parameter, assignments[name])
+        if original is not None:
+            manager.CurrentType = original
+
+    def save(self, doc, destination):
+        options = DB.SaveAsOptions()
+        try:
+            options.OverwriteExistingFile = False
+            doc.SaveAs(destination, options)
+        finally:
+            options.Dispose()

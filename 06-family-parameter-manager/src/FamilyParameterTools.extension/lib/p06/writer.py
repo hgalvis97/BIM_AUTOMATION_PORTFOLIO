@@ -45,4 +45,64 @@ def modify(api, doc, definition, actions, log):
         if actions[0]['operation'] == 'ADD':
             with selected(api.app, definition):
                 api.add(doc)
+        assignments = {a["type_name"]: a["new_value"] for a in actions
+                       if a["operation"] == "SET"}
+        if assignments:
+            api.assign(doc, assignments)
     transact(api.transaction(doc), apply, log)
+
+
+def execute(api, job, item, folder, log):
+    import os
+    from .inputs import digest, safe, require
+    from .plan import Protected, conflict
+    rel = item['relative_path']
+    phase = 'ERROR'
+    log.update(status=item['status'], reason=item['reason'], transaction='NOT_STARTED',
+               save='NOT_SAVED', verification='NOT_RUN', output_relative_path='',
+               output_hash='')
+    if item['status'] != 'READY':
+        return
+    log['status'] = 'ERROR'
+    try:
+        source = safe(job['root'], rel)
+        if digest(source) != item['source_hash']:
+            raise Stop('Source changed')
+        destination = safe(folder, rel)
+        expected = item['snapshot'][1].copy()
+        expected.update((a['type_name'], a['new_value']) for a in item['actions']
+                        if a['operation'] == 'SET')
+        with api.open(source) as doc:
+            if api.inspect(doc) != item['snapshot'] or digest(source) != item['source_hash']:
+                raise Stop('Preview invalidated')
+            modify(api, doc, job['definition'], item['actions'], log)
+            phase = 'SAVE_FAILED'
+            log['save'] = 'FAILED'
+            require(not os.path.lexists(destination), 'Occupied output')
+            parent = os.path.dirname(destination)
+            if not os.path.isdir(parent):
+                os.makedirs(parent)
+            api.save(doc, destination)
+            log.update(save='SAVED', output_relative_path=rel)
+        phase = 'VERIFY_FAILED'
+        log['verification'] = 'FAILED'
+        log['output_hash'] = digest(destination)
+        with api.open(destination) as saved:
+            params, actual = api.inspect(saved)
+            require(len(params) == 1 and not conflict(params[0]), 'Metadata mismatch')
+            require(actual == expected, 'Values mismatch')
+        require(digest(destination) == log['output_hash'], 'Output changed')
+        if digest(source) != item['source_hash']:
+            raise Stop('Source changed')
+        log.update(status='COMMITTED_SAVED_VERIFIED', verification='VERIFIED')
+    except Stop:
+        raise
+    except Protected:
+        if phase == 'VERIFY_FAILED':
+            log.update(status=phase, reason='OUTPUT_ALREADY_OPEN')
+        else:
+            log.update(status='SKIPPED', reason='ALREADY_OPEN')
+    except Exception as exc:
+        if log['transaction'] == 'RolledBack':
+            phase = 'ROLLED_BACK'
+        log.update(status=phase, reason=type(exc).__name__)
