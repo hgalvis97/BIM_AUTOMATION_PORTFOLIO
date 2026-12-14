@@ -93,5 +93,37 @@ def execute(app, action, operation):
                 raise ValueError('Input hashes changed')
         except Exception as exc:
             log.update(status='FAILED', integrity_error=u'%s' % exc)
+        try:
+            report(folder, log)
+        except Exception as exc:
+            log.update(status="FAILED", error=u"CSV report failed: %s" % exc)
         write_json(os.path.join(folder, 'manifest.json'), log)
     return folder, log
+
+
+def report(folder, log):
+    """Only reopened values populate actual columns. Preserve raw input in JSON."""
+    columns = ('width_mm', 'height_mm', 'depth_mm')
+    header = ['run_id', 'type_name', 'line', 'validation']
+    for col in columns:
+        header.extend(['requested_' + col, 'actual_' + col])
+    header.extend(['status', 'error'])
+
+    def cell(value):
+        text = u'%s' % value
+        if text.lstrip().startswith(('=', '+', '@', '-')):
+            # Guard spreadsheet formulas in rejected input and exception strings.
+            if not (text.startswith('-') and text[1:].replace('.', '', 1).isdigit()):
+                text = u"'" + text
+        return u'"' + text.replace('"', '""') + u'"'
+
+    with open(os.path.join(folder, 'generated_types.csv'), 'wb') as stream:
+        stream.write((','.join(header) + '\n').encode('utf-8'))
+        for row in log.get('rows', []):
+            fields = [log['run_id'], row.get('type_name', ''), row['line'],
+                      row.get('validation', 'INCOMPLETE')]
+            for col in columns:
+                fields.extend([row.get(col, ''), row.get('actual_mm', {}).get(col, '')])
+            fields.extend([log['status'], row.get('error') or log.get('error') or
+                           log.get('integrity_error', '')])
+            stream.write((u','.join(cell(v) for v in fields) + u'\n').encode('utf-8'))

@@ -37,3 +37,14 @@ def trial_run(app, folder, log):
     if not choice:
         return 'CANCELLED'
     return trial(app, folder, log, rows, choice.startswith('Rollback'))
+
+
+def generate_output(app, folder, log):
+    from p07_output import save
+    selection = select(log)
+    if not selection:
+        return 'CANCELLED'
+    rows, summary = selection
+    if not forms.alert(summary + '\nGenerate a separate RFA?', yes=True, no=True, ok=False):
+        return 'CANCELLED'
+    return save(app, folder, log, rows)
