@@ -1,0 +1,71 @@
+from __future__ import unicode_literals
+from contextlib import contextmanager
+import os
+from Autodesk.Revit import DB
+from .inputs import NAME, GUID, require
+from .plan import Stop, Protected, conflict
+
+
+def matching(manager):
+    return [p for p in manager.Parameters if p.Definition.Name.lower() == NAME.lower()
+            or (p.IsShared and str(p.GUID).lower() == GUID)]
+
+
+def metadata(p):
+    d = p.Definition
+    return dict(name=d.Name, shared=p.IsShared, guid=str(p.GUID).lower() if p.IsShared else '',
+                binding='instance' if p.IsInstance else 'type',
+                text=d.GetDataType() == DB.SpecTypeId.String.Text and
+                p.StorageType == DB.StorageType.String,
+                identity=d.GetGroupTypeId() == DB.GroupTypeId.IdentityData,
+                formula=p.IsDeterminedByFormula, writable=not p.IsReadOnly and
+                not p.IsReporting)
+
+
+def normalized(path):
+    return os.path.normcase(os.path.abspath(path))
+
+
+class Revit(object):
+    def __init__(self, app):
+        self.app = app
+        require(app.VersionNumber == '2024', 'Revit 2024 required')
+
+    @contextmanager
+    def open(self, path):
+        before = list(self.app.Documents)
+        if any(d.PathName and normalized(d.PathName) == normalized(path) for d in before):
+            raise Protected()
+        info = DB.BasicFileInfo.Extract(path)
+        try:
+            require(not info.IsSavedInLaterVersion and not info.IsWorkshared, 'Invalid RFA')
+        finally:
+            info.Dispose()
+        try:
+            doc = self.app.OpenDocumentFile(path)
+        except Exception:
+            if any(d not in before for d in self.app.Documents):
+                raise Stop('Open failed with uncertain document ownership')
+            raise
+        if doc is None or doc in before or normalized(doc.PathName) != normalized(path):
+            raise Stop('Uncertain document ownership')
+        try:
+            require(doc.IsFamilyDocument and not doc.IsReadOnly, 'Unavailable family')
+            yield doc
+        finally:
+            try:
+                if not doc.Close(False):
+                    raise Stop('Close failed')
+            except Exception:
+                raise Stop('Check open documents before retrying')
+
+    def inspect(self, doc):
+        manager = doc.FamilyManager
+        params = matching(manager)
+        meta = [metadata(p) for p in params]
+        readable = len(meta) == 1 and not conflict(meta[0])
+        values = {}
+        for t in manager.Types:
+            require(t.Name not in values, 'Ambiguous type')
+            values[t.Name] = t.AsString(params[0]) if readable and t.HasValue(params[0]) else None
+        return meta, values
