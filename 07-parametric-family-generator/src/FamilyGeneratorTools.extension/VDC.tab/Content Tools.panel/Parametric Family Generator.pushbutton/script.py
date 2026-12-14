@@ -1,0 +1,18 @@
+from pyrevit import forms, revit
+from p07_files import execute
+from p07_seed import preflight
+
+
+def main():
+    app = revit.doc.Application
+    actions = {'Inspect seed': preflight}
+    choice = forms.CommandSwitchWindow.show(sorted(actions), message='Project 07')
+    if not choice:
+        return
+    folder, log = execute(app, choice, lambda path, record: actions[choice](app, path, record))
+    forms.alert(u'%s\n%s\n%s' % (log['status'], log.get('error', '') or
+                                 log.get('integrity_error', ''), folder))
+
+
+if __name__ == '__main__':
+    main()
