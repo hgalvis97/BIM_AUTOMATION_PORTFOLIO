@@ -1,11 +1,12 @@
 from pyrevit import forms, revit
 from p07_files import execute
 from p07_seed import preflight
+from p07_ui import preview
 
 
 def main():
     app = revit.doc.Application
-    actions = {'Inspect seed': preflight}
+    actions = {'Inspect seed': preflight, 'Preview CSV': preview}
     choice = forms.CommandSwitchWindow.show(sorted(actions), message='Project 07')
     if not choice:
         return

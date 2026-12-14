@@ -1,0 +1,26 @@
+from pyrevit import DB, forms
+from p07_catalog import catalog
+from p07_files import ROOT
+import os
+
+
+def select(log):
+    path = forms.pick_file(file_ext='csv', init_dir=os.path.join(ROOT, 'examples'),
+                           title='Choose a Project 07 catalog')
+    if not path:
+        return None
+    rows = catalog(path, log)
+    for row in rows:
+        if not DB.NamingUtils.IsValidName(row['type_name']):
+            raise ValueError('Invalid Revit type name on line %d' % row['line'])
+    lines = [u'{type_name}  {width_mm} x {height_mm} x {depth_mm}'.format(**r)
+             for r in rows]
+    return rows, u'Width x Height x Depth (mm)\n' + u'\n'.join(lines)
+
+
+def preview(app, folder, log):
+    selection = select(log)
+    if not selection:
+        return 'CANCELLED'
+    forms.alert(selection[1])
+    return 'CATALOG_CHECKED'
