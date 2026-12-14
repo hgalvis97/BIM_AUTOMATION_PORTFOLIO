@@ -1,3 +1,54 @@
+# Private context
 /06_FAMILY_PARAMETER_MANAGER_PLAN.md
-/sample-models/
+AGENTS.md
+AGENTS.override.md
+CONTEXT.md
+00_PORTFOLIO_ROADMAP.md
+*MASTER_ROADMAP*
+/private/
+/personal/
+/career/
+/.private/
+
+# Runtime artifacts and local working copies
 /outputs/
+/sample-models/*
+!/sample-models/01-original-families/
+/sample-models/01-original-families/*
+
+# Exact authorized baseline fixtures; all other RFA files remain ignored
+!/sample-models/01-original-families/Door-Interior-Single-Flush_Panel-Wood.rfa
+!/sample-models/01-original-families/Window-Fixed.rfa
+!/sample-models/01-original-families/Base Cabinet-Double Door.rfa
+!/sample-models/01-original-families/Elbow - PVC - Sch 40.rfa
+!/sample-models/01-original-families/Timber.rfa
+
+# Revit backups, journals and temporary artifacts
+*.rfa.*
+*.rvt.*
+*.rte.*
+*.rft.*
+*.[0-9][0-9][0-9][0-9].rfa
+*.[0-9][0-9][0-9][0-9].rvt
+*.[0-9][0-9][0-9][0-9].rte
+*.[0-9][0-9][0-9][0-9].rft
+*_backup/
+*.tmp
+*.bak
+*.log
+*.slog
+*.dat
+*.dmp
+journal.*
+
+# Independent authorized controlled fixtures
+!/sample-models/02-controlled-test-families/
+/sample-models/02-controlled-test-families/*
+!/sample-models/02-controlled-test-families/Door-Interior-Single-Flush_Panel-Wood.rfa
+!/sample-models/02-controlled-test-families/Window-Fixed.rfa
+!/sample-models/02-controlled-test-families/Base Cabinet-Double Door.rfa
+!/sample-models/02-controlled-test-families/Elbow - PVC - Sch 40.rfa
+!/sample-models/02-controlled-test-families/Timber.rfa
+!/sample-models/03-edge-cases/
+/sample-models/03-edge-cases/*
+!/sample-models/03-edge-cases/invalid-family.rfa
