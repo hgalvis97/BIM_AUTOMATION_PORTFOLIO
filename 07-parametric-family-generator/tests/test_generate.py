@@ -70,3 +70,29 @@ class Batch(unittest.TestCase):
         result = tx.RejectFailures(self.log).PreprocessFailures(accessor)
         self.assertEqual(result, DB.FailureProcessingResult.ProceedWithRollBack)
         self.assertEqual(self.log['warnings'], ['constraint'])
+
+    def test_duplicate_never_starts(self):
+        self.assertRaises(ValueError, gen.generate, self.doc, self.log, self.rows * 2)
+        self.tx.Start.assert_not_called()
+
+    def test_failed_commit(self):
+        self.tx.Commit.return_value = DB.TransactionStatus.RolledBack
+        self.assertRaises(RuntimeError, gen.generate, self.doc, self.log, self.rows)
+        self.assertNotEqual(self.log['transaction'], 'COMMITTED')
+
+
+class Retention(unittest.TestCase):
+    def test_changed_material(self):
+        p = Mock(StorageType=DB.StorageType.ElementId)
+        p.Definition.Name = 'Handle Material'
+        t = Mock()
+        t.AsElementId.return_value.Value = 7
+        retained = gen.retained_values(t, [p])
+        self.assertEqual(retained, {'Handle Material': 7})
+        t.AsElementId.return_value.Value = 9
+        dims = {key: 100 for key in gen.COLUMNS}
+        log = dict(original={'36"': dict(dimensions=dims, retained=retained)})
+        with patch.object(gen, 'inspect', return_value=({'36"': t}, {})), \
+                patch.object(gen, 'protected', return_value=[p]), \
+                patch.object(gen, 'measured', return_value=dims):
+            self.assertRaisesRegex(ValueError, 'material changed', gen.verify, Mock(), log, [])
