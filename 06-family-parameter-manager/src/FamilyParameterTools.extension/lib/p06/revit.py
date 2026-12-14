@@ -69,3 +69,18 @@ class Revit(object):
             require(t.Name not in values, 'Ambiguous type')
             values[t.Name] = t.AsString(params[0]) if readable and t.HasValue(params[0]) else None
         return meta, values
+
+    def transaction(self, doc):
+        return DB.Transaction(doc, 'Apply Portfolio_ContentCode')
+
+    def add(self, doc):
+        from .inputs import GROUP
+        file = self.app.OpenSharedParameterFile()
+        group = file.Groups.get_Item(GROUP)
+        definition = group.Definitions.get_Item(NAME)
+        require(isinstance(definition, DB.ExternalDefinition) and
+                str(definition.GUID).lower() == GUID and definition.Name == NAME and
+                definition.GetDataType() == DB.SpecTypeId.String.Text,
+                'Invalid shared definition')
+        p = doc.FamilyManager.AddParameter(definition, DB.GroupTypeId.IdentityData, False)
+        require(not conflict(metadata(p)), 'Unexpected added parameter')
