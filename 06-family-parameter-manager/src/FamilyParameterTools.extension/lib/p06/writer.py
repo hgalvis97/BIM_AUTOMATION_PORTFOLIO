@@ -33,10 +33,11 @@ def transact(tx, action, log):
             if status == 'Started':
                 status = str(tx.RollBack())
             log['transaction'] = status
-            if status not in ('RolledBack', 'Uninitialized', 'Committed'):
-                raise Stop('Indeterminate transaction')
         except Exception:
+            log['transaction'] = 'UNCERTAIN'
             raise Stop('Review transaction and rollback manually')
+        if status not in ('RolledBack', 'Uninitialized', 'Committed'):
+            raise Stop('Indeterminate transaction')
         raise
 
 
@@ -105,4 +106,5 @@ def execute(api, job, item, folder, log):
     except Exception as exc:
         if log['transaction'] == 'RolledBack':
             phase = 'ROLLED_BACK'
-        log.update(status=phase, reason=type(exc).__name__)
+        reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+        log.update(status=phase, reason=reason)

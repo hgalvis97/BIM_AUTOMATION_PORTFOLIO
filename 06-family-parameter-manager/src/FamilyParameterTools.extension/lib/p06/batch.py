@@ -9,7 +9,7 @@ from .plan import Stop
 from .writer import execute
 
 PLAN = 'run_id relative_path source_hash parameter_key overwrite_existing type_name operation old_status old_value new_value reason'
-CHANGES = 'run_id relative_path source_hash status reason transaction save verification output_relative_path output_hash final_source_hash elapsed_ms'
+CHANGES = 'run_id relative_path source_hash preflight status reason transaction save verification output_relative_path output_hash final_source_hash elapsed_ms'
 
 
 def table(path, fields, records):
@@ -36,7 +36,7 @@ def batch(api, job, plan, reload_inputs, confirmed, cancelled):
     dry = job['config']['execution']['dry_run']
     if dry:
         return None
-    run = str(uuid.uuid4())
+    run = text(uuid.uuid4())
     folder = safe(job['output'], run)
     copies = safe(folder, 'copies')
     require(not os.path.exists(folder), 'Run already exists')
@@ -52,7 +52,7 @@ def batch(api, job, plan, reload_inputs, confirmed, cancelled):
         stop = 'SOURCE_CHANGED'
     for index, item in enumerate(plan):
         start = time.time()
-        row = dict(run_id=run, relative_path=item['relative_path'],
+        row = dict(run_id=run, relative_path=item['relative_path'], preflight=item['preflight'],
                    source_hash=item['source_hash'], transaction='NOT_STARTED',
                    save='NOT_SAVED', verification='NOT_RUN')
         try:

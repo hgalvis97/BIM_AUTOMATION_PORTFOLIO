@@ -36,10 +36,10 @@ def safe(root, relative):
                 not re.match(r'^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)', part, re.I),
                 'Unsafe path component')
         path = os.path.join(path, part)
-        if sys.platform == 'cli':
+        if sys.platform == 'cli' or 'IronPython' in sys.version:
             from System.IO import File, Directory, FileAttributes
             if File.Exists(path) or Directory.Exists(path):
-                require(not (File.GetAttributes(path) & FileAttributes.ReparsePoint),
+                require(not File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint),
                         'Reparse point')
         else:
             require(not os.path.islink(path) and not getattr(os.path, 'isjunction',
@@ -80,9 +80,29 @@ def validate(cfg):
             'Unsupported configuration or policy')
 
 
+def checked_lines(stream):
+    # csv.reader(strict=True) still accepts quotes inside unquoted fields.
+    state = 'start'
+    for line in stream:
+        for c in line:
+            if state == 'quoted':
+                if c == '"':
+                    state = 'end'
+            elif c in ',\r\n':
+                state = 'start'
+            elif c == '"':
+                require(state != 'plain', 'Unexpected CSV quote')
+                state = 'quoted'
+            else:
+                require(state != 'end', 'Trailing CSV text')
+                state = 'plain'
+        yield line.encode('utf8') if PY2 else line
+    require(state != 'quoted', 'Unclosed CSV field')
+
+
 def rows(path):
     with io.open(path, encoding='utf-8-sig', newline='') as f:
-        lines = (line.encode('utf8') for line in f) if PY2 else f
+        lines = checked_lines(f)
         for row in csv.reader(lines, strict=True):
             yield [v.decode('utf8') for v in row] if PY2 else row
 

@@ -60,13 +60,15 @@ def preview(job, api):
     for rel in sorted(job['targets'], key=lambda p: p.lower()):
         wanted = job['targets'][rel]
         item = dict(relative_path=rel, source_hash='', actions=[], status='READY',
-                    reason='', snapshot=None)
+                    reason='', snapshot=None, preflight='NOT_OPENED')
         result.append(item)
         try:
             path = safe(job['root'], rel)
             item['source_hash'] = digest(path)
             with api.open(path) as doc:
+                item['preflight'] = 'OPENED'
                 item['snapshot'] = api.inspect(doc)
+            item['preflight'] = 'INSPECTED'
             actions = decide(item['snapshot'], wanted, overwrite)
             item['actions'] = actions
             ops = set(a['operation'] for a in actions)
@@ -79,7 +81,8 @@ def preview(job, api):
         except Protected:
             item.update(status='SKIPPED', reason='ALREADY_OPEN')
         except Exception as exc:
-            item.update(status='ERROR', reason='PREFLIGHT_' + type(exc).__name__)
+            error = 'UNKNOWN_FILE' if not item['source_hash'] else 'PREFLIGHT_' + type(exc).__name__
+            item.update(status='ERROR', reason=error)
         if not item['actions']:
             item['actions'] = [dict(operation='SKIP', reason=item['reason'],
                 type_name=k, new_value=wanted[k], old_status='unknown') for k in sorted(wanted)]

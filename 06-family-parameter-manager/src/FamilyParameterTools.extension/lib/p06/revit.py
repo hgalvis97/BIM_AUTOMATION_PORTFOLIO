@@ -33,8 +33,12 @@ class Revit(object):
 
     @contextmanager
     def open(self, path):
-        before = list(self.app.Documents)
-        if any(d.PathName and normalized(d.PathName) == normalized(path) for d in before):
+        try:
+            before = list(self.app.Documents)
+            opened = [normalized(d.PathName) for d in before if d.PathName]
+        except Exception:
+            raise Stop('Cannot establish document ownership')
+        if normalized(path) in opened:
             raise Protected()
         info = DB.BasicFileInfo.Extract(path)
         try:
@@ -44,10 +48,19 @@ class Revit(object):
         try:
             doc = self.app.OpenDocumentFile(path)
         except Exception:
-            if any(d not in before for d in self.app.Documents):
+            try:
+                changed = any(d not in before for d in self.app.Documents)
+            except Exception:
+                raise Stop('Cannot reconcile open documents')
+            if changed:
                 raise Stop('Open failed with uncertain document ownership')
             raise
-        if doc is None or doc in before or normalized(doc.PathName) != normalized(path):
+        try:
+            owned = (doc is not None and doc not in before and doc.PathName and
+                     normalized(doc.PathName) == normalized(path))
+        except Exception:
+            owned = False
+        if not owned:
             raise Stop('Uncertain document ownership')
         try:
             require(doc.IsFamilyDocument and not doc.IsReadOnly, 'Unavailable family')

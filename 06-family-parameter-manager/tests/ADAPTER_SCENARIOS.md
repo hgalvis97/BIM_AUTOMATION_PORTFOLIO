@@ -1,6 +1,6 @@
 # Controlled Adapter Scenarios
 
-Specification only; no tests, mock implementations or runtime modules exist yet.
+Controlled test specifications. See test_*.py for executed coverage.
 Keep pure planning separate from future inventory/transaction/save/reopen adapters.
 Record calls, object ownership and global shared-definition selection. Do not
 import Project 05 modules or Autodesk assemblies in pure tests.

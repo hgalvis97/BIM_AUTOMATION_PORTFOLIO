@@ -1,6 +1,6 @@
 # Project 06 - Batch Family Parameter Manager
 
-Updated 2026-12-13. Status: TEST_PREPARATION_ONLY.
+M00 plan prepared 2026-12-13. M01–M06 implementation and pending local checks are tracked in README.md.
 Target: Autodesk Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows.
 Branch: feature/06-family-parameter-manager; main baseline eff18a9.
 
@@ -46,7 +46,7 @@ tests/expected_results.csv and tests/LOCAL_VALIDATION.md describe prepared cases
 Controlled adapters need no extra physical failure RFA and never establish live
 Revit integration success. No extensive tests during preparation.
 
-## Future architecture
+## Architecture
 
 Use existing FamilyParameterTools.extension layout and uniquely prefixed modules.
 Separate pure validation/planning from project-owned Revit adapters.
@@ -61,7 +61,7 @@ newer APIs nor CPython package compatibility.
 
 ## Reporting and integration
 
-Future change_plan.csv and changes.csv must distinguish operations from lifecycle
+change_plan.csv and changes.csv must distinguish operations from lifecycle
 states and record source hashes, exact family/type identity, old-value status,
 requested value, reason, transaction/save/verification outcomes and output path.
 Source changes invalidate preview. Use a new output folder per run; no overwrite.
@@ -70,8 +70,6 @@ M05 references docs/P05_EXPORT_CONTRACT_v1.md, a documentation snapshot only.
 Preserve revision/run identities and explicit original-to-output lineage.
 No unfinished P05 implementation is a runtime dependency. Real re-audit is pending.
 
-## Next step
+## Local acceptance
 
-Complete actual input values and only missing saved type facts, reusing existing
-inspection evidence. Authorize M01 independently with docs/CODEX_CLOUD_HANDOFF.md.
-No commit, push, merge or automatic next-milestone work.
+Follow docs/MILESTONE_REVIEW.md. Revit and actual P05 integration are NOT_RUN.

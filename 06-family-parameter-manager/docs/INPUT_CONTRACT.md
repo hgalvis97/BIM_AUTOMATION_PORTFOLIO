@@ -1,6 +1,6 @@
 # Input Contract v1.0.0
 
-Status: prepared specification, not an implemented loader.
+Implemented in lib/p06. Local Revit validation pending.
 Approved architecture: JSON definitions/policies and CSV explicit values per type.
 
 ## JSON
@@ -10,14 +10,14 @@ Type and Identity Data. overwrite_existing=false preserves differing values.
 Set it explicitly to true for a separate overwrite run, then review its preview.
 dry_run=true is the safe default. Disabling dry run never bypasses confirmation.
 Paths in JSON are project-relative. The TXT definition group is distinct from the
-family UI group; the future adapter must map group metadata to stable Revit 2024
+family UI group; the adapter must map group metadata to stable Revit 2024
 identifiers without searching localized parameter display names.
 
 Unknown schema versions/fields, invalid types, missing required fields,
 contradictory safety switches or mismatched definition GUID/name/Text block preflight.
 Replacement, deletion, renaming, scope conversion, source writes and output
 overwrite are unsupported even if someone edits their safety switches to true.
-No runtime dependency or parser has been added during preparation.
+The loader uses standard library modules.
 
 ## CSV
 
@@ -64,7 +64,7 @@ Prepared coverage convention: missing-parameter ADD requires explicit values for
 every existing type, preventing new unassigned type values. Incomplete coverage or
 no types blocks that family. Existing compatible parameters affect listed types
 only; unlisted types stay unchanged. These are preparation conventions for the
-future implementation, not assertions about actual fixture inventories.
+implementation, not assertions about actual fixture inventories.
 
 Capture source hashes, target identity, old-value status and policy in preview.
 Recheck before writes; changed inputs invalidate preview and confirmation.
