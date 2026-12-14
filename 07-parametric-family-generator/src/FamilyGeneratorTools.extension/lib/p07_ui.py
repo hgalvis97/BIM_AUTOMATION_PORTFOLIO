@@ -48,3 +48,17 @@ def generate_output(app, folder, log):
     if not forms.alert(summary + '\nGenerate a separate RFA?', yes=True, no=True, ok=False):
         return 'CANCELLED'
     return save(app, folder, log, rows)
+
+
+def placement(app, folder, log):
+    from pyrevit import revit
+    from p07_files import OUTPUTS
+    from p07_place import place
+    path = forms.pick_file(file_ext='rfa', init_dir=OUTPUTS,
+                           title='Select the visually reviewed P07_Cabinet.rfa')
+    if not path or not forms.alert(
+            u'Load and place three cabinets in %s? Confirm this is a disposable '
+            u'unsaved project and the output passed visual review.' % revit.doc.Title,
+            yes=True, no=True, ok=False):
+        return 'CANCELLED'
+    return place(revit.doc, path, log)

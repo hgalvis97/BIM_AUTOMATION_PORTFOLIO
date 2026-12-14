@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/FamilyGeneratorTools.extension/lib'))
 import p07_files as files
 
-DB = Mock(IFailuresPreprocessor=object)
+DB = Mock(IFailuresPreprocessor=object, IFamilyLoadOptions=object)
 with patch.dict(sys.modules, pyrevit=Mock(DB=DB)):
     import p07_seed as seed
 
