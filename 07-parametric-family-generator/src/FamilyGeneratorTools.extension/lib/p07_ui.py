@@ -24,3 +24,16 @@ def preview(app, folder, log):
         return 'CANCELLED'
     forms.alert(selection[1])
     return 'CATALOG_CHECKED'
+
+
+def trial_run(app, folder, log):
+    from p07_generate import trial
+    selection = select(log)
+    if not selection:
+        return 'CANCELLED'
+    rows, summary = selection
+    choice = forms.CommandSwitchWindow.show(
+        ['Rollback after first type', 'Check all types'], message=summary + '\nNo RFA saved.')
+    if not choice:
+        return 'CANCELLED'
+    return trial(app, folder, log, rows, choice.startswith('Rollback'))

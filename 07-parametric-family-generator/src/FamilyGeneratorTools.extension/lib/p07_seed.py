@@ -43,7 +43,7 @@ def identify(manager, param, rule):
 
 
 def inspect(doc, log, extra=()):
-    if not doc.IsFamilyDocument or doc.IsReadOnly or doc.IsModifiable:
+    if not doc.IsFamilyDocument or doc.IsReadOnly or (doc.IsModifiable and not extra):
         raise ValueError('Expected an idle writable family copy')
     if doc.OwnerFamily.FamilyCategory.Id.Value != int(DB.BuiltInCategory.OST_Casework):
         raise ValueError('Expected Casework')
