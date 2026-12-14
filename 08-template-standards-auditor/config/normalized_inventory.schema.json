@@ -1,0 +1,373 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "document_key": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "SYNTHETIC",
+        "REVIT_EXTRACTED"
+      ]
+    },
+    "extraction_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "error"
+      ]
+    },
+    "collection_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "templates": {
+          "enum": [
+            "complete",
+            "partial",
+            "error"
+          ]
+        },
+        "filters": {
+          "enum": [
+            "complete",
+            "partial",
+            "error"
+          ]
+        },
+        "project_parameters": {
+          "enum": [
+            "complete",
+            "partial",
+            "error"
+          ]
+        }
+      },
+      "required": [
+        "templates",
+        "filters",
+        "project_parameters"
+      ]
+    },
+    "templates": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "view_type": {
+            "enum": [
+              "FloorPlan",
+              "ThreeD"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scale": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "detail_level": {
+                "enum": [
+                  "Coarse",
+                  "Medium",
+                  "Fine"
+                ]
+              }
+            },
+            "required": [
+              "detail_level"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "view_type",
+          "properties"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "view_type": {
+                  "const": "FloorPlan"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "properties": {
+                  "required": [
+                    "scale"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "view_type": {
+                  "const": "ThreeD"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "properties": {
+                  "not": {
+                    "required": [
+                      "scale"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "filters": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "categories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OST_[A-Za-z0-9_]+$"
+            },
+            "uniqueItems": true
+          },
+          "rule_status": {
+            "enum": [
+              "supported",
+              "unsupported",
+              "error"
+            ]
+          },
+          "rule": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "const": "string_equals"
+                  },
+                  "parameter": {
+                    "const": "ALL_MODEL_INSTANCE_COMMENTS"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "case_sensitive": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "parameter",
+                  "value",
+                  "case_sensitive"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "categories",
+          "rule_status",
+          "rule"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "rule_status": {
+                  "const": "supported"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "rule": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "const": "string_equals"
+                    },
+                    "parameter": {
+                      "const": "ALL_MODEL_INSTANCE_COMMENTS"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "case_sensitive": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "parameter",
+                    "value",
+                    "case_sensitive"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "rule_status": {
+                  "enum": [
+                    "unsupported",
+                    "error"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "rule": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "project_parameters": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "guid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "binding": {
+            "enum": [
+              "instance",
+              "type"
+            ]
+          },
+          "categories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OST_[A-Za-z0-9_]+$"
+            },
+            "uniqueItems": true
+          },
+          "data_type": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "key",
+          "guid",
+          "name",
+          "binding",
+          "categories",
+          "data_type"
+        ]
+      },
+      "type": "array"
+    },
+    "errors": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "component_kind": {
+            "enum": [
+              "template",
+              "filter",
+              "project_parameter",
+              "document"
+            ]
+          },
+          "component_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "message": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "component_kind",
+          "component_key",
+          "code",
+          "message"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "document_key",
+    "provenance",
+    "extraction_status",
+    "collection_status",
+    "templates",
+    "filters",
+    "project_parameters",
+    "errors"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

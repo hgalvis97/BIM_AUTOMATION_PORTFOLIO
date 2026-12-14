@@ -1,0 +1,44 @@
+# Local Revit integration
+
+Automation integration: NOT_RUN.
+Environment: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows.
+Manual editing screenshots are not auditor execution evidence.
+
+Complete docs/test-environment.md. Save/close sources before recording hashes.
+Preserve originals; use independent disposable copies for acceptance.
+Record date, software versions, code SHA, schema/standard version, fixture hashes, steps,
+expected/actual, PASS/FAIL/NOT_RUN and relative evidence paths.
+
+| ID | Test | Expected | Actual |
+|---|---|---|---|
+| R01 | Extract three templates | Correct names/types and controlled scale/detail | NOT_RUN |
+| R02 | Disable required property control | NOT_EVALUATED with diagnostic | NOT_RUN |
+| R03 | Extract two simple filters | Verified categories and rule normalization | NOT_RUN |
+| R04 | Compound/inverted filter | Rule NOT_EVALUATED; independent fields retained | NOT_RUN |
+| R05 | Extract shared binding | Exact GUID/name/text/binding/categories | NOT_RUN |
+| R06 | Same name, different GUID | MISSING plus EXTRA, no name match | NOT_RUN |
+| R07 | Audit finished reference | Required supported rules PASS | NOT_RUN |
+| R08 | Audit actual target | Matches independently documented deviations | NOT_RUN |
+| R09 | Cancel/invalid source/partial extraction | Clear diagnostics; no false success | NOT_RUN |
+| R10 | Repeat twice | Same findings; sources/modification state unchanged | NOT_RUN |
+| R11 | Open reports in Excel | Correct encoding/quoting/nulls/Unicode/formula-like text | NOT_RUN |
+
+Verify Revit 2024 access to templates, controlled properties, filter wrappers/case semantics,
+shared GUIDs, ParameterBindings and text type mapping. Never infer API behavior from fixtures.
+Add tests/revit_expected_results.csv after actual deviations are fixed; keep it separate
+from synthetic expectations.
+
+## Read-only safety
+
+No write transactions, saving, active-model changes or closing user-open documents.
+Any optional file-opening feature closes only documents it opened, without saving.
+Hash closed sources before/after. Also inspect in-memory modification state: disk hash
+equality alone does not establish read-only execution. Record pre-existing unsaved state.
+Never use production models for these tests.
+
+## Project 09 boundary
+
+Reuse finalized fixtures/configuration as immutable inputs. Create independent write copies.
+Preview changes; define name/GUID conflict policy; use transactions/rollback; distinguish
+rollback from disk recovery; test save failures, idempotency and re-auditing.
+No Project 09 implementation belongs in this project.

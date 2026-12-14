@@ -1,0 +1,225 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "standard_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "standard_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "provenance": {
+      "enum": [
+        "SYNTHETIC",
+        "REVIT_VERIFIED"
+      ]
+    },
+    "templates": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "view_type": {
+            "enum": [
+              "FloorPlan",
+              "ThreeD"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "scale": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "detail_level": {
+                "enum": [
+                  "Coarse",
+                  "Medium",
+                  "Fine"
+                ]
+              }
+            },
+            "required": [
+              "detail_level"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "view_type",
+          "properties"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "view_type": {
+                  "const": "FloorPlan"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "properties": {
+                  "required": [
+                    "scale"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "view_type": {
+                  "const": "ThreeD"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "properties": {
+                  "not": {
+                    "required": [
+                      "scale"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "filters": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "categories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OST_[A-Za-z0-9_]+$"
+            },
+            "uniqueItems": true
+          },
+          "rule": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "string_equals"
+              },
+              "parameter": {
+                "const": "ALL_MODEL_INSTANCE_COMMENTS"
+              },
+              "value": {
+                "type": "string"
+              },
+              "case_sensitive": {
+                "const": false
+              }
+            },
+            "required": [
+              "kind",
+              "parameter",
+              "value",
+              "case_sensitive"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "categories",
+          "rule"
+        ]
+      },
+      "type": "array"
+    },
+    "project_parameters": {
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "guid": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "binding": {
+            "enum": [
+              "instance",
+              "type"
+            ]
+          },
+          "categories": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^OST_[A-Za-z0-9_]+$"
+            },
+            "uniqueItems": true
+          },
+          "data_type": {
+            "const": "text"
+          }
+        },
+        "required": [
+          "key",
+          "guid",
+          "name",
+          "binding",
+          "categories",
+          "data_type"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "standard_id",
+    "standard_version",
+    "provenance",
+    "templates",
+    "filters",
+    "project_parameters"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,15 @@
+{
+ "schema_version":"1.0","standard_id":"p08-residential-synthetic","standard_version":"1.0.0","provenance":"SYNTHETIC",
+ "templates":[
+  {"key":"RES_ARCH_Floor_Plan|FloorPlan","name":"RES_ARCH_Floor_Plan","view_type":"FloorPlan","properties":{"scale":100,"detail_level":"Medium"}},
+  {"key":"RES_ARCH_Construction_Plan|FloorPlan","name":"RES_ARCH_Construction_Plan","view_type":"FloorPlan","properties":{"scale":50,"detail_level":"Fine"}},
+  {"key":"RES_COORD_3D|ThreeD","name":"RES_COORD_3D","view_type":"ThreeD","properties":{"detail_level":"Fine"}}
+ ],
+ "filters":[
+  {"key":"RES_Doors_QA","name":"RES_Doors_QA","categories":["OST_Doors"],"rule":{"kind":"string_equals","parameter":"ALL_MODEL_INSTANCE_COMMENTS","value":"REVIEW","case_sensitive":false}},
+  {"key":"RES_Walls_Exterior","name":"RES_Walls_Exterior","categories":["OST_Walls"],"rule":{"kind":"string_equals","parameter":"ALL_MODEL_INSTANCE_COMMENTS","value":"EXT","case_sensitive":false}}
+ ],
+ "project_parameters":[
+  {"key":"6f60d223-4978-4ae5-a6e3-010808080001","guid":"6f60d223-4978-4ae5-a6e3-010808080001","name":"RES_BIM_Status","binding":"instance","categories":["OST_Doors","OST_Walls"],"data_type":"text"}
+ ]
+}

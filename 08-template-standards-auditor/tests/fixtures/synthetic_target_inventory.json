@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "document_key": "synthetic-target",
+  "provenance": "SYNTHETIC",
+  "extraction_status": "complete",
+  "collection_status": {
+    "templates": "complete",
+    "filters": "complete",
+    "project_parameters": "complete"
+  },
+  "templates": [
+    {
+      "key": "RES_ARCH_Floor_Plan|FloorPlan",
+      "name": "RES_ARCH_Floor_Plan",
+      "view_type": "FloorPlan",
+      "properties": {
+        "scale": 200,
+        "detail_level": "Medium"
+      }
+    },
+    {
+      "key": "RES_COORD_3D|ThreeD",
+      "name": "RES_COORD_3D",
+      "view_type": "ThreeD",
+      "properties": {
+        "detail_level": "Fine"
+      }
+    },
+    {
+      "key": "RES_EXTRA_Plan|FloorPlan",
+      "name": "RES_EXTRA_Plan",
+      "view_type": "FloorPlan",
+      "properties": {
+        "scale": 100,
+        "detail_level": "Medium"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "key": "RES_Doors_QA",
+      "name": "RES_Doors_QA",
+      "categories": [
+        "OST_Windows"
+      ],
+      "rule_status": "supported",
+      "rule": {
+        "kind": "string_equals",
+        "parameter": "ALL_MODEL_INSTANCE_COMMENTS",
+        "value": "REVIEW",
+        "case_sensitive": false
+      }
+    },
+    {
+      "key": "RES_Walls_Exterior",
+      "name": "RES_Walls_Exterior",
+      "categories": [
+        "OST_Walls"
+      ],
+      "rule_status": "unsupported",
+      "rule": null
+    }
+  ],
+  "project_parameters": [
+    {
+      "key": "6f60d223-4978-4ae5-a6e3-010808080001",
+      "guid": "6f60d223-4978-4ae5-a6e3-010808080001",
+      "name": "RES_BIM_Status",
+      "binding": "type",
+      "categories": [
+        "OST_Doors"
+      ],
+      "data_type": "text"
+    }
+  ],
+  "errors": []
+}

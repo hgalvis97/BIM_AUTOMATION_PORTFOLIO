@@ -1,0 +1,10 @@
+# Raw binary Git storage; no Git LFS dependency.
+sample-models/reference.rvt binary
+sample-models/target.rvt binary
+*.png binary
+*.jpg binary
+*.json text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
