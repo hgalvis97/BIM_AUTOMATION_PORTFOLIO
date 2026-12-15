@@ -1,0 +1,9 @@
+audit_run_id,relative_path,name,binding,standard_guid,observed_guid,finding
+5cd70288-eee5-4192-9f91-f7b583047124,Base Cabinet-Double Door.rfa,Portfolio_ContentCode,type,f19af914-3a22-451e-b58d-4f82c4903b87,f19af914-3a22-451e-b58d-4f82c4903b87,PASS
+5cd70288-eee5-4192-9f91-f7b583047124,Door-Interior-Single-Flush_Panel-Wood.rfa,Portfolio_ContentCode,type,f19af914-3a22-451e-b58d-4f82c4903b87,f19af914-3a22-451e-b58d-4f82c4903b87,PASS
+5cd70288-eee5-4192-9f91-f7b583047124,Elbow - PVC - Sch 40.rfa,Portfolio_ContentCode,instance,f19af914-3a22-451e-b58d-4f82c4903b87,f19af914-3a22-451e-b58d-4f82c4903b87,PASS
+5cd70288-eee5-4192-9f91-f7b583047124,Timber.rfa,Portfolio_ContentCode,type,f19af914-3a22-451e-b58d-4f82c4903b87,2a34579b-a651-42e1-ba25-6deb7bf530f6,GUID_MISMATCH
+2ddd2766-07c6-43e6-b49e-39ed5c636a73,Base Cabinet-Double Door.rfa,Portfolio_ContentCode,type,f19af914-3a22-451e-b58d-4f82c4903b87,f19af914-3a22-451e-b58d-4f82c4903b87,PASS
+2ddd2766-07c6-43e6-b49e-39ed5c636a73,Door-Interior-Single-Flush_Panel-Wood.rfa,Portfolio_ContentCode,type,f19af914-3a22-451e-b58d-4f82c4903b87,f19af914-3a22-451e-b58d-4f82c4903b87,PASS
+2ddd2766-07c6-43e6-b49e-39ed5c636a73,Elbow - PVC - Sch 40.rfa,Portfolio_ContentCode,instance,f19af914-3a22-451e-b58d-4f82c4903b87,f19af914-3a22-451e-b58d-4f82c4903b87,PASS
+2ddd2766-07c6-43e6-b49e-39ed5c636a73,Timber.rfa,Portfolio_ContentCode,type,f19af914-3a22-451e-b58d-4f82c4903b87,2a34579b-a651-42e1-ba25-6deb7bf530f6,GUID_MISMATCH

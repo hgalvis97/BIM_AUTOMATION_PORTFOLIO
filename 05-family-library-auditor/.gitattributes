@@ -1,2 +1,6 @@
 # Preserve exact fixture bytes, including the intentionally invalid text RFA.
 sample-models/**/*.rfa -text -diff
+
+# Preserve the exported CSV record endings and the original JSON files.
+examples/sample-audit/*.csv -text whitespace=cr-at-eol
+examples/sample-audit/*.json -text whitespace=-blank-at-eol
