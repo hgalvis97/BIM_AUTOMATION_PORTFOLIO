@@ -3,21 +3,16 @@
 # Git Ignore Configuration
 # ====================================
 
-# Development context is trackable, overriding older local .git/info/exclude rules.
-# Technical exclusions below still apply inside these directories.
-!/AGENTS.md
-!/AGENTS.override.md
-!/CONTEXT.md
-!/00_PORTFOLIO_ROADMAP.md
-!/*MASTER_ROADMAP*
-!/private/
-!/private/**
-!/personal/
-!/personal/**
-!/career/
-!/career/**
-!/.private/
-!/.private/**
+# Local instructions and personal working materials
+/AGENTS.md
+/AGENTS.override.md
+/CONTEXT.md
+/00_PORTFOLIO_ROADMAP.md
+/*MASTER_ROADMAP*
+/private/
+/personal/
+/career/
+/.private/
 
 # Revit models and backups
 *.rvt
