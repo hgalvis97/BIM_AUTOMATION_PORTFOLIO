@@ -1,46 +1,52 @@
-> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+# Audit export contract 1.0.0
 
-# Audit export contract v1.0.0
+Each audit creates `outputs/<audit_run_id>/`. See the [mixed batch](../examples/sample-audit/manifest.json) for a complete example. Discovery and inspection alone produce no files.
 
-Frozen header/key conventions for later M05 implementation. **No audit exporter or generated audit dataset exists in M01.** M00 CSV fixtures are inputs and must not be presented as produced audit tables.
+## Import order
 
-## Headers
+1. Require `manifest.json`, written last. Check schema version, exported filenames and existence of all seven files. Ignore incomplete directories. Check row counts rather than assuming that a file exists because it appears in the manifest.
+2. Read `audit.json` for full records. Both JSON objects carry `audit_run_id`, `library_id`, `schema_version`, `standard_id`, `standard_version`, `started_utc`, `ended_utc` and `counts` by inspection status. Times use UTC ISO 8601 with Z. The manifest adds `row_counts` and `exported_filenames`.
+3. Load the five CSV tables below and reconcile with `audit.json`. Its `families` array contains per-file lifecycle and compliance fields, `findings` and optional `inventory` with `types`, `parameters`, `values`, `issues` and `parameter_list_complete`. Missing fields are possible for skipped, cancelled or failed records. Check scan status even when partial inventory exists.
+
+## Exact CSV headers
 
 ```text
-families.csv:
+families.csv
 audit_run_id,library_id,file_id,content_hash,relative_path,internal_family_name,category_key,type_count,scan_status,error_code
-family_types.csv:
+family_types.csv
 audit_run_id,file_id,type_key,type_name
-family_parameters.csv:
+family_parameters.csv
 audit_run_id,file_id,parameter_key,name,shared_guid,binding,data_type,storage_type
-family_values.csv:
+family_values.csv
 audit_run_id,file_id,type_key,parameter_key,value,unit,value_status
-findings.csv:
+findings.csv
 audit_run_id,file_id,target_key,rule_id,result,severity,expected,actual,message
 ```
 
-CSV uses UTF-8 without BOM, comma separators, CRLF record endings and standard double-quote escaping. Numeric fields use invariant decimal notation without thousands separators. Text is preserved; nonblank validation trims a separate comparison value. All fields serialize as text; IDs/hashes are never numeric. Empty CSV cells represent unavailable metadata unless disambiguated by value_status. Zero type_count is an observed zero, not an unknown count; unknown counts use empty cells.
+CSV uses UTF-8 without BOM, CRLF, commas and doubled quotes inside quoted cells. Import identifiers as text. Use invariant decimal notation. Empty cells can indicate unavailable data. An observed zero type count differs from a blank count. Empty runs have header-only tables, empty counts and an empty families array.
 
-## Identity and relationships
+## Identity and joins
 
-- audit_run_id: newly generated UUID for one execution; shared by all tables and the manifest.
-- library_id: explicit stable logical library ID, not an absolute path or a renamed output directory.
-- relative_path: library-relative forward-slash path; no leading slash, traversal or absolute paths. MVP scanning yields basenames. file_id is SHA-256 of UTF-8 `library_id + newline + relative_path.lower()`. Paths must be unique case-insensitively; discovery rejects collisions.
-- content_hash: lowercase SHA-256 of actual source bytes. It identifies a revision, not a family identity.
-- type_key: `type:` followed by the actual type name. Unique within one run/file revision; do not infer a cross-file identity from the name.
-- parameter_key: `shared:` plus lowercase GUID for shared definitions. Otherwise use `local:` plus the document-local FamilyParameter ID as invariant decimal text. These IDs are local to the scanned file revision and never global identifiers. Preserve duplicate names without merging distinct definitions.
-- target_key: `file` for file errors or family-level checks; otherwise the actual type_key for type-specific findings. rule_id refers to the validated configuration or `FILE_OPEN_ERROR` for file-open errors.
-
-The family table key is (audit_run_id, file_id); types and parameter definitions add their local key. Values refer to those type/parameter keys and emit at most one row per combination. Different source revisions belong to different runs. The manifest records schema_version 1.0.0, standard_id/version, audit_run_id, library_id, UTC start/end timestamps, counts and output filenames. Datetimes use ISO 8601 UTC with a Z suffix.
+- `audit_run_id` is a fresh UUID. Every table joins to a family by `(audit_run_id, file_id)`. The same `file_id` can occur in multiple runs.
+- `file_id` is the lowercase SHA-256 hex digest of UTF-8 `library_id + "\n" + relative_path.lower()`. Use a stable logical library ID. The current relative path is a basename. Renaming a file or changing the library ID changes the key. Case-only collisions are rejected.
+- `content_hash` identifies source bytes before inspection, when available. Verify `hash_after` and `preservation` in JSON before relying on a revision.
+- Type and definition rows add `type_key` (prefix `type:` plus actual type name) and `parameter_key` (prefix `shared:` plus lowercase GUID or `local:` plus local decimal parameter ID). Local IDs are document-specific.
+- Values reference both keys within a run and file. Require unique combinations. `target_key` is `file` or a type key. A finding uses a configured rule ID or an execution error code. Filter by `result`, since severity is configured even on passing checks.
 
 ## Values and outcomes
 
-binding: type or instance. data_type uses normalized metadata, with Text for the current required parameter. storage_type uses String, Double, Integer, ElementId or None. Unsupported/unknown metadata is not silently replaced with an expected value.
+Binding is `type` or `instance` when known. Storage names include String, Double, Integer and ElementId. The data type is Text or an API type ID. Known lengths use `mm`. Other doubles use `revit_internal:<spec ID>`. Text has no unit. Element IDs have meaning only in the source document.
 
-value_status: present, unset, missing, unsupported or error. A known empty string is `value=""` with present status; unset is unavailable with unset status. Nonstring numeric values use invariant text. unit is empty for text, mm only for a known converted length, or an explicitly documented unit; do not infer a quantity from a display label. Instance defaults are not emitted as placed-instance observations.
+The reader emits `present`, `unset`, `unsupported` and `error`. A present empty string is a blank observation. A missing row is not a known empty value. Reserve `missing` for unavailable observations. The compact [example projection](../examples/controlled_content_codes.csv) uses `missing_parameter` for an absent definition. This label is specific to that derived example.
 
-scan_status: COMPLETED, ERROR, SKIPPED_ALREADY_OPEN, SKIPPED_INCOMPATIBLE or CANCELLED. It describes processing, independently of standards findings. result: PASS, FAIL, REVIEW, NOT_APPLICABLE or ERROR. severity: ERROR for the current seven failed standards checks; execution-error codes are distinct from the fact that a rule has ERROR severity. Successful evaluation must not imply missing checks ran.
+Inspection uses COMPLETED, ERROR, SKIPPED_ALREADY_OPEN, SKIPPED_INCOMPATIBLE or CANCELLED. Rule results are PASS, FAIL, REVIEW, NOT_APPLICABLE or ERROR. Aggregate compliance prioritizes ERROR, then FAIL, then REVIEW. Otherwise at least one PASS is required for PASS. No findings yields REVIEW. A cancelled row may omit close and hash fields. Use the [rule contract](CONFIGURATION.md) to interpret dependencies.
 
-File discovery records every selected file, including errors/skips/cancellation, with reconciled terminal totals. Invalid files have no fabricated type/parameter/value rows. Standards prerequisites and per-target cardinality follow CONFIGURATION.md. Public artifacts must not expose absolute private paths or raw confidential exception data.
+## Portfolio consumers
 
-Breaking header, identity or enum changes require a new schema version and migration note. Local Revit acceptance must verify actual exported data before downstream projects treat this as a verified producer contract.
+| Consumer | Intended interface |
+|---|---|
+| Project 06 | Standard ID/version, [configuration](../config/family_standards.json), rule IDs, findings and targets |
+| Project 10 | Relative path, revision hash, metadata, types and definitions |
+| Project 11 | Manifest, normalized CSVs and JSON for provenance and reporting |
+
+These boundaries are planned integrations. End-to-end consumer compatibility remains unverified. Consumers should read versioned files without importing the Revit runtime. Changes to headers, identity rules or enumerations require a new schema version and migration notes. Review free text and metadata before distributing any export.

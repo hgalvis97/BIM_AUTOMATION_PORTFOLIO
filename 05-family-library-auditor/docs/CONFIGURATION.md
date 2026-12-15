@@ -1,31 +1,27 @@
-> Current implementation update (2026-12-13): M02 identity review and M03–M05 code are implemented; M06 acceptance preparation is available in [the milestone review guide](MILESTONE_REVIEW.md). Earlier descriptions of unimplemented features below are historical baseline context. New live Revit acceptance remains NOT_RUN; M02 historical acceptance remains PARTIAL.
+# Family standards configuration
 
-# Family standards configuration contract v1.0.0
+Use [family_standards.json](../config/family_standards.json) as the template. The command reads the selected JSON directly. The two Revit shared parameter definition files are references for content preparation and are not loaded by the auditor.
 
-Source: [config/family_standards.json](../config/family_standards.json). The M01 loader and structural validator are implemented in `p05_family_audit.configuration`; evaluating Revit family metadata remains a future milestone. This document does not report audit results.
+## Input contract
 
-## Structure
+Save as UTF-8 with an optional BOM. The loader rejects duplicate, missing or unknown keys, non-JSON numeric constants, empty identifiers and outer whitespace in required text. Configuration errors stop processing before the folder prompt.
 
-| Field | Type | Meaning |
-|---|---|---|
-| schema_version | string | Configuration shape: `1.0.0` |
-| standard_id | string | Stable ID: `residential-bim-content` |
-| standard_name | string | Display name: Residential BIM Content Standard |
-| standard_version | string | Requirement version: `1.0` |
-| status | string | Definition exists; implementation and Revit verification pending |
-| category_scope | string | `all_selected_input_families`: every explicitly selected family, without a category filter |
-| parameter_definition | object | Common expected definition, scope, group and value policy |
-| rules | array | Seven distinct checks with unique rule IDs and failure codes |
+| Field | Contract |
+|---|---|
+| `schema_version` | Exactly `1.0.0` |
+| `standard_id`, `standard_name`, `standard_version` | Stable policy ID, display label and version. Supplied standard is `residential-bim-content` version `1.0`. |
+| `status` | Descriptive nonblank string. It does not enable checks or certify acceptance. |
+| `category_scope` | `all_selected_input_families`. No category exclusions. |
+| `parameter_definition` | One required shared Text parameter. See below. |
+| `rules` | Each check exactly once, with a unique `rule_id`, supported `check`, matching `failure_finding` and `severity` of `ERROR`. |
 
-`parameter_definition` requires a parameter name, valid canonical shared GUID, `shared_required: true`, definition-file group, Text data type, `binding: type`, Identity Data family UI group and `allow_empty: false`. `required_value: nonblank`, `value_scope: every_family_type` and `whitespace_policy: trim_before_nonblank_check` specify value evaluation. These are declarative expectations; they do not edit a family or impose Revit constraints.
+The supplied `parameter_name` is `Portfolio_ContentCode`. Set `shared_guid` to a nonzero hyphenated GUID. The [canonical definition](../config/shared_parameters.txt) uses `f19af914-3a22-451e-b58d-4f82c4903b87`. The [conflict fixture](../config/shared_parameters_conflict.txt) uses `2a34579b-a651-42e1-ba25-6deb7bf530f6`. Preserve UTF-16 LE BOM, tab delimiters, TEXT, visible and user-modifiable flags of 1 and hide-when-empty flag of 0. Both use `definition_group` of `Portfolio_Standards`. This describes the definition file, separate from the Revit UI group.
 
-The original definition group is distinct from the group shown in Family Types. Text, type and Identity Data are normalized semantic values. The future Revit reader must use stable metadata identities to implement them without depending on translated UI labels.
+Use JSON booleans for `shared_required` (true) and `allow_empty` (false). Fixed policy values are `data_type` = `Text`, `binding` = `type`, `family_ui_group` = `Identity Data`, `required_value` = `nonblank`, `value_scope` = `every_family_type` and `whitespace_policy` = `trim_before_nonblank_check`.
 
-All checks use the common `parameter_definition`; there are no category-specific overrides. Selecting the test input library excludes originals, backups and other local files by workflow, not by category. Unknown category metadata must not silently bypass these rules.
+## Rule evaluation
 
-## Check semantics and findings
-
-| Check | Failure finding |
+| Check | Failure code |
 |---|---|
 | parameter_exists | MISSING_PARAMETER |
 | parameter_is_shared | NOT_SHARED_PARAMETER |
@@ -35,32 +31,8 @@ All checks use the common `parameter_definition`; there are no category-specific
 | family_ui_group_matches | WRONG_PARAMETER_GROUP |
 | every_type_value_nonblank | EMPTY_VALUE |
 
-Missing parameters produce a missing finding; downstream identity/type/value checks have no target and must not add misleading failures. A nonshared parameter cannot satisfy shared identity. GUID conflicts must be diagnosed by the canonical GUID and same-name candidate, not treated as a successful name match. Do not read instance defaults as required type values; wrong scope must be reported distinctly. Unknown/unsupported metadata or read errors must not yield PASS.
+The evaluator prefers a canonical GUID match. Otherwise it searches for the exact configured name to diagnose conflicts. It does not separately enforce the name when the GUID matches. Multiple candidates require REVIEW. Absence becomes FAIL only when the parameter list is complete and issue-free. Dependent checks without a target are NOT_APPLICABLE.
 
-`severity: ERROR` means a standards failure is serious; it is separate from execution status. Standards violations result in FAIL, while FILE_OPEN_ERROR is a file-level execution ERROR. NONE / PASS means all applicable checks were actually evaluated successfully. An invalid file cannot be evaluated as a family and must not receive parameter-missing findings. Future reporting must distinguish unavailable checks from PASS and reconcile file-level and per-type findings.
+A nonshared parameter skips GUID comparison. Only type-bound Text parameters receive per-type nonblank checks. The comparison trims whitespace without modifying the recorded value. Unset or blank text fails. A missing observation, unreadable value or empty type list requires review. Additional findings remain visible even if the primary expected defect was found.
 
-The six expected cases assume only the deliberate condition under test; extra real violations must be recorded rather than hidden to force that expectation. Their exact saved targets remain pending independent Revit verification.
-
-## CSV contracts
-
-All new CSV files use UTF-8, comma delimiters, standard double-quote escaping, a header row and invariant decimal integers for byte sizes. Paths are forward-slash project-relative paths. SHA-256 values are 64 lowercase hexadecimal characters for actual bytes at inspection time.
-
-- [expected_results.csv](../tests/expected_results.csv): six controlled/invalid fixtures. `expected_finding` and `expected_status` are planned outcomes; `actual_status` remains NOT_RUN. Type counts, values and affected types are PENDING_LOCAL_VERIFICATION until observed. Evidence paths may be empty when unavailable.
-- [fixture_manifest.csv](../tests/fixture_manifest.csv): eleven unique IDs and relative paths, exact filename, reported category, role, intended condition, actual byte size and hash. `category_verification` separates reported labels from verified metadata; the invalid file has NOT_APPLICABLE category. `hash_status` is HASHED for every row.
-- [fixture_inventory.csv](../tests/fixture_inventory.csv): every current file under sample-models, classified as SELECTED_FIXTURE, REVIT_NUMBERED_BACKUP or UNEXPECTED_REVIEW. It is an inventory, not authorization to publish files.
-
-Original manifest rows use BASELINE_ONLY and have no implied standards result. The invalid fixture contains text and uses FILE_OPEN_ERROR. Rehash after saving any fixture; never claim an old manifest represents later bytes.
-
-## Migration from the draft
-
-This replaces the `0.1.0` draft with empty rules and introduces the named residential standard, explicit shared/nonempty policies and check definitions. The local M01 loader accepts only schema 1.0.0 and rejects the older empty/category-limited draft. It rejects unknown/missing fields, unsupported policy values, duplicate JSON keys/rule IDs/checks and incomplete rule sets before discovery. `examples/family_selection.json` remains historical evidence; `tests/fixture_manifest.csv` is the current file snapshot. The former example expectations now point to the authoritative matrix under tests.
-
-## M01 executable validation
-
-The loader reads UTF-8 JSON with an optional BOM, rejects malformed encodings and non-JSON NaN/Infinity constants, and requires exact documented keys at configuration, parameter-definition and rule levels. Names/IDs/versions/status are nonblank text without outer whitespace. Shared GUIDs must use hyphenated nonzero GUID syntax; the loader does not substitute the expected corporate GUID for the configured value. It does not require a particular UUID generation version.
-
-Shared-required/allow-empty must be JSON booleans true/false, not integer or string lookalikes. Supported policy values are exactly Text, type, Identity Data, nonblank, every_family_type and trim_before_nonblank_check. All seven checks must occur exactly once with unique rule IDs, their documented failure codes and ERROR severity. The schema currently does not accept optional or category-specific rules. Custom standard/parameter names and canonical GUIDs remain configurable within these supported semantics.
-
-Cancellation of configuration selection exits before loading. Invalid configuration exits before the folder picker or enumeration. Folder cancellation exits before discovery. A READY preflight result means the configuration and file list are available; it never means the families comply. M01 performs no document opening or parameter evaluation. See [M01 acceptance](../tests/M01_MANUAL.md) for local checks.
-
-Export header/key/enum conventions for the later producer are frozen in [EXPORT_CONTRACT.md](EXPORT_CONTRACT.md); no audit export is produced by M01.
+To adapt the standard, copy the JSON, change policy identifiers, parameter name, definition group or GUID as needed and increment the policy version. Keep the supported structure. Optional rules, additional required parameters and category-specific rules require [implementation changes](ARCHITECTURE.md).
