@@ -1,0 +1,7 @@
+audit_run_id,library_id,completed,error,cancelled,families,types,parameters,values,findings,csv_json_reconciliation
+04961c65-7df0-49b8-9a85-8d3b21991eac,p05-controlled,0,1,4,5,10,23,230,1,MATCH
+5cd70288-eee5-4192-9f91-f7b583047124,p05-controlled,5,0,0,5,29,153,826,54,MATCH
+92f2dc96-176d-4f74-a1cd-ad81f65645ff,p05-edge-cases,0,1,0,1,0,0,0,1,MATCH
+2ddd2766-07c6-43e6-b49e-39ed5c636a73,p05-mixed,5,1,0,6,29,153,826,55,MATCH
+dbc94814-72d9-4c5a-9115-a20af0fb9406,p05-empty,0,0,0,0,0,0,0,0,MATCH
+f780af38-f1a1-4efb-bd8c-96ead150445e,p05-mixed,3,0,3,6,16,90,429,34,MATCH

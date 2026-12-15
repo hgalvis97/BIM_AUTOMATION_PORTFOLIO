@@ -1,4 +1,19 @@
-/05_FAMILY_LIBRARY_AUDITOR_PLAN.md
-/PLAN.md
-/sample-models/
 /outputs/
+/sample-models/*
+!/sample-models/01-original-families/
+/sample-models/01-original-families/*
+!/sample-models/01-original-families/Door-Interior-Single-Flush_Panel-Wood.rfa
+!/sample-models/01-original-families/Window-Fixed.rfa
+!/sample-models/01-original-families/Base Cabinet-Double Door.rfa
+!/sample-models/01-original-families/Elbow - PVC - Sch 40.rfa
+!/sample-models/01-original-families/Timber.rfa
+!/sample-models/02-controlled-test-families/
+/sample-models/02-controlled-test-families/*
+!/sample-models/02-controlled-test-families/Door-Interior-Single-Flush_Panel-Wood.rfa
+!/sample-models/02-controlled-test-families/Window-Fixed.rfa
+!/sample-models/02-controlled-test-families/Base Cabinet-Double Door.rfa
+!/sample-models/02-controlled-test-families/Elbow - PVC - Sch 40.rfa
+!/sample-models/02-controlled-test-families/Timber.rfa
+!/sample-models/03-edge-cases/
+/sample-models/03-edge-cases/*
+!/sample-models/03-edge-cases/invalid-family.rfa

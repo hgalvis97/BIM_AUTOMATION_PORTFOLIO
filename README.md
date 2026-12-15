@@ -138,7 +138,7 @@ This repository is the complete portfolio. Each numbered folder is a separate pr
 | 02 — Batch Parameter Editor | [README](02-batch-parameter-editor/README.md) | See project validation evidence |
 | 03 — BIM Quantity Extractor | [README](03-bim-quantity-extractor/README.md) | See project validation evidence |
 | 04 — BIM Smart QA | [README](04-bim-smart-qa/README.md) | See project validation evidence |
-| 05 — Family Library Auditor | [README](05-family-library-auditor/README.md) | Environment and BIM standards established; Revit validation pending |
+| 05 — Family Library Auditor | [README](05-family-library-auditor/README.md) | Read-only Revit 2024 family audits, configurable BIM checks and CSV/JSON exports. Six fixture outcomes verified. |
 | 06 — Family Parameter Manager | [Plan](06-family-parameter-manager/PLAN.md) | Planned |
 | 07 — Parametric Family Generator | [Plan](07-parametric-family-generator/PLAN.md) | Planned |
 | 08 — Template Standards Auditor | [Plan](08-template-standards-auditor/PLAN.md) | Planned |

@@ -1,38 +1,56 @@
 # Revit Family Library Auditor
 
-Commit 01 — Environment & BIM Standards
+A read-only pyRevit command for checking loadable Revit families against a residential BIM content standard. It identifies missing, misconfigured and empty shared parameters before families enter a project. It reads local files, reports findings by family and type, and leaves remediation to the library owner.
 
-Status: **IMPLEMENTED / STATIC_CHECKED** for environment documentation and BIM standard definition. **REVIT_TESTED: NOT RUN.** The auditor, discovery UI and export pipeline are not implemented yet.
+## Install
 
-This project will inspect local loadable Revit families without saving changes and report inventory and standards findings. This first commit establishes the workspace, selected family baseline and shared parameter identity.
+1. Use Windows with Revit 2024 and pyRevit attached to that installation. The tested setup used Revit 2024.3 in English, pyRevit 7.1 and IronPython 2.7.12. Inspection and auditing require a 2024 host.
+2. Keep the complete `05-family-library-auditor` directory together. In pyRevit Settings, add its **src** directory to the custom extension search paths. It contains [FamilyAuditTools.extension](src/FamilyAuditTools.extension). The command locates configuration, fixtures and output storage relative to this layout.
+3. Reload pyRevit. Open a practice project and find **VDC → Content Tools → Family Library Auditor**. The Windows account must be able to read the library and create `outputs/` under the project directory. No additional Python packages are required.
 
-## Workspace
+![Workflow selection in Revit](screenshots/19-m03-audit-workflow-selector.png)
 
-```text
-config/          Shared parameter definition and machine-readable standard
-docs/            Environment, BIM standards and verification evidence
-examples/        Sanitized family selection and original SHA-256 baseline
-src/             Reserved pyRevit extension structure (no installed button yet)
-tests/           Manual acceptance checklist
-screenshots/     Reserved for actual Revit evidence
-sample-models/   Local original and controlled RFA files; ignored by Git
-outputs/         Local generated reports; ignored by Git
-```
+## Run an audit
 
-Branch: `feature/05-family-library-auditor`. Work is restricted to this project folder. Existing plans remain local context and are excluded from this commit.
+1. Close any test families you want to inspect. Documents already open in Revit are skipped.
+2. Choose **Audit and export (M03-M05)**, select [family_standards.json](config/family_standards.json), then select [the controlled folder](sample-models/02-controlled-test-families). Discovery reads one directory level.
+3. Enter `p05-controlled` as the library ID. Reuse the same ID for subsequent scans of the same logical collection. Use a different ID for a different collection. Avoid machine paths or usernames.
+4. Read the summary in pyRevit. Open `outputs/<audit_run_id>/manifest.json` and verify row counts before importing the CSV files. **Cancel** takes effect between files. Remaining files receive `CANCELLED` and the partial report retains completed inspections.
 
-## Environment and selected content
+For filename discovery only, choose **Discover files (M01)**. For a version, ownership and category check without parameter evaluation or exports, choose **Inspect families (M02)**. All three modes validate the JSON before selecting the folder.
 
-Target: Windows, Revit 2024.3 with Spanish UI, pyRevit 7.1 and IronPython. See [environment evidence](docs/ENVIRONMENT.md) for what was actually observed and what remains unverified.
+## Interpret results
 
-Five existing local families were selected: a door, a window, a base cabinet, a PVC elbow and timber. These are filename-based descriptions; Revit categories, author, release and type counts still require inspection. See [family selection](examples/family_selection.json). No family binaries are distributed in this repository.
+`COMPLETED` means inspection succeeded. A completed family can still fail the standard. The [mixed example](examples/sample-audit/manifest.json) includes the five controlled families and a deliberately invalid file.
 
-## BIM standard
+| Family | Inspection | Compliance | Main observation |
+|---|---|---|---|
+| Door | COMPLETED | PASS | All five types have codes |
+| Cabinet | COMPLETED | FAIL | Two blank codes |
+| Elbow | COMPLETED | FAIL | Instance scope |
+| Timber | COMPLETED | FAIL | Conflicting GUID and one blank code |
+| Window | COMPLETED | FAIL | Missing parameter |
+| Invalid fixture | ERROR | ERROR | Rejected before opening |
 
-`Portfolio_ContentCode` must be a shared **Text / Type** parameter with GUID `f19af914-3a22-451e-b58d-4f82c4903b87` and a nonblank value for every audited type. The existing definition is preserved in [shared_parameters.txt](config/shared_parameters.txt). [family_standards.json](config/family_standards.json) records the initial standard; its category rules remain empty until actual categories are verified. It is not an executable audit configuration yet.
+Start with [findings.csv](examples/sample-audit/findings.csv) for rule outcomes, [audit.json](examples/sample-audit/audit.json) for lifecycle details or the [29-type extract](examples/controlled_content_codes.csv) for a compact review. The six primary outcomes matched expectations in Revit. [Validation coverage](docs/VALIDATION.md) lists the outstanding checks.
 
-Read [BIM standards](docs/BIM_STANDARDS.md) and the [manual checklist](tests/manual_test_plan.md) before preparing variants. Do not edit original RFA files.
+## Troubleshooting
 
-## Next milestone
+| Symptom | Action |
+|---|---|
+| Button missing | Check the Revit attachment, extension search path and ribbon after reload. Avoid loading a second checkout. |
+| Preflight fails | Compare the JSON with the [configuration contract](docs/CONFIGURATION.md). Check exact schema, encoding and rule keys. |
+| No candidates | Select the directory containing the RFA files directly. Numbered backups, links and subfolders are excluded. |
+| Already open or incompatible | Close user-owned fixtures yourself when appropriate. Use confirmed current-format copies. The command does not upgrade files. |
+| FILE_OPEN_ERROR | Inspect the phase in audit.json. A version preflight failure can occur before Revit attempts to open a document. |
+| Identity, close or hash error | Stop and inspect open documents and source hashes before retrying. Never force-close a user's work. |
+| Missing or incomplete export | Verify write permissions and available storage. Ignore incomplete directories and run again with the same library ID. |
 
-Confirm the installed Revit release and pyRevit engine in Revit, inspect all selected family categories and types, and create separate controlled fixtures. Then implement family discovery and freeze the executable rules contract. See [verification log](docs/VALIDATION_LOG.md) for current limitations.
+## Technical reference
+
+- [Architecture, Revit API boundaries and maintenance](docs/ARCHITECTURE.md)
+- [Configuration and rule semantics](docs/CONFIGURATION.md)
+- [Export schema and downstream integrations](docs/EXPORT_CONTRACT.md)
+- [Tests, fixtures, evidence and limitations](docs/VALIDATION.md)
+
+The command does not edit families, inspect placed instances, recurse through libraries or automate cloud/workshared projects. Review path-bearing screenshots and family content permissions before external distribution.
