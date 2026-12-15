@@ -1,0 +1,2 @@
+INTENTIONAL INVALID TEST FIXTURE - Project 05 Revit Family Library Auditor.
+This is a plain text file, not a valid Revit family. Expected finding: FILE_OPEN_ERROR.
