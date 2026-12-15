@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Discover filenames or inspect M02 family metadata without saving."""
+"""Discover, inspect or audit Revit families and export read-only audit results."""
 
 import os
 
@@ -62,9 +62,11 @@ def main():
     if mode == "Discover files (M01)":
         output.print_html("<p>Discovery only. No family was opened or audited. "
                           "An .rfa extension does not prove a valid Revit file.</p>")
-    else:
+    elif mode == "Inspect families (M02)":
         output.print_html("<p>Discovery preflight complete. M02 lifecycle results follow below; "
                           "no parameter audit is performed.</p>")
+    elif mode == "Audit and export (M03-M05)":
+        output.print_html("<p>Discovery preflight complete. Audit and export selected.</p>")
     if not discovery["files"]:
         output.print_html("<p>No RFA candidates found in this folder.</p>")
     for record in discovery["files"]:

@@ -73,7 +73,10 @@ class Checks(unittest.TestCase):
 
     def test_batch_exports_and_relations(self):
         with tempfile.TemporaryDirectory() as temp:
-            path = os.path.join(temp, 'á,"x.rfa')
+            # Windows forbids quotes in filenames. Exercise CSV escaping in a value.
+            path = os.path.join(temp, 'á,x.rfa')
+            quoted_value = 'Door, 24" x 80"'
+            self.inventory['values'][0]['value'] = quoted_value
             with open(path, 'wb') as stream:
                 stream.write(b'controlled bytes, not Revit')
             files = [dict(path=path, relative_path=os.path.basename(path))]
@@ -86,6 +89,10 @@ class Checks(unittest.TestCase):
                 with io.open(os.path.join(destination, table+'.csv'), encoding='utf-8', newline='') as stream:
                     rows = list(csv.DictReader(stream))
                     self.assertEqual(list(rows[0]), header.split(','))
+                    if table == 'families':
+                        self.assertEqual(rows[0]['relative_path'], os.path.basename(path))
+                    if table == 'family_values':
+                        self.assertEqual(rows[0]['value'], quoted_value)
                     self.assertTrue(all(row['file_id']==run['families'][0]['file_id'] for row in rows))
             with open(os.path.join(destination,'audit.json'), encoding='utf-8') as stream:
                 self.assertEqual(json.load(stream)['families'][0]['relative_path'], os.path.basename(path))

@@ -3,7 +3,7 @@
   "standard_id": "residential-bim-content",
   "standard_name": "Residential BIM Content Standard",
   "standard_version": "1.0",
-  "status": "DEFINED_PENDING_IMPLEMENTATION_AND_REVIT_VERIFICATION",
+  "status": "IMPLEMENTED",
   "category_scope": "all_selected_input_families",
   "parameter_definition": {
     "parameter_name": "Portfolio_ContentCode",
