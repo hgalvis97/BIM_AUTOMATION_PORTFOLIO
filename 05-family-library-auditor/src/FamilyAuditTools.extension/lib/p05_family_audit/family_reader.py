@@ -130,14 +130,18 @@ def inspect_family(path, access, inventory_reader=None):
         if owned and not result["close_error"]:
             try:
                 remaining = list(access.open_documents())
-                preserved = all(any(access.same_document(old, now) for now in remaining)
-                                for old in protected)
-                leaked = any(access.same_document(document, now) for now in remaining)
-                result["document_identity_status"] = "PRESERVED" if preserved and not leaked else "CHANGED"
-                if not preserved or leaked:
-                    result.update(scan_status="ERROR", error_code="DOCUMENT_SET_CHANGED", stop_required=True)
+                # Never call Equals on the closed family. Application.Documents
+                # contains distinct documents; protected combines two snapshots.
+                preserved = (len(remaining) == len(latest) and
+                             all(any(access.same_document(old, now) for now in remaining)
+                                 for old in protected))
+                result["document_identity_status"] = "PRESERVED" if preserved else "CHANGED"
+                if not preserved:
+                    result.update(scan_status="ERROR", error_code="DOCUMENT_SET_CHANGED",
+                                  phase="document_identity_check", stop_required=True)
             except Exception as error:
                 result.update(scan_status="ERROR", error_code="DOCUMENT_SET_UNVERIFIED", stop_required=True,
+                              phase="document_identity_check", error_type=type(error).__name__,
                               document_identity_status="UNVERIFIED")
         if result["hash_before"]:
             try:

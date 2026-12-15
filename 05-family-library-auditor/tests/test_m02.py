@@ -82,6 +82,39 @@ class LifecycleChecks(unittest.TestCase):
         assert os.path.realpath(self.temp).startswith(os.path.realpath(self.outputs) + os.sep)
         shutil.rmtree(self.temp)
 
+    def test_closed_family_is_never_compared_after_close(self):
+        self.access.documents = [object()]
+
+        def compare(first, second):
+            if self.access.close_calls and self.access.document in (first, second):
+                raise RuntimeError("closed document")
+            return first is second
+
+        self.access.same_document = compare
+        result = inspect_family(self.path, self.access)
+        self.assertEqual(result["document_identity_status"], "PRESERVED")
+        self.assertEqual(result["scan_status"], "COMPLETED")
+        self.assertFalse(result["stop_required"])
+
+    def test_extra_document_after_successful_close_stops_batch(self):
+        user = object()
+        for extra in (self.access.document, object()):
+            with mock.patch.object(self.access, "open_documents",
+                                   side_effect=[[user], [user], [user, extra]]):
+                result = inspect_family(self.path, self.access)
+            self.assertEqual(result["error_code"], "DOCUMENT_SET_CHANGED")
+            self.assertTrue(result["stop_required"])
+
+    def test_post_close_snapshot_failure_reports_type_and_stops(self):
+        with mock.patch.object(self.access, "open_documents",
+                               side_effect=[[], [], RuntimeError("private details")]):
+            result = inspect_family(self.path, self.access)
+        self.assertEqual(result["error_code"], "DOCUMENT_SET_UNVERIFIED")
+        self.assertEqual(result["error_type"], "RuntimeError")
+        self.assertEqual(result["phase"], "document_identity_check")
+        self.assertEqual(result["preservation"], "UNCHANGED")
+        self.assertTrue(result["stop_required"])
+
     def test_equal_counts_do_not_hide_replaced_user_document(self):
         original, replacement = object(), object()
         self.access.documents = [original]
