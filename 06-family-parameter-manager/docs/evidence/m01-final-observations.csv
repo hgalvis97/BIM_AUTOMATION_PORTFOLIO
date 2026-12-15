@@ -1,0 +1,7 @@
+"relative_path","type_name","operation","reason","family_status","old_value","requested_value","evidence_source"
+"Door-Interior-Single-Flush_Panel-Wood.rfa","24"" x 80""","NO_CHANGE","EQUAL","SKIPPED","DOOR-INT-2480","DOOR-INT-2480","User-supplied Revit output text"
+"Door-Interior-Single-Flush_Panel-Wood.rfa","30"" x 80""","SKIP","PRESERVE_EXISTING","SKIPPED","DOOR-INT-3080","__P06_DRY_RUN_ONLY__","User-supplied Revit output text"
+"Elbow - PVC - Sch 40.rfa","","CONFLICT","BINDING","CONFLICT","","","User-supplied Revit output text"
+"Elbow - PVC - Sch 40.rfa","Standard","SKIP","FAMILY_BLOCKED","CONFLICT","","__P06_DRY_RUN_ONLY__","User-supplied Revit output text"
+"Timber.rfa","","CONFLICT","GUID","CONFLICT","","","User-supplied Revit output text"
+"Timber.rfa","10x12","SKIP","FAMILY_BLOCKED","CONFLICT","","__P06_DRY_RUN_ONLY__","User-supplied Revit output text"

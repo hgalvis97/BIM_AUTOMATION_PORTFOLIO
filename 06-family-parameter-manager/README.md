@@ -1,11 +1,11 @@
 # Batch Family Parameter Manager
 
-Status: **IMPLEMENTED / STATIC_CHECKED / PURE_TESTED. REVIT_TESTED remains NOT_RUN.**
+Status: **IMPLEMENTED / STATIC_CHECKED / PURE_TESTED (Cloud). M01 focused local preview validated; M02-M06 local acceptance pending.**
 
 Target: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows.
 Branch feature/06-family-parameter-manager, from main eff18a9.
 Read [Milestone review](docs/MILESTONE_REVIEW.md) before running.
-No P06 Revit application tests or family modifications have occurred.
+M01 dry-run results and preservation evidence are recorded in [local validation](docs/LOCAL_VALIDATION.md). No family writes have been validated.
 
 ## Approved MVP
 
@@ -37,11 +37,11 @@ No staging, commit, push or merge during preparation.
 ## Readiness
 
 [Environment](docs/test-environment.md) identifies remaining type/value inputs.
-The real CSV is intentionally empty; no desired values were assumed.
+The real CSV contains six explicitly approved Window codes; dry_run=true remains the default.
 Reuse P05 inspection evidence; do not repeat completed preparation.
-Recorded UI labels are not fabricated complete saved inventories.
+Project 05 verified exports supply actual type names; the M01 output also verifies the six Window types.
 
-[Expected matrix](tests/expected_results.csv): 27 application scenarios, all NOT_RUN.
+[Expected matrix](tests/expected_results.csv): 27 scenarios with explicit preview, partial and NOT_RUN statuses.
 [Controlled adapters](tests/ADAPTER_SCENARIOS.md) describe failures without new RFA.
 [Local instructions](tests/LOCAL_VALIDATION.md) cover milestones M01-M06.
 The [Cloud handoff](docs/CODEX_CLOUD_HANDOFF.md) records historical M00 scope.
