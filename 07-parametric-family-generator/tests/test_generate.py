@@ -1,3 +1,4 @@
+import json
 import unittest
 from unittest.mock import Mock, patch
 
@@ -82,6 +83,18 @@ class Batch(unittest.TestCase):
 
 
 class Retention(unittest.TestCase):
+    def test_material_id_json(self):
+        p = Mock(StorageType=DB.StorageType.ElementId)
+        p.Definition.Name = 'Cabinet Material'
+        t = Mock()
+        for number in (1106920, 4294967297):
+            wrapped = Mock()
+            wrapped.__int__ = Mock(return_value=number)
+            t.AsElementId.return_value.Value = wrapped
+            retained = gen.retained_values(t, [p])
+            self.assertEqual(json.loads(json.dumps(retained)),
+                             {'Cabinet Material': number})
+
     def test_changed_material(self):
         p = Mock(StorageType=DB.StorageType.ElementId)
         p.Definition.Name = 'Handle Material'

@@ -44,3 +44,44 @@ in local CSVs. The M00 manifest is the trusted baseline.
   matching file hash and unchanged inputs. Persistent warnings block the
   operation. Transaction failures and save errors are recorded when disk
   access permits. No report can be guaranteed if storage itself fails.
+
+## Local M03 validation | 2026-12-14
+
+The standalone table above records the Cloud baseline. Local results below
+supersede that snapshot for the M03 trials. The M00 case matrix stays frozen.
+
+- Windows, Revit 2024.3 build 24.3.30.11, English UI, pyRevit 7.1, IronPython.
+- Source: de34891 with the material ID conversion in this revision.
+- Input: `examples/catalog_valid.csv`, SHA-256
+  `D7F044E4C980B1339124D76EE45E155D8E5FCF04F319B965BD475541AA32A388`.
+- Seed: `sample-models/02-seed/cabinet-seed.rfa`, SHA-256
+  `A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5`.
+
+### Report failure and correction
+
+In run `p07_sga1cg`, the CSV recorded ROLLBACK_CHECKED but the JSON
+manifest was empty. IronPython raised `TypeError: 1106920L is not JSON serializable`
+when encoding a retained material ID. In `p07_generate.retained_values`,
+converting ElementId.Value to a Python integer preserves the numeric ID.
+The standalone IronPython check reproduced the failure with System.Int64
+and serialized 1106920 and 4294967297 after conversion. All nine tests in
+`tests/test_generate.py` passed, including the JSON regression test.
+
+### Reproduction and results
+
+Select **Trial on copy** with the valid CSV for each run. Inspect the local
+`outputs/<run_id>/manifest.json` and `generated_types.csv` after each action.
+
+| Case and action | Run | Expected and observed | Result |
+|---|---|---|---|
+| P07-INT-05 · Rollback after first type | p07_j6b4ej | One type read back, ROLLED_BACK, original inventory restored, ROLLBACK_CHECKED | PASS |
+| P07-INT-01 · Check all types | p07_f_pm3y | Seven new types, ten originals retained, COMMITTED, post-commit verification, BATCH_CHECKED | PASS for temporary copy |
+
+All 21 in-transaction dimensions matched the CSV within 0.1 mm.
+Maximum absolute difference was approximately 1.14e-13 mm.
+Both runs produced readable JSON, reported unchanged inputs and logged no
+warnings. Both copies were discarded. The trial starts from the full valid
+catalog. A separate two-row trial was not recorded.
+
+SaveAs, reopened dimensions, visual geometry review and placement remain
+pending. The geometry field was NOT_RUN in both manifests.

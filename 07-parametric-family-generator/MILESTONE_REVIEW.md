@@ -4,7 +4,7 @@ Start here for the implementation on top of M00 commit `643873d`.
 README.md, REVIT_INTEGRATION.md and the Cloud handoff describe the preparation
 snapshot. They remain byte-identical because the [M00 manifest](fixtures/manifest.json)
 covers them. The implementation lives in `src/FamilyGeneratorTools.extension`.
-All eight [Revit integration cases](tests/expected_results.csv) remain **NOT_RUN**.
+The [M00 case matrix](tests/expected_results.csv) records the initial baseline. See [local M03 results](VERIFICATION.md#local-m03-validation--2026-12-14) for the rollback and batch trials.
 Run local checks in order. Use a fresh disposable document for each trial.
 
 ## Installation and review workflow

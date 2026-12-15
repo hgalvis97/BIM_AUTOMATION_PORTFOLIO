@@ -22,7 +22,8 @@ def retained_values(t, params):
         elif p.StorageType == DB.StorageType.Double:
             value = t.AsDouble(p)
         elif p.StorageType == DB.StorageType.ElementId:
-            value = t.AsElementId(p).Value
+            # Normalize Revit Int64 for IronPython's JSON encoder.
+            value = int(t.AsElementId(p).Value)
         else:
             raise ValueError('Unexpected storage for ' + p.Definition.Name)
         values[p.Definition.Name] = value
