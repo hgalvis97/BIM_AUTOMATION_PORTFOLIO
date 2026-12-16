@@ -1,0 +1,10 @@
+{
+  "evidence_id": "revit-filter-diagnostic-01",
+  "source_file": "filter-trees.json",
+  "sha256": "488dd4cd05e94300647dae06fbe721d0cdf8834e380f6e6a22794a35c4f9f726",
+  "execution": "REVIT_EXECUTED",
+  "model_modification_state_unchanged": true,
+  "confirms": "Actual single-child non-inverted LogicalAndFilter wrappers around both required string-equals rules",
+  "fix_status": "IMPLEMENTED; actual auditor rerun pending",
+  "diagnostic_source_sha256": "35a297e5e36fcaa37891882173efa4d0b8cbea1a045ffb874605456da41ca562"
+}

@@ -43,6 +43,15 @@ def template(db, view, view_type):
 
 
 def simple_rule(db, element_filter):
+    # Revit 2024.3 UI emits a single-child AND around these simple rules.
+    logical_and = getattr(db, 'LogicalAndFilter', None)
+    depth = 0
+    while logical_and is not None and isinstance(element_filter, logical_and):
+        children = list(element_filter.GetFilters())
+        if element_filter.Inverted or len(children) != 1 or depth >= 16:
+            return None
+        element_filter = children[0]
+        depth += 1
     if not isinstance(element_filter, db.ElementParameterFilter) or element_filter.Inverted:
         return None
     rules = list(element_filter.GetRules())

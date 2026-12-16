@@ -156,3 +156,5 @@ This exception is documented in the original MILESTONE_REVIEW.md and supersedes 
 stricter earlier local M01 note for that retained-rule case only.
 Live runs accept MANUAL_REPORTED candidates and preserve standard_provenance in summary;
 they do not upgrade the candidate to REVIT_VERIFIED or accept SYNTHETIC live standards.
+
+Actual Revit diagnostic now supports normalization of non-inverted single-child AND wrappers only. This preserves the documented single string-equals rule semantics; compound AND/OR and inverted rules remain unsupported. See docs/revit-filter-diagnostic-01.md.

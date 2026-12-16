@@ -71,3 +71,5 @@ the successful command execution or the 83.33% evaluated compliance.
 Run 02: see docs/revit-reference-02.md; 12 PASS, 1 MISSING, 2 NOT_EVALUATED, 7 EXTRA.
 
 Latest reference result: see docs/revit-reference-03.md; 17 PASS, 2 NOT_EVALUATED, 7 EXTRA. Reference acceptance remains FAIL.
+
+Actual filter diagnostic confirms Revit 2024.3.30/build 24.3.30.11 and single-child AND wrappers; see docs/revit-filter-diagnostic-01.md. Reader correction is implemented; R03/R07 acceptance awaits an actual rerun after Reload.

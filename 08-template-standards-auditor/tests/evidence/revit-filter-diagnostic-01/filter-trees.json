@@ -1,0 +1,75 @@
+{
+  "document_path": "sample-models/reference.rvt", 
+  "document_title": "reference", 
+  "filters": [
+    {
+      "name": "Interior", 
+      "tree": {
+        "children": [
+          {
+            "inverted": false, 
+            "rules": [
+              {
+                "is_instance_comments": false, 
+                "parameter_id": -1001006, 
+                "type": "Autodesk.Revit.DB.FilterIntegerRule"
+              }
+            ], 
+            "type": "Autodesk.Revit.DB.ElementParameterFilter"
+          }
+        ], 
+        "inverted": false, 
+        "type": "Autodesk.Revit.DB.LogicalAndFilter"
+      }
+    }, 
+    {
+      "name": "RES_Doors_QA", 
+      "tree": {
+        "children": [
+          {
+            "inverted": false, 
+            "rules": [
+              {
+                "evaluator": "Autodesk.Revit.DB.FilterStringEquals", 
+                "is_instance_comments": true, 
+                "parameter_id": -1010106, 
+                "type": "Autodesk.Revit.DB.FilterStringRule", 
+                "value": "REVIEW"
+              }
+            ], 
+            "type": "Autodesk.Revit.DB.ElementParameterFilter"
+          }
+        ], 
+        "inverted": false, 
+        "type": "Autodesk.Revit.DB.LogicalAndFilter"
+      }
+    }, 
+    {
+      "name": "RES_Walls_Exterior", 
+      "tree": {
+        "children": [
+          {
+            "inverted": false, 
+            "rules": [
+              {
+                "evaluator": "Autodesk.Revit.DB.FilterStringEquals", 
+                "is_instance_comments": true, 
+                "parameter_id": -1010106, 
+                "type": "Autodesk.Revit.DB.FilterStringRule", 
+                "value": "EXT"
+              }
+            ], 
+            "type": "Autodesk.Revit.DB.ElementParameterFilter"
+          }
+        ], 
+        "inverted": false, 
+        "type": "Autodesk.Revit.DB.LogicalAndFilter"
+      }
+    }
+  ], 
+  "modified_after": false, 
+  "modified_before": false, 
+  "python_version": "2.7.12 (2.7.12.1000)\n[.NETFramework,Version=v4.8 on .NET Framework 4.8.10011.0 (64-bit)]", 
+  "revit_build": "24.3.30.11", 
+  "revit_version": "2024.3.30"
+}

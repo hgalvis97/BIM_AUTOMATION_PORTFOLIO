@@ -14,3 +14,6 @@ config/shared_parameters.txt -text
 
 # Preserve original Revit report bytes (including CRLF) and their recorded SHA-256.
 tests/evidence/** -text whitespace=cr-at-eol
+
+# Original IronPython JSON formatting is preserved as diagnostic evidence.
+tests/evidence/revit-filter-diagnostic-01/filter-trees.json whitespace=-blank-at-eol,cr-at-eol
