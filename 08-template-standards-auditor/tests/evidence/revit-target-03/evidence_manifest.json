@@ -1,0 +1,44 @@
+{
+  "evidence_id": "revit-target-03",
+  "audit_run_id": "c65be367-61f9-40ac-8232-45263e880caa",
+  "execution": "REVIT_EXECUTED",
+  "acceptance": "FAIL_EXTRA_DETAIL_LEVEL_DEVIATION",
+  "document_key": "revit-target",
+  "files": [
+    {
+      "file": "binding_inventory.csv",
+      "size_bytes": 415,
+      "sha256": "da40fbfee072f992571be9f4af7e4eda3425a64ca3bf0a45097bc8a2adff5114"
+    },
+    {
+      "file": "filter_inventory.csv",
+      "size_bytes": 696,
+      "sha256": "a6e2f62ce587bed3f64a05e0246cad7d670bef023e3624033b6e09c9ba95af6c"
+    },
+    {
+      "file": "inventory.json",
+      "size_bytes": 2057,
+      "sha256": "52e7acd3fd0790aabf26c4089266cd468c6cbc4dcf93630895144d066744e78b"
+    },
+    {
+      "file": "revit-summary.png",
+      "size_bytes": 23385,
+      "sha256": "8d49d32f0e72a79dcf1789af75f442f62942516792058e76e16f569610b8fa66"
+    },
+    {
+      "file": "summary.json",
+      "size_bytes": 580,
+      "sha256": "f46f69bcc864945dbe42c2e753057e4fe9e80e817d769bd80ccb91ce0874a764"
+    },
+    {
+      "file": "template_findings.csv",
+      "size_bytes": 4612,
+      "sha256": "b97ac32689501b76f50be78287fbac33c038b924771119b13db90546009b99ca"
+    },
+    {
+      "file": "template_inventory.csv",
+      "size_bytes": 2242,
+      "sha256": "6b7b008b5aff714f8219cca2a6f7115bf6f9eed25cb2d45d269aff7b401fce2b"
+    }
+  ]
+}
