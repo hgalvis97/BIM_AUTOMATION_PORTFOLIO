@@ -1,0 +1,2 @@
+run_id,relative_path,source_hash,preflight,status,reason,transaction,save,verification,output_relative_path,output_hash,final_source_hash,elapsed_ms
+07e01055-b5f5-421c-8b1a-cf3f409a3864,Window-Fixed.rfa,7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4,INSPECTED,CANCELLED,DECLINED,NOT_STARTED,NOT_SAVED,NOT_RUN,,,7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4,0

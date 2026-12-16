@@ -71,8 +71,83 @@ writability/type incompatibilities, already-open protection, stale preview and
 cancellation. These remain listed for automated/adaptor coverage and later relevant
 local acceptance, without repeating all variants manually. Cloud test claims do
 not certify live Autodesk behavior.
-M02-M06 local write/rollback/save/reopen/batch/re-audit acceptance remains pending.
+At the M01 snapshot, M02-M06 local acceptance was pending; the M02 record below supersedes that status for its exercised paths.
 Do not proceed to the next milestone without approval. No production readiness,
 measured savings, full project REVIT_TESTED or successful M05 integration is claimed.
 
 Recommended validation commit: docs(p06): record focused M01 local preview validation.
+
+## M02 - agreed local addition and rollback scope closed, 2026-12-15
+
+Production runtime is unchanged from 13cc3a3 plus the main merge fef1f65.
+The separate M02 Rollback TEST ONLY button is a local test harness, not a
+production failure switch. Its source compiled with installed IronPython
+2.7.12.0 in native Windows PowerShell; no standalone suite was rerun.
+
+### Record M02-01 - successful addition
+
+Run e1e144a6-c505-4766-8553-381a890d4f4f:
+- Input: independent working Window, same baseline bytes as P06-F02.
+- Confirmed plan: one ADD and six SET with the six user-approved Window codes.
+- Actual changes.csv: COMMITTED_SAVED_VERIFIED, transaction Committed,
+  save SAVED, verification VERIFIED.
+- Source and final source hash: 7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4.
+- Reopened output hash: 181070f07b874adb49accc51f515a54065c1602df2d4c44b7606ba0dfb23ceaf.
+- The production reopened-document check validated canonical GUID/Text/Type/
+  Identity Data and the full expected type-value map. This is automated Revit
+  evidence, not an independent manual Family Types/GUID capture.
+- User confirmed the global Shared Parameters selection still referred to the
+  Project 05 config/shared_parameters.txt file supplied before the run.
+
+Evidence: m02-success-plan.csv, m02-success-changes.csv in docs/evidence;
+screenshots/06-m02-01-execution-confirmation.png and 06-m02-02-saved-verified.png.
+These successful value/save/reopen results may be reused for M03; no repeat
+execution is needed solely to duplicate evidence.
+
+A separate run 07e01055-b5f5-421c-8b1a-cf3f409a3864 recorded CANCELLED / DECLINED,
+NOT_STARTED, NOT_SAVED, NOT_RUN and unchanged source bytes.
+See docs/evidence/m02-declined-changes.csv. This confirms declined confirmation,
+not cancellation between files or cancellation during a transaction.
+
+### Record M02-02 - actual post-ADD rollback
+
+Test run 895142c4-f2ab-4e03-a9c5-3a9b392b8e21 used the production writer.modify,
+selected and transact functions with a test adapter that raised InjectedFailure
+only after Revit.add successfully created the parameter in memory.
+
+Actual report:
+- parameter_absent_before=true; parameter_added_before_failure=true.
+- expected_failure_observed=true; transaction and transaction_status_after=RolledBack.
+- parameter_absent_after_rollback=true; snapshot_restored=true.
+- close=CLOSED_WITHOUT_SAVE; assign_calls=0; save_calls=0.
+- shared_selection_restored=true compares the exact initial value in memory.
+- working_preserved=true; fixture_preservation=MATCH for all 13 resources.
+
+Evidence: docs/evidence/m02-rollback-check.json and
+screenshots/06-m02-03-rollback-pass.png.
+Current independent hash reads also match all 13 baseline resources and the
+disposable rollback source. See docs/evidence/m02-fixture-preservation.csv.
+The disposable RFA is only an unchanged test input, not a modified saved output.
+
+### Scope and restored state
+
+The agreed M02 addition and post-ADD rollback checks passed in local Revit.
+No post-SET rollback, failed rollback, commit failure, save failure or independent
+document-set acceptance is inferred. Those paths retain their explicit pending
+status for appropriate adapter/later milestone coverage.
+No assertion of complete project acceptance or general production readiness.
+
+Configuration is dry_run=true, overwrite_existing=false, with the working-family
+root and approved six-row CSV selected. Preserved sources and runtime production
+modules were not edited. Test artifacts and source are prepared locally; no
+new commit or push is implied by this validation record.
+
+Next: M03 values/save/reopen review, reusing the successful output above.
+Proceed only with user approval.
+Recommended validation commit: test(p06): verify local addition and post-add rollback.
+
+M02 delivery note: after the passing run, the test button was moved out of the
+active extension to tests/local-harness/M02 Rollback Check.pushbutton/.
+It remains reproducible following tests/M02_ROLLBACK.md. Only project-root/lib
+discovery changed for relocation; production modules and rollback assertions
+remain unchanged. The relocated harness is syntax-checked, not live-rerun.

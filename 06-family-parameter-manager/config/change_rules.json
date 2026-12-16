@@ -10,7 +10,7 @@
     "family_ui_group": "Identity Data"
   },
   "inputs": {
-    "family_root": "sample-models/02-controlled-test-families",
+    "family_root": "sample-models/02-working-families",
     "values_csv": "config/type_values.csv"
   },
   "modification_policy": {
