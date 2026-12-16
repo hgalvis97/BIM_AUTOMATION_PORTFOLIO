@@ -73,3 +73,8 @@ Run 02: see docs/revit-reference-02.md; 12 PASS, 1 MISSING, 2 NOT_EVALUATED, 7 E
 Latest reference result: see docs/revit-reference-03.md; 17 PASS, 2 NOT_EVALUATED, 7 EXTRA. Reference acceptance remains FAIL.
 
 Actual filter diagnostic confirms Revit 2024.3.30/build 24.3.30.11 and single-child AND wrappers; see docs/revit-filter-diagnostic-01.md. Reader correction is implemented; R03/R07 acceptance awaits an actual rerun after Reload.
+
+Latest required reference acceptance: PASS, run b481fe8d-0dee-4dea-8b71-d64e07795eb7.
+See docs/revit-reference-04.md. Actual normalization succeeds for both required rules.
+R08 target and R10 repeatability remain NOT_RUN; other unexecuted matrix cases retain
+their status. This is reference acceptance for configured fields, not full M06 completion.

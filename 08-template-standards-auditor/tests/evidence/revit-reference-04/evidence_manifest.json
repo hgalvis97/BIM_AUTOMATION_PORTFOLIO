@@ -1,0 +1,40 @@
+{
+  "evidence_id": "revit-reference-04",
+  "audit_run_id": "b481fe8d-0dee-4dea-8b71-d64e07795eb7",
+  "execution": "REVIT_EXECUTED",
+  "acceptance": "PASS_REQUIRED_REFERENCE_FINDINGS",
+  "review_checkout_sha": "c0e7da658075e0f25951f3765f1947b4cafa4a0a",
+  "limits": "Source path/runtime fingerprint not exported by auditor; diagnostic evidence confirms separate active reference identity and environment. Closed-model integrity and repeatability remain pending.",
+  "files": [
+    {
+      "file": "binding_inventory.csv",
+      "size_bytes": 432,
+      "sha256": "784aaa5825fce896d4013c7a5296eac06ec3ffd299907e9e6d2763d24f95bd04"
+    },
+    {
+      "file": "filter_inventory.csv",
+      "size_bytes": 1030,
+      "sha256": "c577b7e9243bf4e0ee115f12d35ee64c6b6925b7cfc30fd238d77477ba853cc7"
+    },
+    {
+      "file": "inventory.json",
+      "size_bytes": 2341,
+      "sha256": "379116598de9a48da7c215dc8cd0fd37a49c8048e6c50f431c086c6e4f22fc12"
+    },
+    {
+      "file": "summary.json",
+      "size_bytes": 568,
+      "sha256": "5b0c46e1e72af7dd616429345d63847892ddd89312bc666e3e5da5fa937cadb9"
+    },
+    {
+      "file": "template_findings.csv",
+      "size_bytes": 5451,
+      "sha256": "cd0a4504641ab01a3385703316a45ca8084640b742e70be2152b431c3e15c55f"
+    },
+    {
+      "file": "template_inventory.csv",
+      "size_bytes": 2318,
+      "sha256": "81b77031a397fdd94457aee6d94d58e5b11037d7b7f9ded6023b37cd9ed8ae76"
+    }
+  ]
+}

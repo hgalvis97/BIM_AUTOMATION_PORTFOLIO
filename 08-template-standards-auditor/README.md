@@ -33,3 +33,7 @@ Use closed model hashes and the actual reports to complete acceptance before Pro
 Reference run 01 completed with 10 PASS, 2 MISSING, 7 EXTRA, 1 NOT_EVALUATED and 0 ERROR.
 See docs/revit-reference-01.md. Target execution, repeatability and full acceptance remain
 pending. Original report bytes and the screenshot are preserved under tests/evidence/.
+
+Latest actual reference run: 19 required PASS, 7 informational EXTRA; zero MISSING,
+MISMATCH, NOT_EVALUATED or ERROR. See docs/revit-reference-04.md.
+Target validation, repeatability and final acceptance remain pending.
