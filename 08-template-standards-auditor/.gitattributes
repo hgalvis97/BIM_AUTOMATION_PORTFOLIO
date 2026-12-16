@@ -8,3 +8,6 @@ sample-models/target.rvt binary
 *.md text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+
+# Preserve the copied Autodesk shared definition byte-for-byte across platforms.
+config/shared_parameters.txt -text

@@ -25,7 +25,7 @@ expected/actual, PASS/FAIL/NOT_RUN and relative evidence paths.
 
 Verify Revit 2024 access to templates, controlled properties, filter wrappers/case semantics,
 shared GUIDs, ParameterBindings and text type mapping. Never infer API behavior from fixtures.
-Add tests/revit_expected_results.csv after actual deviations are fixed; keep it separate
+Use the manually prepared tests/revit_expected_results.csv; keep it separate
 from synthetic expectations.
 
 ## Read-only safety
@@ -42,3 +42,11 @@ Reuse finalized fixtures/configuration as immutable inputs. Create independent w
 Preview changes; define name/GUID conflict policy; use transactions/rollback; distinguish
 rollback from disk recovery; test save failures, idempotency and re-auditing.
 No Project 09 implementation belongs in this project.
+
+## Available manual candidate
+
+The reference/target pair and candidate real standard are now supplied.
+Use config/revit_template_standard.json (MANUAL_REPORTED).
+The real matrix covers specified components only; other default extras are informational.
+Confirm exact category set and settings before treating the candidate as REVIT_VERIFIED.
+No R01-R11 test has been executed by this preparation update.

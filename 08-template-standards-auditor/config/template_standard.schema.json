@@ -16,6 +16,7 @@
     "provenance": {
       "enum": [
         "SYNTHETIC",
+        "MANUAL_REPORTED",
         "REVIT_VERIFIED"
       ]
     },

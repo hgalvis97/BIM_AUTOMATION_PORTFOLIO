@@ -116,3 +116,15 @@ The standard requires text, but observed inventory data_type permits another non
 token so an actual wrong type can yield MISMATCH. Use text for verified text mappings;
 otherwise preserve the stable Revit data-type identifier prefixed with "revit:".
 Do not guess the mapping. If type extraction fails, use a keyed error and partial collection.
+
+## Provenance clarification - 2026-12-15
+
+The standard schema additionally accepts MANUAL_REPORTED: an actual candidate standard
+assembled from manual instructions/user confirmation and partial UI evidence, without
+independent extraction. SYNTHETIC remains invented test data; REVIT_VERIFIED is reserved
+for reconciled real settings. This additive schema clarification leaves comparison
+identities/fields and synthetic fixtures unchanged. Loaders must accept all three tokens
+and retain them; provenance is evidence metadata, not a conformity result.
+The real configuration is config/revit_template_standard.json.
+tests/revit_expected_results.csv contains a scoped 35-row expected matrix, not run results.
+Default Revit extras must still be reported; compare the manual matrix as a required subset.

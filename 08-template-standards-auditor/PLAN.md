@@ -32,7 +32,7 @@ Implementation and verification remain separate states.
 | M05 | pyRevit integration | Actual target matches oracle; cancellation/errors safe; deterministic and read-only | Local reports, before/after hashes and modification-state checks |
 | M06 | Acceptance/09 handoff | Claims linked to evidence; compatible versioned artifacts and declared limitations | Completed matrix, reports, fixture/config revisions |
 
-M00-B is incomplete. M01-M06 implementation/integration: NOT_RUN.
+M00-B manual preparation is reported complete; independent setting reconciliation and auditor integration remain pending. M01-M06 implementation/integration: NOT_RUN.
 M00-A checks establish packaging only, not PURE_TESTED or REVIT_TESTED.
 Recommended initial Cloud task: M01/M02. Further milestones need explicit task scope.
 
@@ -63,3 +63,12 @@ No local auditor implementation is part of preparation.
 Do not commit, push, merge, rebase or switch branches without explicit authorization.
 Project 09 uses independent write copies with approved conflicts, transactions/rollback,
 idempotency and re-auditing. Do not implement Project 09 here.
+
+## Manual fixture update - 2026-12-15
+
+Reference/target are saved and closed. Six deviations are recorded in docs/test-environment.md.
+The candidate real standard uses MANUAL_REPORTED provenance and Portfolio_ContentCode GUID
+f19af914-3a22-451e-b58d-4f82c4903b87; it is separate from synthetic regression configuration.
+The manual oracle has 35 scoped rows, not an exhaustive inventory of default Revit extras.
+Selected screenshots and an unchanged copy of the shared definition are packaged.
+M00 integration acceptance still requires independent reconciliation and local execution.
