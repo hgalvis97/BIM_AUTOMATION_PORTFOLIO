@@ -1,11 +1,11 @@
 # Batch Family Parameter Manager
 
-Status: **IMPLEMENTED / STATIC_CHECKED / PURE_TESTED (Cloud). M01 preview and M02 addition/post-ADD rollback locally validated; M03-M06 acceptance pending.**
+Status: **IMPLEMENTED / STATIC_CHECKED / PURE_TESTED (Cloud). M01-M03 focused local checks validated; M04-M06 acceptance pending.**
 
 Target: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows.
 Branch feature/06-family-parameter-manager, from main eff18a9.
 Read [Milestone review](docs/MILESTONE_REVIEW.md) before running.
-M01/M02 results and preservation evidence are recorded in [local validation](docs/LOCAL_VALIDATION.md). One independent Window output passed automated reopen verification; other write scenarios remain pending.
+M01-M03 results and preservation evidence are recorded in [local validation](docs/LOCAL_VALIDATION.md). Saved type values, post-ADD rollback and explicit overwrite passed their exercised local checks; exceptional write paths remain pending.
 
 ## Approved MVP
 

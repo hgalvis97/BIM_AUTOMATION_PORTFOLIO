@@ -151,3 +151,65 @@ active extension to tests/local-harness/M02 Rollback Check.pushbutton/.
 It remains reproducible following tests/M02_ROLLBACK.md. Only project-root/lib
 discovery changed for relocation; production modules and rollback assertions
 remain unchanged. The relocated harness is syntax-checked, not live-rerun.
+
+## M03 - agreed values/save/reopen and overwrite scope closed, 2026-12-15
+
+Production source unchanged. Two evidence records reuse existing successful work.
+
+### Record M03-01 - distinct saved type values
+
+Reuse M02 successful run e1e144a6-c505-4766-8553-381a890d4f4f and its
+COMMITTED_SAVED_VERIFIED report instead of repeating the six-value assignment.
+The operator opened that independent saved output in Family Types:
+- 24" x 36": WIN-FIX-2436.
+- 36" x 60": WIN-FIX-3660.
+Both screenshots show Portfolio_ContentCode under Identity Data.
+See screenshots/06-m03-01-window-2436.png and 06-m03-02-window-3660.png.
+Only these two types have independent manual captures; all six values were
+checked by the production automated reopened-document verification.
+The operator closed the family; the original verified output hash still matches
+181070f07b874adb49accc51f515a54065c1602df2d4c44b7606ba0dfb23ceaf.
+
+### Record M03-02 - explicit single-target overwrite and unlisted preservation
+
+User explicitly approved WIN-FIX-2436-R1 for Window 24" x 36".
+An independent copy of the verified M02 output was placed under
+outputs/m03-overwrite/input/. A separate one-row CSV selected that type.
+The main six-row approved CSV was not edited.
+Preview with dry_run=true and overwrite_existing=true returned one SET /
+OVERWRITE, old WIN-FIX-2436, new WIN-FIX-2436-R1, family READY and no ADD.
+The operator then confirmed the newly generated execution plan.
+
+Run ba9535b1-5b43-4bf0-bfd6-8021f4a014f3:
+- One SET / OVERWRITE, explicit policy True.
+- Transaction Committed; save SAVED; verification VERIFIED.
+- Terminal status COMMITTED_SAVED_VERIFIED.
+- Input/final source hash: 181070f07b874adb49accc51f515a54065c1602df2d4c44b7606ba0dfb23ceaf.
+- New output hash: e63068ef39b4aa7ee0402c12dade61122c194722e8db2e4130406f92cf85e989.
+
+The production verifier compares the entire reopened type-value map against the
+preview snapshot plus the requested assignment. Its VERIFIED result therefore
+covers the revised target and all five unlisted values. No independent manual
+capture of the revised output is claimed or required by this focused review.
+
+Evidence: docs/evidence/m03-overwrite-plan.csv, m03-overwrite-changes.csv;
+screenshots/06-m03-03-overwrite-preview.png and 06-m03-04-overwrite-verified.png.
+Reproducible values: tests/inputs/m03-overwrite.csv, relative to a separately
+prepared compatible input root. Never run it against missing-parameter originals
+without full ADD coverage. Never overwrite the earlier verified outputs.
+
+### Preservation, restored state and remaining scope
+
+Independent hash checks confirm all 13 baseline resources, the prior M02 output,
+the M03 input and the new output agree with their recorded revisions.
+See docs/evidence/m03-fixture-preservation.csv.
+Safe configuration restored: working-family root, main approved Window CSV,
+dry_run=true, overwrite_existing=false, overwrite_output=false.
+
+The agreed local M03 normal write/SaveAs/reopen/explicit-overwrite review passed.
+Destination collision, SaveAs exceptions, reopen mismatch/failure and post-SET
+rollback are not promoted to local PASS; retain adapter/later acceptance coverage
+and explicit NOT_RUN statuses where appropriate. No new standalone suite was run.
+M04-M06 local batch/re-audit/final acceptance remains pending.
+No commit or push is implied. Proceed to M04 only with user approval.
+Recommended validation commit: test(p06): verify saved type values and explicit overwrite.
