@@ -2,7 +2,7 @@
 
 Preparation update: 2026-12-15.
 State: reference/target files saved and closed; manual configuration reported complete.
-Auditor implementation is absent from this local worktree. Revit integration: NOT_RUN.
+Original Cloud implementation is recovered from b375462. Revit integration: NOT_RUN.
 This completes the recorded manual preparation steps, not project acceptance.
 
 ## Models and baseline

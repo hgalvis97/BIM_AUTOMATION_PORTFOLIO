@@ -50,3 +50,12 @@ Use config/revit_template_standard.json (MANUAL_REPORTED).
 The real matrix covers specified components only; other default extras are informational.
 Confirm exact category set and settings before treating the candidate as REVIT_VERIFIED.
 No R01-R11 test has been executed by this preparation update.
+
+## Active delivery
+
+Execute the original Cloud command recovered from b375462.
+See docs/cloud-bundle-import.md for exact config, labels and output selection.
+Source preparation is already supplied; the next required work is actual reference execution,
+report reconciliation, target execution and source integrity evidence.
+Manual candidate provenance stays MANUAL_REPORTED during this validation.
+Every R01-R11 status remains NOT_RUN until actual evidence is reviewed.

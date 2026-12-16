@@ -146,3 +146,13 @@ require an error diagnostic: it is explicitly unevaluated coverage.
 Inventory non-text types must use revit:<nonempty stable type identifier>, as specified
 above; this supports a future MISMATCH instead of discarding a readable wrong type.
 Validators reject invalid data rather than silently sorting, renaming or repairing it.
+
+## Active Cloud implementation clarification
+
+The recovered comparator retains an explicitly observed filter with rule_status=error:
+its keyed RULE_ERROR diagnostic invalidates rule evaluation while presence/categories can
+remain evaluable. Other keyed errors still invalidate component presence.
+This exception is documented in the original MILESTONE_REVIEW.md and supersedes the
+stricter earlier local M01 note for that retained-rule case only.
+Live runs accept MANUAL_REPORTED candidates and preserve standard_provenance in summary;
+they do not upgrade the candidate to REVIT_VERIFIED or accept SYNTHETIC live standards.

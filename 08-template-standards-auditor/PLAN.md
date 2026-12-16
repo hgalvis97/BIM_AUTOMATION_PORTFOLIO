@@ -4,7 +4,7 @@ Technical plan v5.0, 2026-12-13.
 Branch: feature/08-template-standards-auditor.
 Common baseline: main eff18a9e51e9cf2c93b51d16c688ef74e699e1bc.
 Environment: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows.
-Status: local development; M01 implemented and pure-tested on CPython 3.12.3; Revit integration NOT_RUN.
+Status: original Cloud M01-M05 code recovered from b375462; local Revit acceptance NOT_RUN.
 This technical plan supersedes earlier local planning documents.
 
 ## Scope
@@ -81,3 +81,14 @@ the fixture preparation commits. M01 was implemented locally without altering th
 See docs/m01-validation.md. Stop at the milestone boundary before starting M02.
 Commits/pushes for reviewed Project 08 work are authorized; merges/branch changes remain
 subject to explicit authorization. Record runtime limitations separately.
+
+## Authoritative Cloud recovery checkpoint
+
+Project08.bundle was supplied after the local continuation started.
+It contains the original M01-M06 delivery through b375462. Runtime code is now recovered
+from that delivery; see docs/cloud-bundle-import.md and MILESTONE_REVIEW.md.
+Earlier statements that no Cloud implementation was found describe the checkout before
+this bundle was supplied, not the current delivered scope.
+M01/M02 pure tests are Cloud-reported; M03-M05 are implemented but not Revit-accepted.
+M06 is blocked on actual local runs. Focus now on execution/evidence, not reimplementation.
+The active loader is p08_contract.py; p08_contracts.py is retained historical local work.

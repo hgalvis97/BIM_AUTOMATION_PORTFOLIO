@@ -49,3 +49,10 @@ NOT_EVALUATED/ERROR findings block guessed repair. Do not implement Project 09 h
 M01 contract loading/validation is implemented in p08_contracts.py.
 29 pure tests passed on the bundled CPython 3.12.3 runtime; IronPython/Revit remain NOT_RUN.
 See docs/m01-validation.md. M02 has not been started.
+
+## Original bundle now recovered
+
+The subsequent Project08.bundle contains M01-M06 through b375462.
+Its code is active; previous notes about M02 being unstarted are historical local-checkout
+notes from before the bundle was located. See docs/cloud-bundle-import.md.
+No further Cloud implementation task is needed for the current local acceptance work.

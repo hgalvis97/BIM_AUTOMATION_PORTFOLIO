@@ -1,27 +1,29 @@
 # Revit Template Standards Auditor
 
 Revit 2024.3, English UI, pyRevit 7.1, IronPython.
-Read-only MVP: View Templates, View Filters, shared project parameters/bindings,
-standards comparison and CSV reporting. System families/additional content are optional.
+Read-only MVP: templates, filters, shared project bindings, comparison and CSV reporting.
 
-Status: synthetic Cloud inputs published in initial commit 1940118; real model preparation
-update published in b13aa7c. M01 contract loading/validation is implemented locally.
-M01 loader tests: 29 passed on CPython 3.12.3. Comparator and Revit integration: NOT_RUN.
+The original Cloud implementation was recovered from Project08.bundle at b375462.
+M01/M02 pure testing is reported in the original MILESTONE_REVIEW.md.
+M03/M04/M05 code is delivered, with real Revit acceptance still NOT_RUN.
+M06 is a prepared review/handoff, not completed project acceptance.
 
-- [Plan](PLAN.md)
-- [Cloud handoff](CODEX_CLOUD_HANDOFF.md)
-- [Contract](docs/data-contract.md)
-- [Model preparation and deviations](docs/test-environment.md)
-- [Revit integration](REVIT_INTEGRATION.md)
-- [Manifest](tests/fixture_manifest.csv)
+- [Cloud import and actual execution steps](docs/cloud-bundle-import.md)
+- [Original Cloud milestone evidence](MILESTONE_REVIEW.md)
+- [Manual models and six deviations](docs/test-environment.md)
+- [Revit acceptance matrix](REVIT_INTEGRATION.md)
+- [Data contract](docs/data-contract.md)
+- [Development plan](PLAN.md)
+- [Fixture hashes](tests/fixture_manifest.csv)
 
-config/template_standard.json and tests/fixtures are synthetic regression resources.
-config/revit_template_standard.json is MANUAL_REPORTED and uses the reused shared definition.
-reference.rvt and target.rvt are saved manual fixtures; their internal configuration is
-supported by partial screenshots/user confirmations, not independent API extraction.
-tests/revit_expected_results.csv is a scoped manual oracle; synthetic expected_results.csv
-remains separate. All actual results stay NOT_RUN.
+Reload pyRevit, then run VDC > Content Tools > Revit Template Standards Auditor.
+Select config/revit_template_standard.json, label the model revit-reference or revit-target,
+and choose outputs as the report parent. Every run creates a new p08-<run-id> directory.
+The active Cloud command imports p08_contract.py (singular).
+The older local p08_contracts.py remains preserved but is not used by that command.
 
-Selected RVTs use raw binary Git storage without LFS. Refresh hashes after saving/closing.
-Preserve sources; use disposable local integration copies.
-Development now continues locally. See docs/m01-validation.md for M01 API and evidence.
+Actual models use MANUAL_REPORTED standard provenance, kept visible in summary.json.
+Never substitute the synthetic standard or treat manual preparation as executed evidence.
+Expected real outcomes are in tests/revit_expected_results.csv; additional default extras
+can be reported. No new synthetic fixtures are required for this local acceptance stage.
+Use closed model hashes and the actual reports to complete acceptance before Project 09.
