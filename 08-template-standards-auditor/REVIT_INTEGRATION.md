@@ -13,11 +13,11 @@ expected/actual, PASS/FAIL/NOT_RUN and relative evidence paths.
 |---|---|---|---|
 | R01 | Extract three templates | Correct names/types and controlled scale/detail | PASS: 8 configured findings, reference run 01 |
 | R02 | Disable required property control | NOT_EVALUATED with diagnostic | NOT_RUN |
-| R03 | Extract two simple filters | Verified categories and rule normalization | FAIL: both filters present; both rules NOT_EVALUATED (run 02) |
+| R03 | Extract two simple filters | Verified categories and rule normalization | FAIL: both filters present; both rules NOT_EVALUATED (runs 02-03) |
 | R04 | Compound/inverted filter | Rule NOT_EVALUATED; independent fields retained | NOT_RUN |
-| R05 | Extract shared binding | Exact GUID/name/text/binding/categories | FAIL: required shared GUID absent in inventory |
+| R05 | Extract shared binding | Exact GUID/name/text/binding/categories | PASS: GUID, name, text, instance and Doors/Walls match (run 03) |
 | R06 | Same name, different GUID | MISSING plus EXTRA, no name match | NOT_RUN |
-| R07 | Audit finished reference | Required supported rules PASS | FAIL: 1 MISSING and 2 NOT_EVALUATED (run 02) |
+| R07 | Audit finished reference | Required supported rules PASS | FAIL: 17 PASS, 2 NOT_EVALUATED (run 03) |
 | R08 | Audit actual target | Matches independently documented deviations | NOT_RUN |
 | R09 | Cancel/invalid source/partial extraction | Clear diagnostics; no false success | NOT_RUN |
 | R10 | Repeat twice | Same findings; sources/modification state unchanged | NOT_RUN |
@@ -68,4 +68,6 @@ Execution is established; overall reference acceptance failed. R08 target, R10 r
 and all other unexecuted cases remain NOT_RUN. Do not infer full project acceptance from
 the successful command execution or the 83.33% evaluated compliance.
 
-Latest reference result: see docs/revit-reference-02.md; 12 PASS, 1 MISSING, 2 NOT_EVALUATED, 7 EXTRA. Reference acceptance remains FAIL.
+Run 02: see docs/revit-reference-02.md; 12 PASS, 1 MISSING, 2 NOT_EVALUATED, 7 EXTRA.
+
+Latest reference result: see docs/revit-reference-03.md; 17 PASS, 2 NOT_EVALUATED, 7 EXTRA. Reference acceptance remains FAIL.

@@ -1,0 +1,41 @@
+{
+  "evidence_id": "revit-reference-03",
+  "audit_run_id": "daabab93-62eb-4b7a-adc5-a7fe49d647fc",
+  "execution": "REVIT_EXECUTED",
+  "acceptance": "FAIL",
+  "review_checkout_sha": "34c9f88",
+  "source_identity": "User-entered revit-reference label. Local Revit journal shows reference.rvt saved at 23:36 immediately before this run; source path and runtime code fingerprint not exported by the auditor",
+  "screenshot": "NOT_SUPPLIED",
+  "files": [
+    {
+      "file": "binding_inventory.csv",
+      "size_bytes": 432,
+      "sha256": "b255afc8c4450840429aae5af98bead0ca0954484442e790eacef4fb11dce8e6"
+    },
+    {
+      "file": "filter_inventory.csv",
+      "size_bytes": 805,
+      "sha256": "c44448574f2a70cdf80492bc6e890a2630cc766a209e1e73254f8495d7083b37"
+    },
+    {
+      "file": "inventory.json",
+      "size_bytes": 2144,
+      "sha256": "5f8a745daec1ac8f77e8711bcb99aa65cca4dac9a96c798107f42a92dce52eb6"
+    },
+    {
+      "file": "summary.json",
+      "size_bytes": 568,
+      "sha256": "dc64788a37ca35a644d5b9c845dbbcd783a9aa6b68ea5447a9cca91301eb5248"
+    },
+    {
+      "file": "template_findings.csv",
+      "size_bytes": 5284,
+      "sha256": "f7613c4eadc2120078b7dda84363531b466e1b02e6c912ece584dda0d4a94419"
+    },
+    {
+      "file": "template_inventory.csv",
+      "size_bytes": 2318,
+      "sha256": "b98eff064639d3e5f6d692b29b26099624afa87772d5c2a89b93f7f2b0042737"
+    }
+  ]
+}
