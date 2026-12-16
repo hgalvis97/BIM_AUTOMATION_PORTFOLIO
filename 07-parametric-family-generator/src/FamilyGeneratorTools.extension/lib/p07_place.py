@@ -33,14 +33,30 @@ def source(path, hashes):
     return record, expected
 
 
-def destination(doc):
-    if (doc.IsFamilyDocument or doc.PathName or doc.IsWorkshared or doc.IsReadOnly
-            or doc.IsModifiable or doc.ActiveView.ViewType != DB.ViewType.FloorPlan):
-        raise ValueError('Use a new unsaved local project with a floor plan active')
+def destination(doc, log=None, view=None):
+    if view is None:
+        view = doc.ActiveView
+    checks = [
+        ('IsFamilyDocument', bool(doc.IsFamilyDocument)),
+        ('HasDocumentPath', bool(doc.PathName)),
+        ('IsWorkshared', bool(doc.IsWorkshared)),
+        ('IsReadOnly', bool(doc.IsReadOnly)),
+        ('IsModifiable', bool(doc.IsModifiable)),
+        ('NotFloorPlan', view is None or view.ViewType != DB.ViewType.FloorPlan),
+    ]
+    state = dict(checks)
+    state.update(title=doc.Title, path=doc.PathName,
+                 active_view_type=str(view.ViewType) if view else None)
+    if log is not None:
+        log['destination'] = state
+    failed = [name for name, rejected in checks if rejected]
+    if failed:
+        raise ValueError('Placement preflight rejected document "%s": %s' %
+                         (doc.Title, ', '.join(failed)))
     for family in DB.FilteredElementCollector(doc).OfClass(DB.Family):
         if family.Name.lower() == os.path.splitext(FILENAME)[0].lower():
             raise ValueError('P07_Cabinet already loaded. No replacement allowed.')
-    level = doc.ActiveView.GenLevel
+    level = view.GenLevel
     if level is None:
         raise ValueError('Missing floor plan level')
     return level
@@ -79,10 +95,10 @@ def symbols_for(doc, family, record, expected):
     return symbols
 
 
-def place(doc, path, log):
+def place(doc, path, log, view=None):
     log['stage'] = 'placement preflight'
     record, expected = source(path, log['inputs'])
-    level = destination(doc)
+    level = destination(doc, log, view)
     warnings(doc, log)
     log.update(source_run=record['run_id'], source_sha256=record['output_sha256'],
                level=level.Name, placements={})
@@ -111,7 +127,7 @@ def place(doc, path, log):
             if box is None or any(getattr(box.Max, axis) <= getattr(box.Min, axis)
                                   for axis in ('X', 'Y', 'Z')):
                 raise RuntimeError('No spatial extent: ' + name)
-            log['placements'][name] = instance.Id.Value
+            log['placements'][name] = int(instance.Id.Value)
         warnings(doc, log)
 
     atomic(doc, 'P07 load and place sample', log, insert)

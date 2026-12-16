@@ -54,11 +54,16 @@ def placement(app, folder, log):
     from pyrevit import revit
     from p07_files import OUTPUTS
     from p07_place import place
+    uidoc = revit.uidoc
+    doc = uidoc.Document
+    view = uidoc.ActiveGraphicalView
+    if view is None:
+        raise ValueError('Open a graphical floor plan before placement')
     path = forms.pick_file(file_ext='rfa', init_dir=OUTPUTS,
                            title='Select the visually reviewed P07_Cabinet.rfa')
     if not path or not forms.alert(
             u'Load and place three cabinets in %s? Confirm this is a disposable '
-            u'unsaved project and the output passed visual review.' % revit.doc.Title,
+            u'unsaved project and the output passed visual review.' % doc.Title,
             yes=True, no=True, ok=False):
         return 'CANCELLED'
-    return place(revit.doc, path, log)
+    return place(doc, path, log, view=view)
