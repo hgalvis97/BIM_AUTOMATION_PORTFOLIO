@@ -213,3 +213,83 @@ and explicit NOT_RUN statuses where appropriate. No new standalone suite was run
 M04-M06 local batch/re-audit/final acceptance remains pending.
 No commit or push is implied. Proceed to M04 only with user approval.
 Recommended validation commit: test(p06): verify saved type values and explicit overwrite.
+
+## M04 - focused batch/recovery/repeat review, 2026-12-15
+
+Production runtime unchanged. Three evidence records: actual mixed Revit run,
+actual repeated Revit run, and controlled-adapter cancellation/recovery checks.
+The adapter result is not live Revit UI acceptance.
+
+### Record M04-01 - mixed input batch in Revit
+
+Five independent byte-preserved copies under outputs/m04-mixed/input:
+Door, Elbow, intentionally invalid text RFA, Timber, Window.
+Window requests the six approved codes; Door requests its verified existing code.
+Conflict targets use __P06_BLOCKED_TEST_ONLY__, never production values.
+__INVALID_FILE_TEST_TARGET__ is an explicitly synthetic CSV target, not claimed
+metadata from the invalid file. Reproduction input: tests/inputs/m04-mixed.csv.
+
+Run fd0ceb04-fba5-45e0-b5b4-774af2a9a249:
+- Door NO_CHANGE, NOT_STARTED / NOT_SAVED.
+- Elbow CONFLICT (BINDING in plan), NOT_STARTED / NOT_SAVED.
+- invalid-family.rfa ERROR / PREFLIGHT_Exception, NOT_OPENED / NOT_SAVED.
+- Timber CONFLICT (GUID in plan), NOT_STARTED / NOT_SAVED.
+- Window COMMITTED_SAVED_VERIFIED, Committed / SAVED / VERIFIED.
+Counts: one no-change, two conflicts, one error, one saved/verified.
+Exactly one RFA exists in this run's copies directory: Window-Fixed.rfa.
+Output SHA-256: 108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334.
+
+Deterministic order puts the invalid record before Timber and Window. Their
+terminal rows and Window success demonstrate continuation after recoverable
+input rejection. This is not a live injected failure after Transaction/SaveAs.
+No source changed. Evidence: m04-mixed-plan.csv, m04-mixed-changes.csv and
+m04-mixed-input-preservation.csv in docs/evidence; screenshots/06-m04-01-mixed-preview.png
+and 06-m04-02-mixed-confirmation.png. The pasted final output and saved CSVs
+provide completion evidence; the screenshots show preview/confirmation only.
+
+### Record M04-02 - actual idempotency on corrected output
+
+Input root is the verified copies directory from the mixed run, with the same
+six approved Window values and overwrite disabled.
+Run ee58d376-cdde-44fa-96d1-bf225d01602e:
+- Six NO_CHANGE / EQUAL actions.
+- One terminal NO_CHANGE, Transaction NOT_STARTED, save NOT_SAVED.
+- Empty output-relative path and output hash; zero generated RFA in the run.
+- Input hash before and after still equals the mixed output revision above.
+The run writes report tables only. This proves semantic idempotency on corrected
+outputs, not byte identity between differently saved family revisions.
+Evidence: docs/evidence/m04-repeat-plan.csv and m04-repeat-changes.csv,
+screenshots/06-m04-03-repeat-no-change.png; input tests/inputs/m04-repeat.csv.
+
+### Record M04-03 - controlled cancellation and recovery
+
+The existing test_batch.py was executed locally with CPython 3.12.14:
+five tests passed in 0.188 seconds; see docs/evidence/m04-batch-tests.txt.
+No new tests or test buttons were added.
+
+test_cancel checks DECLINED for the whole batch and cancellation before index 1:
+one completed synthetic family is retained; three remaining rows are CANCELLED.
+test_mixed_and_repeat checks two successful synthetic outputs around a save
+failure and conflict, unchanged sources, and repeated no-change/no-save behavior.
+test_preflight checks protected/invalid synthetic inputs with later successes.
+test_stop checks changed inputs and uncertain rollback trigger a safety stop.
+test_dry checks no output folder is created by the batch dry-run path.
+
+These are controlled-adapter policy checks, not Autodesk API results. Live
+progress-bar cancellation and a live post-save failure in a mixed Revit batch
+remain NOT_RUN. The focused review uses deterministic adapter coverage for
+those branches rather than requiring repeated timed manual clicks or new RFA.
+
+### Preservation and status
+
+All 13 fixture hashes match the baseline after these checks. All five mixed
+inputs matched their before/final-source hashes. The repeat input was not saved.
+See docs/evidence/m04-fixture-preservation.csv and the per-run reports.
+Restored safe configuration: working-family root, approved main CSV,
+dry_run=true, overwrite_existing=false.
+
+M04's focused mixed/repeat review and local controlled-adapter checks passed
+within the evidence boundaries above. Do not claim all 27 scenarios, live UI
+cancellation or general batch-failure recovery have complete Revit acceptance.
+M05/M06 remain pending. No automatic commit/push or milestone advancement.
+Recommended validation commit: test(p06): verify mixed batch repeat and cancellation policy.
