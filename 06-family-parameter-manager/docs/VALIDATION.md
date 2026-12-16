@@ -137,3 +137,13 @@ Present-empty-value execution, progress-bar UI cancellation and exceptional API
 failures do not all have independent live acceptance. Preserve the distinction
 between local Revit evidence, adapter coverage, skipped tests and unexecuted cases
 in tests/expected_results.csv. Do not infer benchmark savings or a recorded demo.
+
+## Post-consolidation check
+
+After the reviewed removal of nine historical documents/data indexes and four
+redundant placeholders, the standalone suite again completed with 18 passed,
+one Windows skip and zero failures (19 discovered, 0.339 seconds).
+All 13 fixture checks still passed. Thirteen local Markdown links across
+11 retained documents resolved; obsolete document references were removed.
+Runtime package files, test harness, contracts and actual evidence remain intact.
+No production Python source, fixture bytes or Git history was rewritten.

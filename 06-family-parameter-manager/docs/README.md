@@ -33,30 +33,13 @@ Raw run folders, temporary scenario copies and local environment state remain
 ignored. Do not delete them as part of documentation consolidation; they may
 still be useful for reproducing or troubleshooting the operator's results.
 
-## Proposed removals after consolidation review
+## Maintenance
 
-No files in this section have been deleted yet. Their essential technical
-content is now retained in the current guidance, evidence, test assets and Git
-history. These are development/historical references, not current instructions.
+Historical development plans, Cloud handoffs, superseded validation narratives
+and redundant placeholders were removed after their technical content was
+consolidated. They remain available in Git history. Use the current references
+above rather than restoring old planning status as present-day documentation.
 
-| Candidate | Preserved replacement |
-|---|---|
-| ../PLAN.md | README, ARCHITECTURE, INPUT_CONTRACT and VALIDATION |
-| CODEX_CLOUD_HANDOFF.md | README install/use and ARCHITECTURE maintenance boundaries |
-| MILESTONE_REVIEW.md | VALIDATION reproduction and OPERATIONS |
-| PREPARATION_CHECKS.md | Fixture manifest, preservation evidence and final acceptance |
-| test-environment.md | README environment, VALIDATION fixture/input evidence |
-| LOCAL_VALIDATION.md | VALIDATION evidence index, ACCEPTANCE_SUMMARY and original reports |
-| ../tests/LOCAL_VALIDATION.md | VALIDATION current reproduction procedures |
-| ../tests/type_name_evidence.csv | Verified P05 export evidence and actual final five-family preview |
-| ../tests/ADAPTER_SCENARIOS.md | VALIDATION test coverage map and existing automated tests |
-
-Also redundant: the .gitkeep placeholders in examples/, screenshots/,
-src/FamilyParameterTools.extension/lib/ and the production pushbutton folder,
-because these directories now contain retained files. Python __init__.py is
-required and is not a removal candidate.
-
-Keep the immutable producer snapshot: test_acceptance.py checks its exact SHA-256.
-Do not delete evidence, approved CSVs, source families or the dormant rollback
-harness with the historical documents. Preserve complete Git history.
-Review and authorize the concrete removal set before applying it.
+Retain the immutable producer snapshot: test_acceptance.py checks its exact
+SHA-256. Evidence, approved CSVs, source families and the dormant rollback
+harness are retained. Python __init__.py is required.

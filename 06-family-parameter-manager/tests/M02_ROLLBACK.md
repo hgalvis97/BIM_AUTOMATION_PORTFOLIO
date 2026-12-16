@@ -1,6 +1,6 @@
 # M02 Local Rollback Harness
 
-Status: STATIC_CHECKED with IronPython 2.7.12.0; local REVIT_TESTED PASS for post-ADD rollback. See docs/LOCAL_VALIDATION.md and docs/evidence/m02-rollback-check.json. This is a test-only pyRevit button,
+Status: STATIC_CHECKED with IronPython 2.7.12.0; local REVIT_TESTED PASS for post-ADD rollback. See [validation](../docs/VALIDATION.md) and [rollback evidence](../docs/evidence/m02-rollback-check.json). This is a test-only pyRevit button,
 separate from Batch Family Parameter Manager. No production p06 module is changed.
 The harness is retained under tests/local-harness, outside the active extension.
 

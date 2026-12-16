@@ -1,7 +1,7 @@
 # Acceptance Summary
 
 Recorded 2026-12-15. M01-M06 focused technical acceptance completed.
-Evidence and boundaries are in LOCAL_VALIDATION.md. This does not certify
+Evidence and boundaries are in [validation](VALIDATION.md). This does not certify
 production readiness, every Revit API failure mode or compatibility beyond the
 observed Revit 2024.3 / pyRevit 7.1 / IronPython environment.
 
@@ -62,6 +62,6 @@ Disposable inputs/raw outputs stay ignored; selected evidence is retained.
 The rollback harness is kept under tests/local-harness, outside the active ribbon.
 P05 integration consumes versioned files, not P05 modules.
 
-Repository cleanup/consolidation is pending final delivery review. Do not delete
+Documentation consolidation and reviewed historical-file removal are complete. Do not delete
 essential reproduction/evidence or change Git history. Commit/push, main merge
 and worktree removal require the user's applicable authorization.

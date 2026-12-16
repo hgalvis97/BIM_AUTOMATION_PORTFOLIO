@@ -31,4 +31,4 @@ Outcome counts are comparison rows, not unique failures:
 The after dataset contains one Window, six types and 12 PASS findings.
 Other mixed inputs were not re-audited. Unchanged or blocked families must not
 be represented as newly verified outputs. Cabinet was outside the P06 change run.
-See docs/LOCAL_VALIDATION.md for scope and limitations.
+See [validation](../../VALIDATION.md) and [acceptance scope](../../ACCEPTANCE_SUMMARY.md) for limitations.
