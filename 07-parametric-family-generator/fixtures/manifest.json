@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "recorded_date": "2026-12-13",
+  "project_status": "M00_CLOSED",
+  "valid_configuration_count": 7,
+  "invalid_configuration_count": 3,
+  "manual_acceptance_basis": "User-reported validation with selected screenshots",
+  "automation_integration_status": "NOT_RUN",
+  "hash_algorithm": "SHA-256",
+  "excluded_bookkeeping": [
+    "fixtures/manifest.json"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 528,
+      "sha256": "5F3D583D912047362461C4A73B1977D01095A0FD8CA9E63A492B9392BB8DAEBB"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 831,
+      "sha256": "349971301927E328B40AF29DA6DE3326946EA3E6B962040299419E72C5C53FC5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4594,
+      "sha256": "74747541661DDB5AFFC101FEBA13934122B71396BDB86DCA4F6A1048219E87E8"
+    },
+    {
+      "path": "config/project.json",
+      "bytes": 952,
+      "sha256": "59984ED20CBC8B9458E8A513BFFB08EAF7AA56CA71F475823B055A41B76AE72F"
+    },
+    {
+      "path": "config/seed_mapping.json",
+      "bytes": 2236,
+      "sha256": "2FCF2F69D0E8AAFA3F865D0B3DBE09A26406CD2FD66B19F181756C880CB3C90E"
+    },
+    {
+      "path": "config/validated_configurations.json",
+      "bytes": 2476,
+      "sha256": "C8EAA8C98DB59787D979D81516A3252F1CA10BFC04027BAC42C9DB5FB29370B9"
+    },
+    {
+      "path": "docs/CSV_DATA_CONTRACT.md",
+      "bytes": 3304,
+      "sha256": "89DA92B15DC02805FD4D251073680BFC0871844B28BB7394430EB29A53C4CC9A"
+    },
+    {
+      "path": "docs/FIXTURE_INVENTORY.md",
+      "bytes": 1872,
+      "sha256": "17C7623F5B12572D952A05462DBE9B40449E771C3A4B0E17FD82446678D6064B"
+    },
+    {
+      "path": "docs/SEED_FAMILY.md",
+      "bytes": 3054,
+      "sha256": "E2DF46280FF3F724FDB621FF9843A3BCB2E316BEB05985489B115E76CF6782C4"
+    },
+    {
+      "path": "examples/catalog_invalid.csv",
+      "bytes": 181,
+      "sha256": "2B75A0576B977EDB214A1DB133BEDDF98018758170CBEF16414225057A90A7FD"
+    },
+    {
+      "path": "examples/catalog_mixed.csv",
+      "bytes": 446,
+      "sha256": "2A78558D4FE7EAED00795A74A195FE0B64A419C665C48BDEF605415F595BF9C2"
+    },
+    {
+      "path": "examples/catalog_valid.csv",
+      "bytes": 303,
+      "sha256": "D7F044E4C980B1339124D76EE45E155D8E5FCF04F319B965BD475541AA32A388"
+    },
+    {
+      "path": "sample-models/01-original-families/Base Cabinet-Double Door.rfa",
+      "bytes": 487424,
+      "sha256": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5"
+    },
+    {
+      "path": "sample-models/02-seed/cabinet-seed.rfa",
+      "bytes": 487424,
+      "sha256": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5"
+    },
+    {
+      "path": "sample-models/03-flexing/cabinet-flexing-test.rfa",
+      "bytes": 819200,
+      "sha256": "0D2DCFCF648DF9A76A650188C28807EB557B5F775567E21E6CE29414D62A41CE"
+    },
+    {
+      "path": "screenshots/01-initial-3d-casework.png",
+      "bytes": 127718,
+      "sha256": "51F27F50187D36CED96CAF77E5C73430C3869AC4706CE9EDEEB90C24DC789903"
+    },
+    {
+      "path": "screenshots/02-baseline-family-types.png",
+      "bytes": 67726,
+      "sha256": "E769E7C5AB37BD96309FC1011A1BB39B666B92F95936992F27877EE06344D949"
+    },
+    {
+      "path": "screenshots/03-width-parameter.png",
+      "bytes": 99398,
+      "sha256": "42C7994C4BF16F2CE84BDB2D38F2DE1A08997A998738B6846C1826CB80229B32"
+    },
+    {
+      "path": "screenshots/04-height-parameter.png",
+      "bytes": 87036,
+      "sha256": "382E9754AE67D3164EE6F754DA48EC8240A5AE1164FDDD3B3724FF7151E22050"
+    },
+    {
+      "path": "screenshots/05-depth-parameter.png",
+      "bytes": 69738,
+      "sha256": "E377454C62A5315D65CF8CD19113D3751C5273CA5495BFD77F734A0FBC7E4765"
+    },
+    {
+      "path": "screenshots/06-existing-types.png",
+      "bytes": 61909,
+      "sha256": "35C7A19B45B659DF55D91E62F7FA8BC773A0B1B53C7830DF2870B7C210F0FD17"
+    },
+    {
+      "path": "screenshots/07-existing-24in-values.png",
+      "bytes": 56922,
+      "sha256": "9D08134A851C266C76FC94BCAA26C03A93639C460F9930C313F62112547E5090"
+    },
+    {
+      "path": "screenshots/08-existing-24in-3d.png",
+      "bytes": 122970,
+      "sha256": "1B437E3D5E8D0CD4BE863E2C607E215233B84D95DDA03318C89AD8646A729836"
+    },
+    {
+      "path": "screenshots/09-new-width-type-before-change.png",
+      "bytes": 65105,
+      "sha256": "9A886C68ACAE45C925DC6A71E23F1B5A4DF0CBF5CA36505A94A71396624637A9"
+    },
+    {
+      "path": "screenshots/10-new-width-30in-plan.png",
+      "bytes": 37994,
+      "sha256": "94D80EEF3E2FC57912815BBA693A5F1D57DA939552A086B6DEE36FE96771FC4F"
+    },
+    {
+      "path": "screenshots/11-new-width-30in-3d.png",
+      "bytes": 138874,
+      "sha256": "790A5591CD94AD7E048C7ED290B35D13BFC6D1AB02C7512058C8F5A44101F0AA"
+    },
+    {
+      "path": "screenshots/12-height-test-3d.png",
+      "bytes": 116093,
+      "sha256": "3E869E25807A5A0086ABDCDBF043FE2C65B06DE6C6F941D11D59643A387C1D23"
+    },
+    {
+      "path": "screenshots/README.md",
+      "bytes": 1450,
+      "sha256": "E0291E0125569C5EF2406535E41190E81EA601C3BE15F01750DEFD3012CEA968"
+    },
+    {
+      "path": "tests/catalog_row_expectations.csv",
+      "bytes": 1286,
+      "sha256": "106D8C88F43ADB7CD64790DE623409BC724659DEC02528A66885CE2B0C40F57B"
+    },
+    {
+      "path": "tests/expected_results.csv",
+      "bytes": 782,
+      "sha256": "E8DDF39807D9CB844A8E399A30F903F338C79AEA4658F3DACE394E8051A1F480"
+    },
+    {
+      "path": "tests/manual_observations.csv",
+      "bytes": 1467,
+      "sha256": "90A53B868AFDD10A96A709F6E73F83D0A350D43C16A1AB3D6ED7DD4C9B1523AE"
+    },
+    {
+      "path": "tests/manual_test_plan.md",
+      "bytes": 474,
+      "sha256": "B8C33293F944327B43611CCB9F0794982F220191909CC91D00D8867EFA56C785"
+    }
+  ],
+  "documentation_refresh": {
+    "review_date": "2026-12-15",
+    "original_manifest": "evidence/history/M00_manifest.json",
+    "changed_documentation": [
+      "README.md",
+      "docs/CSV_DATA_CONTRACT.md"
+    ],
+    "runtime_inputs_changed": false
+  },
+  "approved_cleanup": {
+    "removed_documentation": [
+      "CODEX_CLOUD_HANDOFF.md",
+      "PLAN.md",
+      "REVIT_INTEGRATION.md",
+      "docs/M00_ACCEPTANCE.md",
+      "docs/PREPARATION_CHECKS.md"
+    ],
+    "active_payload_count": 32,
+    "ledger": "docs/cleanup_inventory.csv",
+    "runtime_inputs_changed": false
+  }
+}

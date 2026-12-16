@@ -1,3 +1,38 @@
+# Selected M00 fixtures are tracked; other Revit files inherit root exclusions.
 /07_PARAMETRIC_FAMILY_GENERATOR_PLAN.md
-/sample-models/
 /outputs/
+/sample-models/*
+!/sample-models/01-original-families/
+!/sample-models/02-seed/
+!/sample-models/03-flexing/
+/sample-models/01-original-families/*
+!/sample-models/01-original-families/Base Cabinet-Double Door.rfa
+/sample-models/02-seed/*
+!/sample-models/02-seed/cabinet-seed.rfa
+/sample-models/03-flexing/*
+!/sample-models/03-flexing/cabinet-flexing-test.rfa
+
+# Safety exclusions, including Revit numbered backups.
+*.[0-9][0-9][0-9][0-9].rfa
+*.[0-9][0-9][0-9][0-9].rvt
+*.[0-9][0-9][0-9][0-9].rte
+*.[0-9][0-9][0-9][0-9].rft
+*.tmp
+*.bak
+*.log
+*.slog
+*.dat
+*.dmp
+*.journal
+journal*
+*_backup/
+__pycache__/
+.pytest_cache/
+.cache/
+AGENTS.md
+AGENTS.override.md
+CONTEXT.md
+private/
+.private/
+personal/
+career/

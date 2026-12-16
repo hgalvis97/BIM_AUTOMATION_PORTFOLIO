@@ -1,0 +1,17 @@
+# Revit binaries must retain their exact bytes in Git.
+*.rfa -text -diff -merge
+*.rvt -text -diff -merge
+*.rte -text -diff -merge
+*.rft -text -diff -merge
+*.png -text -diff -merge
+*.md text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Preserve original report/archive bytes and their recorded hashes.
+evidence/** -text
+# IronPython JSON snapshots contain intentional trailing spaces.
+evidence/runs/** whitespace=-blank-at-eol
+evidence/history/runs/** whitespace=-blank-at-eol

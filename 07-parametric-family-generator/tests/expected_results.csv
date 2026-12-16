@@ -1,0 +1,9 @@
+case_id,fixture,expected_result,expected_new_types,actual_status
+P07-INT-01,examples/catalog_valid.csv,Create seven new types and retain existing seed types,7,NOT_RUN
+P07-INT-02,examples/catalog_invalid.csv,Reject all input before writes,0,NOT_RUN
+P07-INT-03,examples/catalog_mixed.csv,Reject complete mixed catalog before writes,0,NOT_RUN
+P07-INT-04,Disposable seed with unsupported parameter configuration,Explicit preflight failure,0,NOT_RUN
+P07-INT-05,Disposable seed with induced generation failure,Rollback all new types,0,NOT_RUN
+P07-INT-06,Generated output,Reopened values within 0.1 mm and geometry reviewed,7,NOT_RUN
+P07-INT-07,Disposable local RVT,Load and place without silent replacement,,NOT_RUN
+P07-INT-08,Original and seed,Hashes unchanged after generation,,NOT_RUN

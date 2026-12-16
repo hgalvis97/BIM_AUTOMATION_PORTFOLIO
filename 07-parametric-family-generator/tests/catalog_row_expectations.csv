@@ -1,0 +1,12 @@
+fixture,type_name,expected_row_validation,reason,whole_file_generation,actual_automation_status
+catalog_valid.csv,CAB_P07_W36_H34p5_D24,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_valid.csv,CAB_P07_W24_H34p5_D24,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_valid.csv,CAB_P07_W30_H34p5_D24,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_valid.csv,CAB_P07_W36_H30_D24,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_valid.csv,CAB_P07_W36_H34p5_D18,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_valid.csv,CAB_P07_W30_H30_D18,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_valid.csv,CAB_P07_W48_H30_D24,ACCEPT,Confirmed tuple,Seven new types if complete run succeeds,NOT_RUN
+catalog_invalid.csv,CAB_P07_INVALID_NEGATIVE_WIDTH,REJECT,NON_POSITIVE_DIMENSION,Zero new types,NOT_RUN
+catalog_invalid.csv,CAB_P07_INVALID_ZERO_HEIGHT,REJECT,NON_POSITIVE_DIMENSION,Zero new types,NOT_RUN
+catalog_invalid.csv,CAB_P07_INVALID_DEPTH_TEXT,REJECT,INVALID_NUMBER,Zero new types,NOT_RUN
+catalog_mixed.csv,ALL_ROWS,REJECT_FILE,Contains invalid rows,Zero new types including otherwise valid rows,NOT_RUN

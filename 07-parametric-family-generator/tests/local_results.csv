@@ -1,0 +1,9 @@
+case_id,local_status,scope,evidence,remaining
+P07-INT-01,PASS,Seven new types and ten originals retained,evidence/runs/p07_k0ckdk/manifest.json,Visual coverage recorded separately
+P07-INT-02,PASS,Invalid Generate RFA rejected before writes,evidence/runs/p07_oxymvd/manifest.json,None for primary catalog
+P07-INT-03,PASS,Mixed Generate RFA rejected before writes,evidence/runs/p07_cralnw/manifest.json,None for primary catalog
+P07-INT-04,PARTIAL,Positive seed identity inspection passed,evidence/runs/p07_chjavw/manifest.json,Negative incompatible parameter case NOT_RUN in Revit
+P07-INT-05,PASS,First-type failure probe restored originals,evidence/runs/p07_j6b4ej/manifest.json,Real constraint failure not independently induced
+P07-INT-06,PARTIAL,Reopened 21 values verified and selected geometry inspected,evidence/runs/p07_k0ckdk/manifest.json,Complete measured plan and elevation evidence pending
+P07-INT-07,PASS_WITH_USER_CONFIRMED_DIMENSIONS,Three instances placed and repeated load rejected,evidence/runs/p07_ide5iy/manifest.json; evidence/runs/p07_69siuo/manifest.json,Instance dimensions USER_CONFIRMED; dimensioned screenshots NOT_RECORDED
+P07-INT-08,PASS,Inputs unchanged and output hash checked,evidence/runs/p07_k0ckdk/manifest.json,Recheck for later runs

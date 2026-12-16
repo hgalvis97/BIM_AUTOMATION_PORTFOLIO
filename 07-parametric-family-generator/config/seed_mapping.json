@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "category_ui": "Casework",
+  "category_api_verified": false,
+  "baseline_mm": {
+    "width": 914.4,
+    "height": 876.3,
+    "depth": 609.6
+  },
+  "parameters": [
+    {
+      "csv_column": "width_mm",
+      "ui_name": "Width",
+      "ui_identity": "Built-in parameter",
+      "scope": "Type",
+      "data_type": "Length",
+      "group_ui": "Dimensions",
+      "formula_observed": "",
+      "stable_api_identifier": null,
+      "stable_api_identifier_status": "LOCAL_PREFLIGHT_REQUIRED",
+      "require_writable": true,
+      "identity_resolution_policy": "Resolve the actual built-in identifier locally and verify type/length/formula/editability; reject ambiguous resolution."
+    },
+    {
+      "csv_column": "height_mm",
+      "ui_name": "Height",
+      "ui_identity": "Built-in parameter",
+      "scope": "Type",
+      "data_type": "Length",
+      "group_ui": "Dimensions",
+      "formula_observed": "",
+      "stable_api_identifier": null,
+      "stable_api_identifier_status": "LOCAL_PREFLIGHT_REQUIRED",
+      "require_writable": true,
+      "identity_resolution_policy": "Resolve the actual built-in identifier locally and verify type/length/formula/editability; reject ambiguous resolution."
+    },
+    {
+      "csv_column": "depth_mm",
+      "ui_name": "Depth",
+      "ui_identity": "Built-in parameter",
+      "scope": "Type",
+      "data_type": "Length",
+      "group_ui": "Dimensions",
+      "formula_observed": "",
+      "stable_api_identifier": null,
+      "stable_api_identifier_status": "LOCAL_PREFLIGHT_REQUIRED",
+      "require_writable": true,
+      "identity_resolution_policy": "Resolve the actual built-in identifier locally and verify type/length/formula/editability; reject ambiguous resolution."
+    }
+  ],
+  "preserve_parameters": [
+    "Toe Depth",
+    "Toe Height",
+    "Cabinet Material",
+    "Door/Drawer Material",
+    "Handle Material"
+  ],
+  "existing_type_names": [
+    "1000mm",
+    "24\"",
+    "27\"",
+    "30\"",
+    "33\"",
+    "36\"",
+    "39\"",
+    "42\"",
+    "45\"",
+    "48\""
+  ],
+  "notes": [
+    "UI labels and built-in status are observed; actual API identifiers are not yet verified.",
+    "Do not use the saved flexing family as the pristine seed."
+  ]
+}

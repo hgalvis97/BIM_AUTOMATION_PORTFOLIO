@@ -1,0 +1,50 @@
+{
+  "action": "Trial on copy", 
+  "build": "24.3.30.11", 
+  "csv_sha256": "2B75A0576B977EDB214A1DB133BEDDF98018758170CBEF16414225057A90A7FD", 
+  "error": "Line 2: NON_POSITIVE_DIMENSION width_mm\nLine 3: NON_POSITIVE_DIMENSION height_mm\nLine 4: INVALID_NUMBER depth_mm", 
+  "geometry": "NOT_RUN", 
+  "inputs": {
+    "config/project.json": "59984ED20CBC8B9458E8A513BFFB08EAF7AA56CA71F475823B055A41B76AE72F", 
+    "config/seed_mapping.json": "2FCF2F69D0E8AAFA3F865D0B3DBE09A26406CD2FD66B19F181756C880CB3C90E", 
+    "config/validated_configurations.json": "C8EAA8C98DB59787D979D81516A3252F1CA10BFC04027BAC42C9DB5FB29370B9", 
+    "sample-models/01-original-families/Base Cabinet-Double Door.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/02-seed/cabinet-seed.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/03-flexing/cabinet-flexing-test.rfa": "0D2DCFCF648DF9A76A650188C28807EB557B5F775567E21E6CE29414D62A41CE"
+  }, 
+  "inputs_unchanged": true, 
+  "rows": [
+    {
+      "depth_mm": "609.6", 
+      "error": "NON_POSITIVE_DIMENSION width_mm", 
+      "height_mm": "876.3", 
+      "line": 2, 
+      "type_name": "CAB_P07_INVALID_NEGATIVE_WIDTH", 
+      "validation": "REJECT", 
+      "width_mm": "-25.4"
+    }, 
+    {
+      "depth_mm": "609.6", 
+      "error": "NON_POSITIVE_DIMENSION height_mm", 
+      "height_mm": "0", 
+      "line": 3, 
+      "type_name": "CAB_P07_INVALID_ZERO_HEIGHT", 
+      "validation": "REJECT", 
+      "width_mm": "914.4"
+    }, 
+    {
+      "depth_mm": "not_a_number", 
+      "error": "INVALID_NUMBER depth_mm", 
+      "height_mm": "876.3", 
+      "line": 4, 
+      "type_name": "CAB_P07_INVALID_DEPTH_TEXT", 
+      "validation": "REJECT", 
+      "width_mm": "914.4"
+    }
+  ], 
+  "run_id": "p07_jazucb", 
+  "stage": "catalog", 
+  "status": "FAILED", 
+  "version": "Autodesk Revit 2024", 
+  "warnings": []
+}

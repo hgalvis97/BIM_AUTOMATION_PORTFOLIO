@@ -1,0 +1,8 @@
+case_id,type_name,width_in,height_in,depth_in,manual_status,evidence,warning_history,limitations
+P07-MAN-01,CAB_P07_W36_H34p5_D24,36,34.5,24,USER_REPORTED_VALID,screenshots/02-baseline-family-types.png,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification
+P07-MAN-02,CAB_P07_W24_H34p5_D24,24,34.5,24,USER_REPORTED_VALID,screenshots/07-existing-24in-values.png; screenshots/08-existing-24in-3d.png,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification
+P07-MAN-03,CAB_P07_W30_H34p5_D24,30,34.5,24,USER_REPORTED_VALID,screenshots/10-new-width-30in-plan.png; screenshots/11-new-width-30in-3d.png,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification
+P07-MAN-04,CAB_P07_W36_H30_D24,36,30,24,USER_REPORTED_VALID,screenshots/12-height-test-3d.png,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification
+P07-MAN-05,CAB_P07_W36_H34p5_D18,36,34.5,18,USER_REPORTED_VALID,User confirmation,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification
+P07-MAN-06,CAB_P07_W30_H30_D18,30,30,18,USER_REPORTED_VALID,User confirmation,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification
+P07-MAN-07,CAB_P07_W48_H30_D24,48,30,24,USER_REPORTED_VALID,User confirmation,NOT_RECORDED,Selected visual evidence or user report; no automation integration verification

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "acceptance_basis": "User confirmation; selected screenshot evidence; no exhaustive warning audit",
+  "scope_change": "Seven instead of ten configurations, approved by user on 2026-12-13",
+  "continuous_range_verified": false,
+  "configurations": [
+    {
+      "case_id": "P07-MAN-01",
+      "type_name": "CAB_P07_W36_H34p5_D24",
+      "width_in": 36,
+      "height_in": 34.5,
+      "depth_in": 24,
+      "width_mm": 914.4,
+      "height_mm": 876.3,
+      "depth_mm": 609.6,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P07-MAN-02",
+      "type_name": "CAB_P07_W24_H34p5_D24",
+      "width_in": 24,
+      "height_in": 34.5,
+      "depth_in": 24,
+      "width_mm": 609.6,
+      "height_mm": 876.3,
+      "depth_mm": 609.6,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P07-MAN-03",
+      "type_name": "CAB_P07_W30_H34p5_D24",
+      "width_in": 30,
+      "height_in": 34.5,
+      "depth_in": 24,
+      "width_mm": 762,
+      "height_mm": 876.3,
+      "depth_mm": 609.6,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P07-MAN-04",
+      "type_name": "CAB_P07_W36_H30_D24",
+      "width_in": 36,
+      "height_in": 30,
+      "depth_in": 24,
+      "width_mm": 914.4,
+      "height_mm": 762,
+      "depth_mm": 609.6,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P07-MAN-05",
+      "type_name": "CAB_P07_W36_H34p5_D18",
+      "width_in": 36,
+      "height_in": 34.5,
+      "depth_in": 18,
+      "width_mm": 914.4,
+      "height_mm": 876.3,
+      "depth_mm": 457.2,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P07-MAN-06",
+      "type_name": "CAB_P07_W30_H30_D18",
+      "width_in": 30,
+      "height_in": 30,
+      "depth_in": 18,
+      "width_mm": 762,
+      "height_mm": 762,
+      "depth_mm": 457.2,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    },
+    {
+      "case_id": "P07-MAN-07",
+      "type_name": "CAB_P07_W48_H30_D24",
+      "width_in": 48,
+      "height_in": 30,
+      "depth_in": 24,
+      "width_mm": 1219.2,
+      "height_mm": 762,
+      "depth_mm": 609.6,
+      "manual_status": "USER_REPORTED_VALID",
+      "automation_status": "NOT_RUN"
+    }
+  ]
+}

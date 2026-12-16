@@ -1,0 +1,4 @@
+run_id,type_name,line,validation,requested_width_mm,actual_width_mm,requested_height_mm,actual_height_mm,requested_depth_mm,actual_depth_mm,status,error
+"p07_sb561n","CAB_P07_INVALID_NEGATIVE_WIDTH","2","REJECT","-25.4","","876.3","","609.6","","FAILED","NON_POSITIVE_DIMENSION width_mm"
+"p07_sb561n","CAB_P07_INVALID_ZERO_HEIGHT","3","REJECT","914.4","","0","","609.6","","FAILED","NON_POSITIVE_DIMENSION height_mm"
+"p07_sb561n","CAB_P07_INVALID_DEPTH_TEXT","4","REJECT","914.4","","876.3","","not_a_number","","FAILED","INVALID_NUMBER depth_mm"
