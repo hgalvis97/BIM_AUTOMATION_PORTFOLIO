@@ -1,0 +1,54 @@
+{
+  "evidence_id": "revit-reference-01",
+  "audit_run_id": "ba8b6af3-2e88-4236-b654-53f673c60867",
+  "date_local": "2026-12-15",
+  "timezone": "America/New_York",
+  "document_key": "revit-reference",
+  "source_identity": "User-entered label; source document path not captured by this command",
+  "environment": {
+    "revit": "2024.3 (configured environment; runtime build not exported)",
+    "pyrevit": "7.1.0.26319+1907 (visible in supplied screenshot)",
+    "python_engine": "IronPython configured; exact runtime version not exported"
+  },
+  "review_checkout_sha": "53167a199588c852dd43b30ee84b4f5068397306",
+  "acceptance": "FAIL",
+  "execution": "REVIT_EXECUTED",
+  "note": "Successful execution is distinct from a conforming reference. Preserve the original report; do not replace it with a corrected run.",
+  "files": [
+    {
+      "file": "binding_inventory.csv",
+      "size_bytes": 137,
+      "sha256": "5259c3e4174b8020a08d5b28a25a5b545b285c2b9c818f1ccec0f1004b51ee2b"
+    },
+    {
+      "file": "filter_inventory.csv",
+      "size_bytes": 589,
+      "sha256": "8e932be0eb8329abf35e8931733a131097a901a8fc5946d5b4acb35c562833e4"
+    },
+    {
+      "file": "inventory.json",
+      "size_bytes": 1818,
+      "sha256": "d0626e2a7b3d8f0d6a536de7fbcd0324ae57f13559ef518fdf8705024dada716"
+    },
+    {
+      "file": "revit-summary.png",
+      "size_bytes": 23240,
+      "sha256": "94128609b87a6cd39a74b2ca0be78a0a27d6a7d138ed96592311afbb193a1f1a"
+    },
+    {
+      "file": "summary.json",
+      "size_bytes": 584,
+      "sha256": "5afd860b3b199618845e6092051069e5b6009133e64faeb56c08d259e3fafee7"
+    },
+    {
+      "file": "template_findings.csv",
+      "size_bytes": 3910,
+      "sha256": "c9f457d11b0310444d561b0e176e6da25d9ef503b5de0728b4f72c962d75027d"
+    },
+    {
+      "file": "template_inventory.csv",
+      "size_bytes": 2318,
+      "sha256": "ae52c3bbe3367038c66a51a8ad17b20c1c4dbf0a8b32acf4e352241b43757ea2"
+    }
+  ]
+}

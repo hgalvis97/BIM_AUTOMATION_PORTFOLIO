@@ -5,7 +5,7 @@ Read-only MVP: templates, filters, shared project bindings, comparison and CSV r
 
 The original Cloud implementation was recovered from Project08.bundle at b375462.
 M01/M02 pure testing is reported in the original MILESTONE_REVIEW.md.
-M03/M04/M05 code is delivered, with real Revit acceptance still NOT_RUN.
+M03/M04/M05 code is delivered. First reference execution is recorded; acceptance FAIL.
 M06 is a prepared review/handoff, not completed project acceptance.
 
 - [Cloud import and actual execution steps](docs/cloud-bundle-import.md)
@@ -27,3 +27,9 @@ Never substitute the synthetic standard or treat manual preparation as executed 
 Expected real outcomes are in tests/revit_expected_results.csv; additional default extras
 can be reported. No new synthetic fixtures are required for this local acceptance stage.
 Use closed model hashes and the actual reports to complete acceptance before Project 09.
+
+## Actual Revit evidence
+
+Reference run 01 completed with 10 PASS, 2 MISSING, 7 EXTRA, 1 NOT_EVALUATED and 0 ERROR.
+See docs/revit-reference-01.md. Target execution, repeatability and full acceptance remain
+pending. Original report bytes and the screenshot are preserved under tests/evidence/.

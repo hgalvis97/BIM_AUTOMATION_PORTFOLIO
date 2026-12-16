@@ -92,3 +92,11 @@ this bundle was supplied, not the current delivered scope.
 M01/M02 pure tests are Cloud-reported; M03-M05 are implemented but not Revit-accepted.
 M06 is blocked on actual local runs. Focus now on execution/evidence, not reimplementation.
 The active loader is p08_contract.py; p08_contracts.py is retained historical local work.
+
+## Real reference acceptance checkpoint
+
+The first actual Revit run is preserved as tests/evidence/revit-reference-01/.
+R01 configured template checks passed; R03/R05/R07 acceptance failed.
+Counts: 10 PASS, 2 MISSING, 7 EXTRA, 1 NOT_EVALUATED, 0 MISMATCH, 0 ERROR.
+See docs/revit-reference-01.md. Target and repeatability tests remain NOT_RUN.
+Investigate model identity/content and the unsupported door rule before reference acceptance.
