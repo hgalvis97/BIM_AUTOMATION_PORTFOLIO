@@ -1,6 +1,6 @@
 # Input Contract v1.0.0
 
-Implemented in lib/p06. Local Revit validation pending.
+Implemented in lib/p06. Exercised local results and limitations are recorded in VALIDATION.md and ACCEPTANCE_SUMMARY.md.
 Approved architecture: JSON definitions/policies and CSV explicit values per type.
 
 ## JSON
@@ -40,11 +40,12 @@ Malformed CSV, missing/extra columns, blank fields, duplicate rows and header-on
 input block the run before writes. Unknown files/types are target-resolution errors
 blocking the affected family, not unrelated valid families.
 
-config/type_values.csv intentionally has only the header: NOT READY for a real run.
-examples/type_values.synthetic.csv describes nonexistent adapter-only names.
-Never interpret those names as actual fixtures. tests/type_name_evidence.csv
-contains three screenshot-observed labels, not a complete saved-file inventory.
-No actual desired new_value has been selected during preparation.
+config/type_values.csv contains six approved Window codes. The approved 29-row
+positive batch is tests/inputs/m06-five-positive.csv, with five original-derived
+family type inventories confirmed by actual preview. Use matching independent
+inputs; a CSV does not establish the inventory of an arbitrary family.
+examples/type_values.synthetic.csv describes nonexistent adapter-only names;
+never interpret them as actual Revit fixture metadata.
 
 ## Operations and isolation
 
@@ -60,11 +61,10 @@ SKIP with FAMILY_BLOCKED; unrelated families remain eligible.
 - SET: different text only with overwrite_existing=true.
 
 Families with no ADD/SET must not be saved.
-Prepared coverage convention: missing-parameter ADD requires explicit values for
+ADD coverage requirement: missing-parameter ADD requires explicit values for
 every existing type, preventing new unassigned type values. Incomplete coverage or
 no types blocks that family. Existing compatible parameters affect listed types
-only; unlisted types stay unchanged. These are preparation conventions for the
-implementation, not assertions about actual fixture inventories.
+only; unlisted types stay unchanged. Actual inventories must be read from the selected file revision.
 
 Capture source hashes, target identity, old-value status and policy in preview.
 Recheck before writes; changed inputs invalidate preview and confirmation.
@@ -83,3 +83,13 @@ requires a safety stop rather than continuing unsafe processing.
 Idempotency means rerunning on verified outputs as a new input root: satisfied
 targets produce NO_CHANGE without save. Reprocessing unchanged originals is not
 the idempotency test.
+
+## Execution roots and report reference
+
+Dry preview accepts project-relative safe input paths. Confirmed execution is
+restricted by the button to sample-models/02-working-families or an outputs/
+input root. execution.output_root must remain outputs. Absolute machine paths
+are not valid JSON/CSV input paths.
+Current headers and recovery behavior are documented in OPERATIONS.md.
+P05 export metadata is consumed by audit.py without importing the producer's code;
+retain the versioned P05_EXPORT_CONTRACT_v1.md snapshot unchanged.
