@@ -1,0 +1,45 @@
+{
+  "evidence_id": "revit-reference-02",
+  "audit_run_id": "8fc8af31-329c-427a-9288-6f5a50d77676",
+  "execution": "REVIT_EXECUTED",
+  "acceptance": "FAIL",
+  "review_checkout_sha": "05072cc3fea2a12ec8c9a85b74702cbe0a5d4f65",
+  "source_identity": "User-entered revit-reference label; source path and runtime code fingerprint not exported",
+  "files": [
+    {
+      "file": "binding_inventory.csv",
+      "size_bytes": 137,
+      "sha256": "5259c3e4174b8020a08d5b28a25a5b545b285c2b9c818f1ccec0f1004b51ee2b"
+    },
+    {
+      "file": "filter_inventory.csv",
+      "size_bytes": 805,
+      "sha256": "7c07061cc1c2e6d5c0b8df457e866bf0ce3e99318414b7a53786799324ce1512"
+    },
+    {
+      "file": "inventory.json",
+      "size_bytes": 1942,
+      "sha256": "d9d7d2f0864d3f59e1bf7007b1de36ad03f05a0a13d99877b05aa2ff25e8f1dc"
+    },
+    {
+      "file": "revit-summary.png",
+      "size_bytes": 23070,
+      "sha256": "d5eec4d04aef023bfee60cb8862f0f7b7101d796707dcd8d35c6e8ae9efbcc5e"
+    },
+    {
+      "file": "summary.json",
+      "size_bytes": 584,
+      "sha256": "9bf2745f6519addc47e89838227a2a74781b5e3c8560a13f706c7b15dc9870b6"
+    },
+    {
+      "file": "template_findings.csv",
+      "size_bytes": 4398,
+      "sha256": "d3c1e961e2f99b10acb0f43b6b00d6e7826525fda14cfab546cce889a4a9f1d5"
+    },
+    {
+      "file": "template_inventory.csv",
+      "size_bytes": 2318,
+      "sha256": "f3c7e65f3e2a017fb6db88bd042f724deb115cd4b9901b321134cc3a5a661cb2"
+    }
+  ]
+}
