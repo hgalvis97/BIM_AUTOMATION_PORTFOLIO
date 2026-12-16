@@ -5,8 +5,8 @@ Read-only MVP: View Templates, View Filters, shared project parameters/bindings,
 standards comparison and CSV reporting. System families/additional content are optional.
 
 Status: synthetic Cloud inputs published in initial commit 1940118; real model preparation
-update assembled locally. No auditor implementation exists in this worktree.
-Pure comparator tests: NOT_RUN. Revit automation integration: NOT_RUN.
+update published in b13aa7c. M01 contract loading/validation is implemented locally.
+M01 loader tests: 29 passed on CPython 3.12.3. Comparator and Revit integration: NOT_RUN.
 
 - [Plan](PLAN.md)
 - [Cloud handoff](CODEX_CLOUD_HANDOFF.md)
@@ -24,4 +24,4 @@ remains separate. All actual results stay NOT_RUN.
 
 Selected RVTs use raw binary Git storage without LFS. Refresh hashes after saving/closing.
 Preserve sources; use disposable local integration copies.
-This update needs a separately approved commit/push before Cloud can access it.
+Development now continues locally. See docs/m01-validation.md for M01 API and evidence.

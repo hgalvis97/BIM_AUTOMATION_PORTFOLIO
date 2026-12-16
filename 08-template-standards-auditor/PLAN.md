@@ -4,7 +4,7 @@ Technical plan v5.0, 2026-12-13.
 Branch: feature/08-template-standards-auditor.
 Common baseline: main eff18a9e51e9cf2c93b51d16c688ef74e699e1bc.
 Environment: Revit 2024.3, English UI, pyRevit 7.1, IronPython, Windows.
-Status: Cloud preparation; no auditor implementation or integration execution.
+Status: local development; M01 implemented and pure-tested on CPython 3.12.3; Revit integration NOT_RUN.
 This technical plan supersedes earlier local planning documents.
 
 ## Scope
@@ -32,7 +32,7 @@ Implementation and verification remain separate states.
 | M05 | pyRevit integration | Actual target matches oracle; cancellation/errors safe; deterministic and read-only | Local reports, before/after hashes and modification-state checks |
 | M06 | Acceptance/09 handoff | Claims linked to evidence; compatible versioned artifacts and declared limitations | Completed matrix, reports, fixture/config revisions |
 
-M00-B manual preparation is reported complete; independent setting reconciliation and auditor integration remain pending. M01-M06 implementation/integration: NOT_RUN.
+M00-B manual preparation is reported complete; independent setting reconciliation and auditor integration remain pending. M01: IMPLEMENTED and PURE_TESTED (29 tests, CPython 3.12.3); M02-M06 pending; IronPython and Revit integration NOT_RUN.
 M00-A checks establish packaging only, not PURE_TESTED or REVIT_TESTED.
 Recommended initial Cloud task: M01/M02. Further milestones need explicit task scope.
 
@@ -59,7 +59,7 @@ Record environment, SHA, fixtures, expected/actual and evidence.
 Modify only Project 08; preserve other worktrees and branches.
 Allowlist selected technical RVTs and store raw binary objects without LFS for current size.
 Keep backups/private context/outputs excluded.
-No local auditor implementation is part of preparation.
+Local implementation is now authorized. Work remains limited to the active milestone.
 Do not commit, push, merge, rebase or switch branches without explicit authorization.
 Project 09 uses independent write copies with approved conflicts, transactions/rollback,
 idempotency and re-auditing. Do not implement Project 09 here.
@@ -72,3 +72,12 @@ f19af914-3a22-451e-b58d-4f82c4903b87; it is separate from synthetic regression c
 The manual oracle has 35 scoped rows, not an exhaustive inventory of default Revit extras.
 Selected screenshots and an unchanged copy of the shared definition are packaged.
 M00 integration acceptance still requires independent reconciliation and local execution.
+
+## Local development checkpoint
+
+The user moved all remaining development to local execution.
+Remote branches were fetched and inspected; no Project 08 implementation was found beyond
+the fixture preparation commits. M01 was implemented locally without altering those inputs.
+See docs/m01-validation.md. Stop at the milestone boundary before starting M02.
+Commits/pushes for reviewed Project 08 work are authorized; merges/branch changes remain
+subject to explicit authorization. Record runtime limitations separately.

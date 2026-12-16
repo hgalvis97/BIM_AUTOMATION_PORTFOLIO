@@ -128,3 +128,21 @@ and retain them; provenance is evidence metadata, not a conformity result.
 The real configuration is config/revit_template_standard.json.
 tests/revit_expected_results.csv contains a scoped 35-row expected matrix, not run results.
 Default Revit extras must still be reported; compare the manual matrix as a required subset.
+
+## M01 extraction-state invariants
+
+Incomplete collection states require component/collection diagnostics unless a document
+failure explains them. A complete collection cannot carry extraction errors.
+Collection status error requires a collection-wide diagnostic (null key), not only one
+component error. Partial extraction requires at least one incomplete collection and no
+document-wide failure. Document failures require extraction_status=error and a null or
+matching document key. Extraction error without a document diagnostic requires every
+collection to have failed.
+
+A filter rule_status=error requires an applicable diagnostic and a non-complete filter
+collection. Under the keyed-error policy that component cannot be treated as conforming.
+rule_status=unsupported with null rule can remain in a complete inventory and does not
+require an error diagnostic: it is explicitly unevaluated coverage.
+Inventory non-text types must use revit:<nonempty stable type identifier>, as specified
+above; this supports a future MISMATCH instead of discarding a readable wrong type.
+Validators reject invalid data rather than silently sorting, renaming or repairing it.

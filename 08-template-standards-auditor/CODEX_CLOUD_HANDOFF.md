@@ -2,7 +2,7 @@
 
 Use feature/08-template-standards-auditor. Original Cloud preparation commit:
 19401189deadafd32e71524214fae74261042adb.
-Real fixture update is prepared locally and requires approved publication.
+Real fixture update was published as b13aa7c. Remaining development now runs locally.
 Verify the latest checkout includes config/revit_template_standard.json and target.rvt.
 Base: main eff18a9e51e9cf2c93b51d16c688ef74e699e1bc.
 Read PLAN.md and docs/data-contract.md. Modify only Project 08.
@@ -43,3 +43,9 @@ Carry standard versions, document keys, fixture hashes and audit run IDs with re
 Preserve inputs. Project 09 uses independent write copies, previews/conflict decisions,
 transactions/rollback, repeat runs for idempotency and re-auditing.
 NOT_EVALUATED/ERROR findings block guessed repair. Do not implement Project 09 here.
+
+## Local continuation
+
+M01 contract loading/validation is implemented in p08_contracts.py.
+29 pure tests passed on the bundled CPython 3.12.3 runtime; IronPython/Revit remain NOT_RUN.
+See docs/m01-validation.md. M02 has not been started.
