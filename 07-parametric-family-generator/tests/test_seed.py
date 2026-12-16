@@ -15,7 +15,7 @@ with patch.dict(sys.modules, pyrevit=Mock(DB=DB)):
 class Fixtures(unittest.TestCase):
     def test_all_payloads(self):
         items = files.load('fixtures/manifest.json')['files']
-        self.assertEqual(len(items), 37)
+        self.assertEqual(len(items), 32)
         for item in items:
             data = (ROOT / item['path']).read_bytes()
             self.assertEqual(len(data), item['bytes'])

@@ -1,9 +1,9 @@
 # Project 07 | Implementation and local review
 
+For current usage and acceptance, read [CURRENT_STATUS.md](CURRENT_STATUS.md). The sections below remain the milestone study guide.
+
 Start here for the implementation on top of M00 commit `643873d`.
-README.md, REVIT_INTEGRATION.md and the Cloud handoff describe the preparation
-snapshot. They remain byte-identical because the [M00 manifest](fixtures/manifest.json)
-covers them. The implementation lives in `src/FamilyGeneratorTools.extension`.
+README.md and REVIT_INTEGRATION.md now describe the delivery. The Cloud handoff remains a preparation snapshot. See docs/CONFIGURATION.md for documentation hash history. The implementation lives in `src/FamilyGeneratorTools.extension`.
 The [M00 case matrix](tests/expected_results.csv) records the initial baseline. See [local M03 results](VERIFICATION.md#local-m03-validation--2026-12-14) for the rollback and batch trials.
 Run local checks in order. Use a fresh disposable document for each trial.
 

@@ -1,9 +1,9 @@
-# Test environment and manual plan
+# Local manual test reference
 
-M00 is closed with seven user-reported valid tuples and three deliberately invalid rows. See [manual observations](manual_observations.csv) and [integration procedures](../REVIT_INTEGRATION.md).
+Use [testing procedures](../docs/TESTING.md) for reproducible local actions,
+[actual results](../VERIFICATION.md) and [current outcomes](local_results.csv)
+for evidence, and [acceptance limits](../docs/FINAL_ACCEPTANCE.md) for coverage.
 
-Manual screenshots support parameter inspection, initial values, a new width edit and the reported height test. Additional accepted tuples rely on user confirmation. No exhaustive warning review or full saved-type verification was recorded.
-
-For future local integration, preserve the pristine seed and create independent working/output copies. Follow REVIT_INTEGRATION.md; record requested versus actual values, warning messages, evidence, environment and commit. All cases in expected_results.csv remain NOT_RUN until the actual tool exists and is run in Revit.
-
-Cloud may verify pure catalog behavior after implementation approval. Do not equate Cloud tests or static checks with Revit execution.
+The original expected_results.csv is a preserved M00 baseline.
+Current outcomes include actual Revit runs and user-confirmed dimensions.
+Keep original fixtures immutable and use disposable working models.

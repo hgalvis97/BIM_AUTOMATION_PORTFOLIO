@@ -1,0 +1,53 @@
+{
+  "action": "Inspect seed", 
+  "baseline_mm": {
+    "depth_mm": 609.60000000000002, 
+    "height_mm": 876.30000000000007, 
+    "width_mm": 914.39999999999998
+  }, 
+  "build": "24.3.30.11", 
+  "existing_types": [
+    "1000mm", 
+    "24\"", 
+    "27\"", 
+    "30\"", 
+    "33\"", 
+    "36\"", 
+    "39\"", 
+    "42\"", 
+    "45\"", 
+    "48\""
+  ], 
+  "geometry": "NOT_RUN", 
+  "identifiers": {
+    "depth_mm": {
+      "enum": "GENERIC_DEPTH", 
+      "forge": "autodesk.revit.parameter:genericDepth-1.0.0", 
+      "id": -1010003
+    }, 
+    "height_mm": {
+      "enum": "GENERIC_HEIGHT", 
+      "forge": "autodesk.revit.parameter:familyHeightParam-1.0.0", 
+      "id": -1001300
+    }, 
+    "width_mm": {
+      "enum": "DOOR_WIDTH", 
+      "forge": "autodesk.revit.parameter:familyWidthParam-1.0.0", 
+      "id": -1001301
+    }
+  }, 
+  "inputs": {
+    "config/project.json": "59984ED20CBC8B9458E8A513BFFB08EAF7AA56CA71F475823B055A41B76AE72F", 
+    "config/seed_mapping.json": "2FCF2F69D0E8AAFA3F865D0B3DBE09A26406CD2FD66B19F181756C880CB3C90E", 
+    "config/validated_configurations.json": "C8EAA8C98DB59787D979D81516A3252F1CA10BFC04027BAC42C9DB5FB29370B9", 
+    "sample-models/01-original-families/Base Cabinet-Double Door.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/02-seed/cabinet-seed.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/03-flexing/cabinet-flexing-test.rfa": "0D2DCFCF648DF9A76A650188C28807EB557B5F775567E21E6CE29414D62A41CE"
+  }, 
+  "inputs_unchanged": true, 
+  "run_id": "p07_chjavw", 
+  "stage": "preflight", 
+  "status": "SEED_CHECKED", 
+  "version": "Autodesk Revit 2024", 
+  "warnings": []
+}

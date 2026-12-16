@@ -1,0 +1,8 @@
+run_id,type_name,line,validation,requested_width_mm,actual_width_mm,requested_height_mm,actual_height_mm,requested_depth_mm,actual_depth_mm,status,error
+"p07_f_pm3y","CAB_P07_W36_H34p5_D24","2","ACCEPT","914.4","","876.3","","609.6","","BATCH_CHECKED",""
+"p07_f_pm3y","CAB_P07_W24_H34p5_D24","3","ACCEPT","609.6","","876.3","","609.6","","BATCH_CHECKED",""
+"p07_f_pm3y","CAB_P07_W30_H34p5_D24","4","ACCEPT","762","","876.3","","609.6","","BATCH_CHECKED",""
+"p07_f_pm3y","CAB_P07_W36_H30_D24","5","ACCEPT","914.4","","762","","609.6","","BATCH_CHECKED",""
+"p07_f_pm3y","CAB_P07_W36_H34p5_D18","6","ACCEPT","914.4","","876.3","","457.2","","BATCH_CHECKED",""
+"p07_f_pm3y","CAB_P07_W30_H30_D18","7","ACCEPT","762","","762","","457.2","","BATCH_CHECKED",""
+"p07_f_pm3y","CAB_P07_W48_H30_D24","8","ACCEPT","1219.2","","762","","609.6","","BATCH_CHECKED",""

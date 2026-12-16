@@ -1,6 +1,6 @@
 # Fixture inventory
 
-Authoritative file sizes and SHA-256 values are in fixtures/manifest.json. Paths are relative to Project 07. The SHA-256 manifest covers selected payload files and documentation. It excludes itself and docs/STAGED_INVENTORY.md to avoid circular dependencies. Text is recorded with LF line endings to match Git attributes.
+Authoritative file sizes and SHA-256 values are in fixtures/manifest.json. Paths are relative to Project 07. The SHA-256 manifest covers selected payload files and documentation. It excludes itself to avoid a circular dependency. Removed documentation is recorded in the cleanup ledger and historical manifest. Text is recorded with LF line endings to match Git attributes.
 
 ## Revit inputs
 

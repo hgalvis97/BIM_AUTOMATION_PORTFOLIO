@@ -9,3 +9,9 @@
 *.csv text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+
+# Preserve original report/archive bytes and their recorded hashes.
+evidence/** -text
+# IronPython JSON snapshots contain intentional trailing spaces.
+evidence/runs/** whitespace=-blank-at-eol
+evidence/history/runs/** whitespace=-blank-at-eol

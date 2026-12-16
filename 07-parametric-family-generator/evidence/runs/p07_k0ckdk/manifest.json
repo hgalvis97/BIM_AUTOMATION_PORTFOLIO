@@ -1,0 +1,327 @@
+{
+  "action": "Generate RFA", 
+  "baseline_mm": {
+    "depth_mm": 609.60000000000002, 
+    "height_mm": 876.30000000000007, 
+    "width_mm": 914.39999999999998
+  }, 
+  "build": "24.3.30.11", 
+  "csv_sha256": "D7F044E4C980B1339124D76EE45E155D8E5FCF04F319B965BD475541AA32A388", 
+  "existing_types": [
+    "1000mm", 
+    "24\"", 
+    "27\"", 
+    "30\"", 
+    "33\"", 
+    "36\"", 
+    "39\"", 
+    "42\"", 
+    "45\"", 
+    "48\""
+  ], 
+  "geometry": "NOT_RUN", 
+  "identifiers": {
+    "depth_mm": {
+      "enum": "GENERIC_DEPTH", 
+      "forge": "autodesk.revit.parameter:genericDepth-1.0.0", 
+      "id": -1010003
+    }, 
+    "height_mm": {
+      "enum": "GENERIC_HEIGHT", 
+      "forge": "autodesk.revit.parameter:familyHeightParam-1.0.0", 
+      "id": -1001300
+    }, 
+    "width_mm": {
+      "enum": "DOOR_WIDTH", 
+      "forge": "autodesk.revit.parameter:familyWidthParam-1.0.0", 
+      "id": -1001301
+    }
+  }, 
+  "inputs": {
+    "config/project.json": "59984ED20CBC8B9458E8A513BFFB08EAF7AA56CA71F475823B055A41B76AE72F", 
+    "config/seed_mapping.json": "2FCF2F69D0E8AAFA3F865D0B3DBE09A26406CD2FD66B19F181756C880CB3C90E", 
+    "config/validated_configurations.json": "C8EAA8C98DB59787D979D81516A3252F1CA10BFC04027BAC42C9DB5FB29370B9", 
+    "sample-models/01-original-families/Base Cabinet-Double Door.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/02-seed/cabinet-seed.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/03-flexing/cabinet-flexing-test.rfa": "0D2DCFCF648DF9A76A650188C28807EB557B5F775567E21E6CE29414D62A41CE"
+  }, 
+  "inputs_unchanged": true, 
+  "original": {
+    "1000mm": {
+      "dimensions": {
+        "depth_mm": 599.99999999999989, 
+        "height_mm": 859.99999999999989, 
+        "width_mm": 999.99999999999989
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.11482939632545931, 
+        "Toe Height": 0.52493438320209962
+      }
+    }, 
+    "24\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 609.60000000000002
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "27\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 685.79999999999995
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "30\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 762.0
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "33\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 838.20000000000005
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "36\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 914.39999999999998
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "39\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 990.60000000000002
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "42\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 1066.8
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "45\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 1143.0
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }, 
+    "48\"": {
+      "dimensions": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 1219.2
+      }, 
+      "retained": {
+        "Cabinet Material": 1106920, 
+        "Door/Drawer Material": 1106920, 
+        "Handle Material": 1106924, 
+        "Toe Depth": 0.25, 
+        "Toe Height": 0.29166666666666669
+      }
+    }
+  }, 
+  "output_sha256": "2651788480DDA708B135042EAC11F45F321059E732B7DB0BF1F6643DC369F9FB", 
+  "rows": [
+    {
+      "actual_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 914.39999999999998
+      }, 
+      "depth_mm": "609.6", 
+      "height_mm": "876.3", 
+      "in_transaction_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 914.39999999999998
+      }, 
+      "line": 2, 
+      "type_name": "CAB_P07_W36_H34p5_D24", 
+      "validation": "ACCEPT", 
+      "width_mm": "914.4"
+    }, 
+    {
+      "actual_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 609.60000000000002
+      }, 
+      "depth_mm": "609.6", 
+      "height_mm": "876.3", 
+      "in_transaction_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 609.60000000000002
+      }, 
+      "line": 3, 
+      "type_name": "CAB_P07_W24_H34p5_D24", 
+      "validation": "ACCEPT", 
+      "width_mm": "609.6"
+    }, 
+    {
+      "actual_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 762.0
+      }, 
+      "depth_mm": "609.6", 
+      "height_mm": "876.3", 
+      "in_transaction_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 762.0
+      }, 
+      "line": 4, 
+      "type_name": "CAB_P07_W30_H34p5_D24", 
+      "validation": "ACCEPT", 
+      "width_mm": "762"
+    }, 
+    {
+      "actual_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 762.0, 
+        "width_mm": 914.39999999999998
+      }, 
+      "depth_mm": "609.6", 
+      "height_mm": "762", 
+      "in_transaction_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 762.0, 
+        "width_mm": 914.39999999999998
+      }, 
+      "line": 5, 
+      "type_name": "CAB_P07_W36_H30_D24", 
+      "validation": "ACCEPT", 
+      "width_mm": "914.4"
+    }, 
+    {
+      "actual_mm": {
+        "depth_mm": 457.19999999999999, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 914.39999999999998
+      }, 
+      "depth_mm": "457.2", 
+      "height_mm": "876.3", 
+      "in_transaction_mm": {
+        "depth_mm": 457.19999999999999, 
+        "height_mm": 876.30000000000007, 
+        "width_mm": 914.39999999999998
+      }, 
+      "line": 6, 
+      "type_name": "CAB_P07_W36_H34p5_D18", 
+      "validation": "ACCEPT", 
+      "width_mm": "914.4"
+    }, 
+    {
+      "actual_mm": {
+        "depth_mm": 457.19999999999999, 
+        "height_mm": 762.0, 
+        "width_mm": 762.0
+      }, 
+      "depth_mm": "457.2", 
+      "height_mm": "762", 
+      "in_transaction_mm": {
+        "depth_mm": 457.19999999999999, 
+        "height_mm": 762.0, 
+        "width_mm": 762.0
+      }, 
+      "line": 7, 
+      "type_name": "CAB_P07_W30_H30_D18", 
+      "validation": "ACCEPT", 
+      "width_mm": "762"
+    }, 
+    {
+      "actual_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 762.0, 
+        "width_mm": 1219.2
+      }, 
+      "depth_mm": "609.6", 
+      "height_mm": "762", 
+      "in_transaction_mm": {
+        "depth_mm": 609.60000000000002, 
+        "height_mm": 762.0, 
+        "width_mm": 1219.2
+      }, 
+      "line": 8, 
+      "type_name": "CAB_P07_W48_H30_D24", 
+      "validation": "ACCEPT", 
+      "width_mm": "1219.2"
+    }
+  ], 
+  "run_id": "p07_k0ckdk", 
+  "stage": "complete", 
+  "status": "VALUES_VERIFIED", 
+  "transaction": "COMMITTED", 
+  "verified": 7, 
+  "version": "Autodesk Revit 2024", 
+  "warnings": []
+}

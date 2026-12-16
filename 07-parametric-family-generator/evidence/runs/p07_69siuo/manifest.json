@@ -1,0 +1,31 @@
+{
+  "action": "Load and place sample", 
+  "build": "24.3.30.11", 
+  "destination": {
+    "HasDocumentPath": false, 
+    "IsFamilyDocument": false, 
+    "IsModifiable": false, 
+    "IsReadOnly": false, 
+    "IsWorkshared": false, 
+    "NotFloorPlan": false, 
+    "active_view_type": "FloorPlan", 
+    "path": "", 
+    "title": "Project3"
+  }, 
+  "error": "P07_Cabinet already loaded. No replacement allowed.", 
+  "geometry": "NOT_RUN", 
+  "inputs": {
+    "config/project.json": "59984ED20CBC8B9458E8A513BFFB08EAF7AA56CA71F475823B055A41B76AE72F", 
+    "config/seed_mapping.json": "2FCF2F69D0E8AAFA3F865D0B3DBE09A26406CD2FD66B19F181756C880CB3C90E", 
+    "config/validated_configurations.json": "C8EAA8C98DB59787D979D81516A3252F1CA10BFC04027BAC42C9DB5FB29370B9", 
+    "sample-models/01-original-families/Base Cabinet-Double Door.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/02-seed/cabinet-seed.rfa": "A0EE6FDCF502439E1FE803654337C7C8681C5EB0A0097626C9FAFE61D6F322B5", 
+    "sample-models/03-flexing/cabinet-flexing-test.rfa": "0D2DCFCF648DF9A76A650188C28807EB557B5F775567E21E6CE29414D62A41CE"
+  }, 
+  "inputs_unchanged": true, 
+  "run_id": "p07_69siuo", 
+  "stage": "placement preflight", 
+  "status": "FAILED", 
+  "version": "Autodesk Revit 2024", 
+  "warnings": []
+}

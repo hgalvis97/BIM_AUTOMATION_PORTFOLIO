@@ -1,7 +1,7 @@
 # Project 07 verification record
 
 Implementation base `643873d05f8ebdda5aaf963f2458ad3ddaac1549`.
-Follow [MILESTONE_REVIEW.md](MILESTONE_REVIEW.md) for installation and local checks.
+Follow [testing procedures](docs/TESTING.md) for installation and local checks.
 
 ## Standalone results
 
@@ -83,5 +83,128 @@ Both runs produced readable JSON, reported unchanged inputs and logged no
 warnings. Both copies were discarded. The trial starts from the full valid
 catalog. A separate two-row trial was not recorded.
 
-SaveAs, reopened dimensions, visual geometry review and placement remain
+At the M03 checkpoint, SaveAs, reopened dimensions, visual review and placement remained
 pending. The geometry field was NOT_RUN in both manifests.
+
+## Local M01-M05 consolidation | 2026-12-15
+
+The Cloud table above is historical. The current source baseline is fd51c74
+plus the uncommitted M05 fixes. Follow README.md and tests/local_results.csv
+for current acceptance limits. M06 is IN_PROGRESS.
+
+| Activity | Run | Recorded outcome |
+|---|---|---|
+| Positive seed inspection | p07_chjavw | SEED_CHECKED with ten original types |
+| Valid preview | p07_vuzvqz | CATALOG_CHECKED |
+| Invalid and mixed previews | p07_sb561n; p07_ljqzkr | Expected FAILED |
+| Mixed Generate RFA | p07_cralnw | Expected rejection at catalog stage, no transaction or RFA |
+| Invalid Generate RFA | p07_oxymvd | Expected rejection at catalog stage, no transaction or RFA |
+| SaveAs and reopen | p07_k0ckdk | VALUES_VERIFIED, seven types and 21 values checked |
+| Load and place | p07_ide5iy | PLACED, COMMITTED, Level 1, IDs 371878/371879/371880 |
+| Repeat load | p07_69siuo | Existing-family conflict before transaction |
+
+All listed success runs reported unchanged inputs and no warnings.
+The generated RFA SHA-256 was
+2651788480DDA708B135042EAC11F45F321059E732B7DB0BF1F6643DC369F9FB.
+All 21 reopened dimensions matched the valid CSV within 0.1 mm, with maximum
+absolute deviation approximately 1.14e-13 mm.
+
+Runtime identities recorded by Revit were DOOR_WIDTH (-1001301),
+GENERIC_HEIGHT (-1001300) and GENERIC_DEPTH (-1010003), with ForgeTypeIds
+familyWidthParam, familyHeightParam and genericDepth respectively.
+These are the enum strings observed from this family and runtime.
+
+Selected Family Editor screenshots show the 17-type inventory and the
+30 x 30 x 18 inch combined case. A project 3D screenshot shows the three
+representative cabinets. The screenshots show no obvious deformation.
+At that checkpoint, manual instance confirmation and measured plan/elevation evidence were
+pending. Automated geometry fields remain NOT_RUN by design.
+
+### M05 corrections and observations
+
+The initial placement report failed to encode instance ElementId.Value.
+Converting that field to Python int resolves the same Int64 encoding issue
+previously found in retained materials. Regression coverage serializes the
+placement log including IDs larger than a 32-bit signed integer.
+
+The generic destination message originally hid the failing condition.
+The diagnostic run p07_m3evzy reported ProjectBrowser as ActiveView.
+The corrected UI uses UIDocument.ActiveGraphicalView and passes that view
+into destination checks and level selection. Run p07_o47mqu correctly
+rejected a graphical Elevation. Run p07_ide5iy accepted the graphical
+FloorPlan. Other open documents were not the cause.
+
+### M06 checks executed
+
+- CPython standalone suite passed all 29 tests.
+- tests/check_api.py found all 55 required signatures in the installed
+  C:/Program Files/Autodesk/Revit 2024/RevitAPI.xml.
+- The installed pyRevit IPY2712PR engine, hosted outside Revit in Windows
+  .NET Framework, executed tests/ironpython_check.py successfully.
+  Runtime sources compiled; valid/invalid/mixed counts were 7/3/10;
+  JSON/CSV writing and Int64-to-int JSON conversion passed.
+- A hosted-check setup attempt initially lacked the standard library
+  search path. The bundled library was then loaded before executing the check.
+- M00 payloads remained unchanged as verified by the standalone fixture test.
+
+See evidence/README.md for 36 exact snapshots and evidence/hashes.json
+for their hashes. No raw run JSON was edited to claim visual approval.
+Pending work is listed in docs/FINAL_ACCEPTANCE.md.
+
+## Delivery documentation review
+
+This DOCUMENT-mode pass consolidates README, installation, architecture,
+configuration, data/report contracts, testing, troubleshooting, maintenance
+and a standalone technical handoff. No tests were executed in this pass.
+Previously recorded results remain attributed to the runs above.
+
+The user subsequently confirmed the instance dimensions as correct.
+Their status is USER_CONFIRMED. Dimensioned instance screenshots and a full
+measured plan/elevation set remain NOT_RECORDED. Full original acceptance
+coverage is incomplete, as detailed in docs/FINAL_ACCEPTANCE.md.
+
+The historical README/Cloud handoff status is superseded by README.md.
+The original manifest is preserved at evidence/history/M00_manifest.json.
+Only refreshed documentation hashes and sizes in the active manifest are
+updated. All six runtime RFA/config inputs retain their original hashes.
+
+No file deletion, new commit, publication, branch change or worktree removal
+was performed. Cleanup candidates and final structure await approval in
+docs/CLEANUP_PROPOSAL.md.
+
+## Approved cleanup applied
+
+The approved inventory of 53 files was removed after hash and path review.
+Raw reports and superseded documents were preserved under evidence before
+removal. The verified output run remains available. Runtime RFA/config
+inputs and milestone history are unchanged. Active links and documentation
+metadata were updated. The fixture test count was adjusted without running
+tests in DOCUMENT mode. No application logic changed during cleanup.
+See docs/CLEANUP_PROPOSAL.md for the executed scope. Commit and publication
+remain pending authorization.
+
+The final cleanup review could not recompute the generated RFA hash because
+Revit held the file open. The protected run directory was retained and no
+cleanup operation wrote to it. Its previous successful hash remains in the
+recorded generation manifest. Recheck after closing the family if needed.
+
+## Final publication verification
+
+The final source check passed all 29 standalone tests. The installed
+RevitAPI.xml check found all 55 required signatures. The installed pyRevit
+IronPython engine passed the hosted compilation, real catalog, report-writing
+and Int64 conversion checks again. Source fixes are committed as 919f029.
+Original M00-M06 commits remain individually available.
+
+The generated local RFA has changed since the successful reviewed run.
+A read-only shared-stream hash check found 835584 bytes and SHA-256
+0B3C6660D8A1CD94FDC0D1980E4E29081864BC11233FABD6281F04852F32BBFC.
+The original successful run recorded 495616 bytes and SHA-256
+2651788480DDA708B135042EAC11F45F321059E732B7DB0BF1F6643DC369F9FB.
+A later save is a possible cause, not an established fact.
+
+This ignored local artifact no longer qualifies for placement with its old
+manifest. Regenerate from the pristine seed and valid CSV before using it
+again. The input RFA/config hashes remain unchanged. Historical run reports
+and screenshots remain evidence of the earlier successful validation.
+The modified local RFA is not committed or published.

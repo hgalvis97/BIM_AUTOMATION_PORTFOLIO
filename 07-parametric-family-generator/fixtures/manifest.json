@@ -8,14 +8,13 @@
   "automation_integration_status": "NOT_RUN",
   "hash_algorithm": "SHA-256",
   "excluded_bookkeeping": [
-    "fixtures/manifest.json",
-    "docs/STAGED_INVENTORY.md"
+    "fixtures/manifest.json"
   ],
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 284,
-      "sha256": "05EF0A029EF069F5ED54BFD84D2CB4F108EC6EF545931601639A70C785A50DC2"
+      "bytes": 528,
+      "sha256": "5F3D583D912047362461C4A73B1977D01095A0FD8CA9E63A492B9392BB8DAEBB"
     },
     {
       "path": ".gitignore",
@@ -23,24 +22,9 @@
       "sha256": "349971301927E328B40AF29DA6DE3326946EA3E6B962040299419E72C5C53FC5"
     },
     {
-      "path": "CODEX_CLOUD_HANDOFF.md",
-      "bytes": 6181,
-      "sha256": "FBB3B7916EA98493965D262568D38915571D02C32A118A5F82EE7F74E14F1FEF"
-    },
-    {
-      "path": "PLAN.md",
-      "bytes": 5077,
-      "sha256": "0B06D6F7FDD9CDAB22ABD3AC561975FF25031CB784AC410E16694F11A15B9EB4"
-    },
-    {
       "path": "README.md",
-      "bytes": 1971,
-      "sha256": "E99D44ABD41ADEA1695673E6CB3038CE6611712CD052175361940B5ADF998C93"
-    },
-    {
-      "path": "REVIT_INTEGRATION.md",
-      "bytes": 2729,
-      "sha256": "CA04B52753E3760C95418837C7601C5E984816E92B6F3CB0542CD22B20FB504A"
+      "bytes": 4594,
+      "sha256": "74747541661DDB5AFFC101FEBA13934122B71396BDB86DCA4F6A1048219E87E8"
     },
     {
       "path": "config/project.json",
@@ -59,23 +43,13 @@
     },
     {
       "path": "docs/CSV_DATA_CONTRACT.md",
-      "bytes": 2064,
-      "sha256": "FA2F152D5082D7A8D20479171E5BF77758F2FB634823929D0DDD74459578A908"
+      "bytes": 3304,
+      "sha256": "89DA92B15DC02805FD4D251073680BFC0871844B28BB7394430EB29A53C4CC9A"
     },
     {
       "path": "docs/FIXTURE_INVENTORY.md",
-      "bytes": 1820,
-      "sha256": "0FEC036D01EE12AD7622A3470BC614B0A030B8AF1761E38ED85087E5FDE06CC6"
-    },
-    {
-      "path": "docs/M00_ACCEPTANCE.md",
-      "bytes": 3257,
-      "sha256": "7A50F3459E92A2C91967FD50E39AD21D733F8AD72B8783C8A79845315EB5EC49"
-    },
-    {
-      "path": "docs/PREPARATION_CHECKS.md",
-      "bytes": 2082,
-      "sha256": "FD9C00C9CCDBB3A4FCC21B2F993AD05EB4B23B6A04A84D895D6CC451A663C91A"
+      "bytes": 1872,
+      "sha256": "17C7623F5B12572D952A05462DBE9B40449E771C3A4B0E17FD82446678D6064B"
     },
     {
       "path": "docs/SEED_FAMILY.md",
@@ -194,8 +168,29 @@
     },
     {
       "path": "tests/manual_test_plan.md",
-      "bytes": 932,
-      "sha256": "1D5F03B971B75727036D8490CA07311B6FBE7BEFFB9D016326511624FC9D25D8"
+      "bytes": 474,
+      "sha256": "B8C33293F944327B43611CCB9F0794982F220191909CC91D00D8867EFA56C785"
     }
-  ]
+  ],
+  "documentation_refresh": {
+    "review_date": "2026-12-15",
+    "original_manifest": "evidence/history/M00_manifest.json",
+    "changed_documentation": [
+      "README.md",
+      "docs/CSV_DATA_CONTRACT.md"
+    ],
+    "runtime_inputs_changed": false
+  },
+  "approved_cleanup": {
+    "removed_documentation": [
+      "CODEX_CLOUD_HANDOFF.md",
+      "PLAN.md",
+      "REVIT_INTEGRATION.md",
+      "docs/M00_ACCEPTANCE.md",
+      "docs/PREPARATION_CHECKS.md"
+    ],
+    "active_payload_count": 32,
+    "ledger": "docs/cleanup_inventory.csv",
+    "runtime_inputs_changed": false
+  }
 }
