@@ -1,0 +1,38 @@
+Local standalone suite, 2026-12-15
+Runtime: CPython 3.12.14
+PYTHONPATH: src/FamilyParameterTools.extension/lib
+Command: python -B -m unittest discover -s tests -v
+
+Initial run: 19 discovered, 17 passed, 1 failed, 1 skipped.
+Failure: test_plan.Planning.test_inputs expected inputs.load('.') to reject an
+empty CSV, but the approved real CSV now has six valid Window assignments.
+Correction: isolate empty and populated loader CSV cases in TemporaryDirectory;
+preserve real configuration/CSV and production runtime.
+No unrelated runtime changes.
+
+Final run:
+test_manifest (test_acceptance.Resources.test_manifest) ... ok
+test_matrix (test_acceptance.Resources.test_matrix) ... ok
+test_close (test_acceptance.Safety.test_close) ... ok
+test_five_positive_and_conflict (test_acceptance.Safety.test_five_positive_and_conflict) ... ok
+test_invalid_inputs (test_acceptance.Safety.test_invalid_inputs) ... ok
+test_link (test_acceptance.Safety.test_link) ... skipped 'May require Windows symlink privileges'
+test_lineage (test_audit.Audit.test_lineage) ... ok
+test_cancel (test_batch.Batch.test_cancel) ... ok
+test_dry (test_batch.Batch.test_dry) ... ok
+test_mixed_and_repeat (test_batch.Batch.test_mixed_and_repeat) ... ok
+test_preflight (test_batch.Batch.test_preflight) ... ok
+test_stop (test_batch.Batch.test_stop) ... ok
+test_changed (test_execution.Execution.test_changed) ... ok
+test_save (test_execution.Execution.test_save) ... ok
+test_conflicts (test_plan.Planning.test_conflicts) ... ok
+test_coverage (test_plan.Planning.test_coverage) ... ok
+test_inputs (test_plan.Planning.test_inputs) ... ok
+test_policy (test_plan.Planning.test_policy) ... ok
+test_transaction (test_writer.Transaction.test_transaction) ... ok
+
+Ran 19 tests in 1.255s
+OK (skipped=1)
+18 passed; 1 skipped; 0 failures.
+The skipped test is a symlink policy test disabled on Windows; reparse-point
+behavior is not certified by this skip. Synthetic adapters are not Revit tests.

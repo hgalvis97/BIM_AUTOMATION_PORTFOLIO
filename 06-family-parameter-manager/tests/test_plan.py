@@ -33,9 +33,23 @@ class Planning(unittest.TestCase):
                          {'a':'x'}, False)], ['ADD','SET'])
 
     def test_inputs(self):
-        with self.assertRaisesRegex(ValueError, 'No requested'):
-            inputs.load('.')
-        cfg = json.loads(Path('config/change_rules.json').read_text())
+        cfg = json.loads(Path('config/change_rules.json').read_text(encoding='utf-8-sig'))
+        # Isolate loader inputs; the approved real CSV may contain valid values.
+        with tempfile.TemporaryDirectory() as root:
+            config_path = Path(root, 'config/change_rules.json')
+            definition = Path(root, cfg['parameter_definition']['definition_file'])
+            values = Path(root, cfg['inputs']['values_csv'])
+            for path in (config_path, definition, values):
+                path.parent.mkdir(parents=True, exist_ok=True)
+            config_path.write_text(json.dumps(cfg), encoding='utf8')
+            definition.write_bytes(Path(cfg['parameter_definition']['definition_file']).read_bytes())
+            values.write_text('relative_path,type_name,new_value\n', encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'No requested'):
+                inputs.load(root)
+            values.write_text('relative_path,type_name,new_value\n'
+                              'Synthetic-Input.rfa,Synthetic Type,001\n', encoding='utf8')
+            self.assertEqual(inputs.load(root)['targets'],
+                             {'Synthetic-Input.rfa': {'Synthetic Type': '001'}})
         for bad in (dict(cfg, extra=True), dict(cfg, schema_version='2'),
                     dict(cfg, execution=dict(cfg['execution'], overwrite_output=0))):
             with self.assertRaises(ValueError):

@@ -1,0 +1,27 @@
+{
+  "after_families": 1,
+  "after_findings": 12,
+  "after_pass_findings": 12,
+  "after_preservation": "UNCHANGED",
+  "after_run": "d0902983-086a-4925-8ea0-101b5a9b6cc1",
+  "after_types": 6,
+  "before_run": "2ddd2766-07c6-43e6-b49e-39ed5c636a73",
+  "comparison_runtime": "CPython 3.12.14; actual p06.audit module",
+  "fixed_previously_failed_findings": 1,
+  "open_conflict_families": [
+    "Elbow - PVC - Sch 40.rfa",
+    "Timber.rfa"
+  ],
+  "outcomes": {
+    "FIXED": 1,
+    "OPEN_CONFLICT": 20,
+    "UNASSESSED": 24
+  },
+  "p06_run": "fd0ceb04-fba5-45e0-b5b4-774af2a9a249",
+  "schema_version": "1.0.0",
+  "scope_note": "Only Window was re-audited. Other files have no after export. NOT_APPLICABLE-to-PASS and newly observed checks are not counted as fixes.",
+  "six_approved_values": "MATCH",
+  "source_and_output_hash_lineage": "MATCH",
+  "standard_id": "residential-bim-content",
+  "standard_version": "1.0"
+}

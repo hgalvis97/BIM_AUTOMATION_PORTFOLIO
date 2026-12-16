@@ -293,3 +293,130 @@ within the evidence boundaries above. Do not claim all 27 scenarios, live UI
 cancellation or general batch-failure recovery have complete Revit acceptance.
 M05/M06 remain pending. No automatic commit/push or milestone advancement.
 Recommended validation commit: test(p06): verify mixed batch repeat and cancellation policy.
+
+## M05 - real before/after export integration, 2026-12-15
+
+The operator used the existing external Family Library Auditor in Revit on the
+verified Window output of P06 mixed run fd0ceb04-fba5-45e0-b5b4-774af2a9a249.
+P05 code/configuration were not modified or imported by P06. Integration uses
+versioned files only. No repeat baseline audit was necessary because source
+revisions exactly match the verified P05 baseline dataset.
+
+Before: 2ddd2766-07c6-43e6-b49e-39ed5c636a73, library p05-mixed.
+After: d0902983-086a-4925-8ea0-101b5a9b6cc1, library p06-m04-verified.
+Schema 1.0.0; residential-bim-content standard 1.0 in both datasets.
+Different logical library IDs are validated within each dataset; comparison uses
+explicit relative-path/revision lineage rather than assuming identical file IDs.
+
+### Observed re-audit and independent export checks
+
+Screenshot 06-m05-01-window-reaudit.png shows:
+- One family COMPLETED with compliance PASS, CLOSED_WITHOUT_SAVE and UNCHANGED.
+- Six definition-level PASS results: existence/shared/GUID/Text/scope/group.
+- Six per-type nonblank-value PASS results.
+
+All seven after export files were copied independently with SHA-256 comparisons.
+All five table counts/run IDs match manifest, and audit.json identities/counts
+match manifest. Actual after counts: families 1, types 6, parameters 45,
+values 270, findings 12. All 12 findings are PASS. The six canonical shared
+parameter values exactly match the user-approved Window CSV.
+
+After audit JSON records document identity PRESERVED, no read/close errors,
+COMPLETED / PASS and unchanged before/after hash
+108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334.
+This equals the P06 saved output hash and current file bytes.
+All 13 preserved P06 fixture hashes still match.
+
+### Actual consumer comparison
+
+The production p06.audit module ran offline under CPython 3.12.14 against the
+real before/after datasets and P06 change log. Exact headers, run/library/file
+identities and applicable hash lineage passed validation. All five P06 source
+revisions match the before family table; Window matches the actual after revision.
+
+Result: FIXED 1, OPEN_CONFLICT 20, UNASSESSED 24; no REGRESSION rows.
+Only Window R-PARAM-EXISTS has a comparable FAIL -> PASS pair.
+The other now-PASS checks had NOT_APPLICABLE before or new type targets; do not
+count them as separately fixed failures. OPEN_CONFLICT describes retained rows
+for Elbow and Timber, not 20 failed checks. No after export is fabricated for
+blocked, unchanged or invalid inputs.
+
+Evidence: docs/evidence/m05/README.md, comparison.csv, comparison-summary.json,
+before/after comparator inputs, provenance, exact standard and P06 lineage CSV.
+Full raw seven-file snapshots remain in ignored outputs/m05-reaudit/.
+Documentary JSON copies have trailing whitespace normalized without value changes.
+No source export or family file was edited.
+
+### Acceptance boundary
+
+The actual P05 producer -> versioned export -> P06 comparison path passed for
+one corrected Window and retained unresolved conflict lineage. This closes the
+agreed focused M05 integration record. It does not certify every producer schema,
+a complete manual parameter inventory, after results for unprocessed families or
+general cross-version compatibility. M06 final acceptance remains pending.
+No standalone test suite was rerun; this was an actual dataset integration check.
+Safe defaults remain dry_run=true and overwrite_existing=false.
+No commit, push or advancement to M06 is implied by this record.
+Recommended validation commit: test(p06): verify real before-after audit integration.
+
+## M06 - automated/static acceptance review, 2026-12-15
+
+The full standalone suite was run locally. Initial result: 19 discovered,
+17 passed, 1 failed, 1 skipped. The failing test assumed the real CSV was still
+header-only. test_plan.py now uses a temporary isolated config/definition/CSV
+for both empty rejection and successful value loading, preserving real inputs.
+The repeated suite finished with 18 passed, 1 Windows symlink test skipped and
+zero failures. All eight production sources also compiled with installed
+IronPython 2.7.12.0. No production source or fixture was changed.
+All 13 baseline hashes and sizes matched again.
+
+Evidence: docs/evidence/m06/standalone-suite.txt, ironpython-syntax.txt and
+fixture-preservation.csv. tests/expected_results.csv now distinguishes local
+Revit results from locally passing controlled-adapter cases.
+
+See ACCEPTANCE_SUMMARY.md. M06 is PARTIAL: T27's five-distinct-positive-family
+Revit batch is still NOT_RUN; its existing test only demonstrates adapter policy.
+Missing approved values for four additional positive families prevent an honest
+five-family execution. No performance benchmark, demo or complete production
+acceptance is claimed. No new milestone, commit/push or cleanup is automatic.
+
+## M06 - five-positive-family criterion completed, 2026-12-15
+
+This record supersedes the earlier M06 partial status for T27.
+User approved reuse of documented P05 codes plus CAB-BASE-1000MM, CAB-BASE-36,
+STR-TIMBER-6X12 and PLB-ELB-PVC-SCH40. Existing six Window codes were reused.
+Five independent input copies came from original baselines, not the conflicting
+controlled families. Read-only preview confirmed actual original type names and
+complete 29-target coverage: Cabinet 10, Door 5, Elbow 1, Timber 7, Window 6.
+All five plans were READY, each with one ADD and the approved per-type SET steps.
+
+Actual Revit run 92bd8a12-e398-41ca-83c5-574130b702ff:
+- Five distinct COMMITTED_SAVED_VERIFIED results.
+- Every row: Transaction Committed, save SAVED, verification VERIFIED.
+- Five ADD actions and 29 exact approved SET actions.
+- Exactly five independent RFA outputs; no originals or inputs overwritten.
+- Current input/final-source hashes match the five original-derived baselines.
+- Each output hash matches its verified revision in changes.csv.
+- All 13 immutable fixture hashes still match the original manifest.
+
+Evidence: docs/evidence/m06/five-positive-{preview,plan,changes,lineage}.csv,
+value-approval-provenance.csv, final-fixture-preservation.csv;
+tests/inputs/m06-five-positive.csv and
+screenshots/06-m06-01-five-verified-copies.png.
+The after-save checks are performed by the production reopened-document verifier.
+No independent manual screen capture of every one of the 29 values is claimed.
+Controlled negatives remain separate and retain their earlier mixed-run evidence.
+The original-versus-controlled distinction is essential: the original Elbow and
+Timber inputs had no conflicting target definition and passed ADD preflight.
+The tool did not convert or replace the controlled conflicts.
+
+M06 focused technical acceptance is complete with the limits retained in
+ACCEPTANCE_SUMMARY.md. No manual benchmark/performance savings, demo video,
+clean-machine installation or unsupported API paths are claimed.
+The prior 18 passing tests/1 skip and eight-source syntax checks remain current;
+only test artifacts/documentation/config selection changed since those checks.
+Safe configuration restored: working input root, main approved Window CSV,
+dry_run=true, overwrite_existing=false, overwrite_output=false.
+All 29 approved final-batch values remain reproducible in the dedicated test CSV.
+Final repository consolidation, commit/push and delivery approval are separate.
+Recommended validation commit: test(p06): complete final five-family local acceptance.

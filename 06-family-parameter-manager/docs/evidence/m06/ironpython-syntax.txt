@@ -1,0 +1,6 @@
+Local syntax compilation, 2026-12-15
+Native Windows PowerShell; installed pyRevit IronPython 2.7.12.0 assemblies.
+Compiled all 8 Python files under src/ with CreateScriptSourceFromFile().Compile().
+Result: PASS for syntax compilation. No source was executed; this does not
+certify every runtime import, API call or UI behavior.
+The production source had no edits after this check.
