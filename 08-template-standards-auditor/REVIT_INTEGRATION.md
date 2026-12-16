@@ -18,7 +18,7 @@ expected/actual, PASS/FAIL/NOT_RUN and relative evidence paths.
 | R05 | Extract shared binding | Exact GUID/name/text/binding/categories | PASS: GUID, name, text, instance and Doors/Walls match (run 03) |
 | R06 | Same name, different GUID | MISSING plus EXTRA, no name match | NOT_RUN |
 | R07 | Audit finished reference | Required supported rules PASS | FAIL: 17 PASS, 2 NOT_EVALUATED (run 03) |
-| R08 | Audit actual target | Matches independently documented deviations | NOT_RUN |
+| R08 | Audit actual target | Matches independently documented deviations | FAIL: initial target fixture differs; 12/16 specified rows match |
 | R09 | Cancel/invalid source/partial extraction | Clear diagnostics; no false success | NOT_RUN |
 | R10 | Repeat twice | Same findings; sources/modification state unchanged | NOT_RUN |
 | R11 | Open reports in Excel | Correct encoding/quoting/nulls/Unicode/formula-like text | NOT_RUN |
@@ -78,3 +78,5 @@ Latest required reference acceptance: PASS, run b481fe8d-0dee-4dea-8b71-d64e0779
 See docs/revit-reference-04.md. Actual normalization succeeds for both required rules.
 R08 target and R10 repeatability remain NOT_RUN; other unexecuted matrix cases retain
 their status. This is reference acceptance for configured fields, not full M06 completion.
+
+Initial target runs are preserved in docs/revit-target-initial-runs.md. The second run has the correct label but swaps the intended missing/modified template identities; 12/16 specified rows match. Correct the target fixture, then rerun. No expected matrix was changed.

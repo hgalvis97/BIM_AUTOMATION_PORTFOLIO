@@ -1,0 +1,175 @@
+{
+  "acceptance": "FAIL_EXPECTED_FIXTURE",
+  "audit_run_id": "a6856c46-f2e0-4ef0-aae7-6a2db7187f34",
+  "evidence_id": "revit-target-02",
+  "execution": "REVIT_EXECUTED",
+  "expected_matrix_check": {
+    "details": [
+      {
+        "actual_result": "PASS",
+        "component_key": "RES_Doors_QA",
+        "component_kind": "filter",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "categories"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "RES_Doors_QA",
+        "component_kind": "filter",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "presence"
+      },
+      {
+        "actual_result": "MISMATCH",
+        "component_key": "RES_Doors_QA",
+        "component_kind": "filter",
+        "expected_result": "MISMATCH",
+        "matches": true,
+        "rule_id": "rule"
+      },
+      {
+        "actual_result": "MISSING",
+        "component_key": "RES_Walls_Exterior",
+        "component_kind": "filter",
+        "expected_result": "MISSING",
+        "matches": true,
+        "rule_id": "presence"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "f19af914-3a22-451e-b58d-4f82c4903b87",
+        "component_kind": "project_parameter",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "binding"
+      },
+      {
+        "actual_result": "MISMATCH",
+        "component_key": "f19af914-3a22-451e-b58d-4f82c4903b87",
+        "component_kind": "project_parameter",
+        "expected_result": "MISMATCH",
+        "matches": true,
+        "rule_id": "categories"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "f19af914-3a22-451e-b58d-4f82c4903b87",
+        "component_kind": "project_parameter",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "data_type"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "f19af914-3a22-451e-b58d-4f82c4903b87",
+        "component_kind": "project_parameter",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "name"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "f19af914-3a22-451e-b58d-4f82c4903b87",
+        "component_kind": "project_parameter",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "presence"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "RES_ARCH_Construction_Plan|FloorPlan",
+        "component_kind": "template",
+        "expected_result": "MISSING",
+        "matches": false,
+        "rule_id": "presence"
+      },
+      {
+        "actual_result": "MISSING",
+        "component_key": "RES_ARCH_Floor_Plan|FloorPlan",
+        "component_kind": "template",
+        "expected_result": "PASS",
+        "matches": false,
+        "rule_id": "presence"
+      },
+      {
+        "actual_result": null,
+        "component_key": "RES_ARCH_Floor_Plan|FloorPlan",
+        "component_kind": "template",
+        "expected_result": "PASS",
+        "matches": false,
+        "rule_id": "properties.detail_level"
+      },
+      {
+        "actual_result": null,
+        "component_key": "RES_ARCH_Floor_Plan|FloorPlan",
+        "component_kind": "template",
+        "expected_result": "MISMATCH",
+        "matches": false,
+        "rule_id": "properties.scale"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "RES_COORD_3D|ThreeD",
+        "component_kind": "template",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "presence"
+      },
+      {
+        "actual_result": "PASS",
+        "component_key": "RES_COORD_3D|ThreeD",
+        "component_kind": "template",
+        "expected_result": "PASS",
+        "matches": true,
+        "rule_id": "properties.detail_level"
+      },
+      {
+        "actual_result": "EXTRA",
+        "component_key": "RES_EXTRA_3D|ThreeD",
+        "component_kind": "template",
+        "expected_result": "EXTRA",
+        "matches": true,
+        "rule_id": "presence"
+      }
+    ],
+    "matched_rows": 12,
+    "specified_rows": 16
+  },
+  "exported_document_key": "revit-target",
+  "files": [
+    {
+      "file": "summary.json",
+      "sha256": "ce1d0ab4c751f8fd829caa0027a9be8771a7e692f3731bf904205d3b208d71aa",
+      "size_bytes": 581
+    },
+    {
+      "file": "inventory.json",
+      "sha256": "3aa84588e66c4b42c97cbed9aa2723be1f5ccc6dba34b391fc5a85fd66240e89",
+      "size_bytes": 2071
+    },
+    {
+      "file": "template_findings.csv",
+      "sha256": "148d9aa406e8ca0fa85d0ba1cab39d3da92e827ee4e1039df25b0f838248e2fa",
+      "size_bytes": 4614
+    },
+    {
+      "file": "template_inventory.csv",
+      "sha256": "4b56996474a96d2ce0666fe6ec3e5a4fb3a372960eef034b0bcff87f9f1e720a",
+      "size_bytes": 2256
+    },
+    {
+      "file": "filter_inventory.csv",
+      "sha256": "4932646830d9d69c0f54a7c34eb3a81af26bcc1890e774e173c678c71d1843b4",
+      "size_bytes": 696
+    },
+    {
+      "file": "binding_inventory.csv",
+      "sha256": "25b2ec7e979db770568e89f69e7fa1f20ccc993b8443795d33c707171ee010bf",
+      "size_bytes": 415
+    }
+  ],
+  "note": "Original document labels and outputs retained without correction.",
+  "source_identity": "User reports target; actual source path not exported by auditor."
+}

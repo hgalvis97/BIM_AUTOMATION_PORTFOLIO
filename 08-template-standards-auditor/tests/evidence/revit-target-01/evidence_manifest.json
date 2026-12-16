@@ -1,0 +1,41 @@
+{
+  "acceptance": "FAIL_EXPECTED_FIXTURE",
+  "audit_run_id": "795c470f-5504-4f7c-b69a-0ad0cd139630",
+  "evidence_id": "revit-target-01",
+  "execution": "REVIT_EXECUTED",
+  "exported_document_key": "revit-reference",
+  "files": [
+    {
+      "file": "summary.json",
+      "sha256": "f4b11e472675a7592ae8f1f9538051f3bd69acd9c42661aa006dfa6d0cc7a34e",
+      "size_bytes": 584
+    },
+    {
+      "file": "inventory.json",
+      "sha256": "72480e4d5822b52812399abee0e69c5cbcdd5a54118415ca26510ab7cd3f11bf",
+      "size_bytes": 2074
+    },
+    {
+      "file": "template_findings.csv",
+      "sha256": "1fa34b5b026378d89fbad8389de583a8854437f14e1127b9e258a9870eb1c30f",
+      "size_bytes": 4683
+    },
+    {
+      "file": "template_inventory.csv",
+      "sha256": "f237609d7bf2d56b57b6a2064ebd03322e87feaf31d3afe8f3f9961899aa7611",
+      "size_bytes": 2283
+    },
+    {
+      "file": "filter_inventory.csv",
+      "sha256": "45c2839a1d5482d9288de798bcd851876820b041b816e6d174c5b901d58c8fb0",
+      "size_bytes": 702
+    },
+    {
+      "file": "binding_inventory.csv",
+      "sha256": "0a2fff71f87c9bf3470dc204b3cfe32522ff420ee5e51a42bf4a058aedc51582",
+      "size_bytes": 418
+    }
+  ],
+  "note": "Original document labels and outputs retained without correction.",
+  "source_identity": "User reports target; actual source path not exported by auditor."
+}

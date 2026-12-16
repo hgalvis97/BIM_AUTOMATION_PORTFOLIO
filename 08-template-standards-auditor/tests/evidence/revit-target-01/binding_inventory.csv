@@ -1,0 +1,2 @@
+﻿audit_run_id,document_key,component_key,provenance,extraction_status,collection_status,errors,guid,name,binding,categories,data_type
+"""795c470f-5504-4f7c-b69a-0ad0cd139630""","""revit-reference""","""f19af914-3a22-451e-b58d-4f82c4903b87""","""REVIT_EXTRACTED""","""complete""","""complete""","[]","""f19af914-3a22-451e-b58d-4f82c4903b87""","""Portfolio_ContentCode""","""instance""","[""OST_Doors""]","""text"""

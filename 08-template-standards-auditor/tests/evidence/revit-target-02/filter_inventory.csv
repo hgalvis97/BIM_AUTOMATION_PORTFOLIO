@@ -1,0 +1,3 @@
+﻿audit_run_id,document_key,component_key,provenance,extraction_status,collection_status,errors,name,categories,rule_status,rule
+"""a6856c46-f2e0-4ef0-aae7-6a2db7187f34""","""revit-target""","""Interior""","""REVIT_EXTRACTED""","""complete""","""complete""","[]","""Interior""","[""OST_Doors"",""OST_Floors"",""OST_Ramps"",""OST_Stairs"",""OST_Walls""]","""unsupported""","null"
+"""a6856c46-f2e0-4ef0-aae7-6a2db7187f34""","""revit-target""","""RES_Doors_QA""","""REVIT_EXTRACTED""","""complete""","""complete""","[]","""RES_Doors_QA""","[""OST_Doors""]","""supported""","{""case_sensitive"":false,""kind"":""string_equals"",""parameter"":""ALL_MODEL_INSTANCE_COMMENTS"",""value"":""CHECK""}"
