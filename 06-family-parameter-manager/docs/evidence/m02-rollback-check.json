@@ -1,0 +1,89 @@
+{
+  "assign_calls": 0,
+  "close": "CLOSED_WITHOUT_SAVE",
+  "expected_failure_observed": true,
+  "fixture_hashes_after": [
+    {
+      "fixture_id": "P06-O01",
+      "matches_baseline": true,
+      "sha256": "7cc3af0c2cee05ef4e7f363eb423b185e1aa28c3cf5dfb44cd0e7e424b3aaa0b"
+    },
+    {
+      "fixture_id": "P06-O02",
+      "matches_baseline": true,
+      "sha256": "7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4"
+    },
+    {
+      "fixture_id": "P06-O03",
+      "matches_baseline": true,
+      "sha256": "a0ee6fdcf502439e1fe803654337c7c8681c5eb0a0097626c9fafe61d6f322b5"
+    },
+    {
+      "fixture_id": "P06-O04",
+      "matches_baseline": true,
+      "sha256": "5c20a59ef3ee678d427ff226b3cac0787bc7e0f252edaaafdd97c310674ca982"
+    },
+    {
+      "fixture_id": "P06-O05",
+      "matches_baseline": true,
+      "sha256": "a984fc4ad12ec4e01c1d6c3cee5488cf83f7c50924aa3cf513165e9a9c75eae2"
+    },
+    {
+      "fixture_id": "P06-D01",
+      "matches_baseline": true,
+      "sha256": "0a76b4f5b506c88cfb8339809ec5ca69fad49fdbbfc6dfb4edf4b3895c001abf"
+    },
+    {
+      "fixture_id": "P06-D02",
+      "matches_baseline": true,
+      "sha256": "0602fda19da6a9447c48dddcd113760993b4450e3478d463daab582bd7c68036"
+    },
+    {
+      "fixture_id": "P06-F01",
+      "matches_baseline": true,
+      "sha256": "3a9e4e67b3c0fafb1bcd23f534396dd64bfb1b64aca1b2384141da9f308212aa"
+    },
+    {
+      "fixture_id": "P06-F02",
+      "matches_baseline": true,
+      "sha256": "7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4"
+    },
+    {
+      "fixture_id": "P06-F03",
+      "matches_baseline": true,
+      "sha256": "eb80d6f8f9867b5cb32bdf7c290dc5549df70784f9af9a4047ce2ab4e0e37067"
+    },
+    {
+      "fixture_id": "P06-F04",
+      "matches_baseline": true,
+      "sha256": "c54ace5e01b433780430341b5aa238d7ef8dd4ac567e6e128c00484505e47ac5"
+    },
+    {
+      "fixture_id": "P06-F05",
+      "matches_baseline": true,
+      "sha256": "a532c56ed3970bb6e8c20199c79b6dc1a31f67a7808b1fa973fa8bc8f7cf8bf9"
+    },
+    {
+      "fixture_id": "P06-F06",
+      "matches_baseline": true,
+      "sha256": "3e064cef30e1f2973e9ec1dd4aa534f32d81adc58afb35267fe17589b6de7ee3"
+    }
+  ],
+  "fixture_preservation": "MATCH",
+  "parameter_absent_after_rollback": true,
+  "parameter_absent_before": true,
+  "parameter_added_before_failure": true,
+  "save_calls": 0,
+  "shared_selection_restored": true,
+  "snapshot_restored": true,
+  "source_fixture_id": "P06-F02",
+  "source_hash_before": "7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4",
+  "status": "PASS",
+  "test": "M02_POST_ADD_ROLLBACK",
+  "transaction": "RolledBack",
+  "transaction_status_after": "RolledBack",
+  "working_hash_after": "7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4",
+  "working_hash_before": "7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4",
+  "working_preserved": true,
+  "working_relative_path": "outputs/m02-rollback/895142c4-f2ab-4e03-a9c5-3a9b392b8e21/Window-Fixed.rfa"
+}

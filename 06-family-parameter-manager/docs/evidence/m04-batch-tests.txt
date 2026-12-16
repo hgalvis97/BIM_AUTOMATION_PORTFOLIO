@@ -1,0 +1,18 @@
+Local controlled-adapter batch checks, 2026-12-15
+Runtime: CPython 3.12.14
+PYTHONPATH: src/FamilyParameterTools.extension/lib
+Command: python -B -m unittest discover -s tests -p test_batch.py -v
+
+test_cancel (test_batch.Batch.test_cancel) ... ok
+test_dry (test_batch.Batch.test_dry) ... ok
+test_mixed_and_repeat (test_batch.Batch.test_mixed_and_repeat) ... ok
+test_preflight (test_batch.Batch.test_preflight) ... ok
+test_stop (test_batch.Batch.test_stop) ... ok
+
+Ran 5 tests in 0.188s
+OK
+Exit code: 0
+
+These controlled adapters use temporary synthetic files and do not execute Revit.
+test_cancel covers declined confirmation and one completed synthetic family
+followed by three CANCELLED rows. It does not test the live progress-bar UI.

@@ -1,0 +1,8 @@
+"file_name","source_relative_path","sha256"
+"families.csv","05-family-library-auditor/examples/sample-audit/families.csv","c28504f705ee071086e920ef60dfcc60ecd5ee7f9f5ab4363565c57ec331efea"
+"family_parameters.csv","05-family-library-auditor/examples/sample-audit/family_parameters.csv","5ac340741e19a339e7020638b6aabda6f51c13ea3e9f7b7b229bdce6e8a423a3"
+"family_types.csv","05-family-library-auditor/examples/sample-audit/family_types.csv","e69cc2c4b7c222157bc684b3058920fa1f0da47d0a1631471212b84fc9653d52"
+"family_values.csv","05-family-library-auditor/examples/sample-audit/family_values.csv","c7c889245882c7a2c2fcee1ebb00572a1ee890b8aa35fa059113c2155683e9c6"
+"findings.csv","05-family-library-auditor/examples/sample-audit/findings.csv","341bc591ad1f0842f1c08540449ce0dabffa13c1c591dff4d7e77d1a777261d4"
+"audit.json","05-family-library-auditor/examples/sample-audit/audit.json","87955298decf4f5ed92a275a6c3f2262e1b1a605d26306b444a8a47a003f2b53"
+"manifest.json","05-family-library-auditor/examples/sample-audit/manifest.json","7ca47530218c2d7f1b3331c4a63a3768bb65e3cc1cd8d7c6a1e296a4a76a4424"

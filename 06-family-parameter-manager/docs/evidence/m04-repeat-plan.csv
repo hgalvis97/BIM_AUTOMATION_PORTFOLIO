@@ -1,0 +1,7 @@
+run_id,relative_path,source_hash,parameter_key,overwrite_existing,type_name,operation,old_status,old_value,new_value,reason
+ee58d376-cdde-44fa-96d1-bf225d01602e,Window-Fixed.rfa,108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334,shared:f19af914-3a22-451e-b58d-4f82c4903b87,False,"24"" x 36""",NO_CHANGE,present,WIN-FIX-2436,WIN-FIX-2436,EQUAL
+ee58d376-cdde-44fa-96d1-bf225d01602e,Window-Fixed.rfa,108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334,shared:f19af914-3a22-451e-b58d-4f82c4903b87,False,"29"" x 24""",NO_CHANGE,present,WIN-FIX-2924,WIN-FIX-2924,EQUAL
+ee58d376-cdde-44fa-96d1-bf225d01602e,Window-Fixed.rfa,108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334,shared:f19af914-3a22-451e-b58d-4f82c4903b87,False,"29"" x 29""",NO_CHANGE,present,WIN-FIX-2929,WIN-FIX-2929,EQUAL
+ee58d376-cdde-44fa-96d1-bf225d01602e,Window-Fixed.rfa,108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334,shared:f19af914-3a22-451e-b58d-4f82c4903b87,False,"36"" x 36""",NO_CHANGE,present,WIN-FIX-3636,WIN-FIX-3636,EQUAL
+ee58d376-cdde-44fa-96d1-bf225d01602e,Window-Fixed.rfa,108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334,shared:f19af914-3a22-451e-b58d-4f82c4903b87,False,"36"" x 41""",NO_CHANGE,present,WIN-FIX-3641,WIN-FIX-3641,EQUAL
+ee58d376-cdde-44fa-96d1-bf225d01602e,Window-Fixed.rfa,108ad095a61e2e78d3b4ba3925bbd89bb1097b013a5070fa633284ca129bd334,shared:f19af914-3a22-451e-b58d-4f82c4903b87,False,"36"" x 60""",NO_CHANGE,present,WIN-FIX-3660,WIN-FIX-3660,EQUAL

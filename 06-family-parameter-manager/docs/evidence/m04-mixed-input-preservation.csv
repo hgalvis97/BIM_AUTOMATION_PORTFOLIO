@@ -1,0 +1,6 @@
+"relative_path","before_sha256","after_sha256","result"
+"Door-Interior-Single-Flush_Panel-Wood.rfa","3a9e4e67b3c0fafb1bcd23f534396dd64bfb1b64aca1b2384141da9f308212aa","3a9e4e67b3c0fafb1bcd23f534396dd64bfb1b64aca1b2384141da9f308212aa","MATCH"
+"Elbow - PVC - Sch 40.rfa","c54ace5e01b433780430341b5aa238d7ef8dd4ac567e6e128c00484505e47ac5","c54ace5e01b433780430341b5aa238d7ef8dd4ac567e6e128c00484505e47ac5","MATCH"
+"invalid-family.rfa","3e064cef30e1f2973e9ec1dd4aa534f32d81adc58afb35267fe17589b6de7ee3","3e064cef30e1f2973e9ec1dd4aa534f32d81adc58afb35267fe17589b6de7ee3","MATCH"
+"Timber.rfa","a532c56ed3970bb6e8c20199c79b6dc1a31f67a7808b1fa973fa8bc8f7cf8bf9","a532c56ed3970bb6e8c20199c79b6dc1a31f67a7808b1fa973fa8bc8f7cf8bf9","MATCH"
+"Window-Fixed.rfa","7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4","7bf258e27ec235ccb370494f86adbd89f0d366ea7d89a76bf8482d8a2f732df4","MATCH"

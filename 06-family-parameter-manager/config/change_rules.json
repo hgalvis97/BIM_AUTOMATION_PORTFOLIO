@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "parameter_definition": {
+    "name": "Portfolio_ContentCode",
+    "shared_guid": "f19af914-3a22-451e-b58d-4f82c4903b87",
+    "definition_file": "config/shared_parameters.txt",
+    "definition_group": "Portfolio_Standards",
+    "data_type": "Text",
+    "binding": "type",
+    "family_ui_group": "Identity Data"
+  },
+  "inputs": {
+    "family_root": "sample-models/02-working-families",
+    "values_csv": "config/type_values.csv"
+  },
+  "modification_policy": {
+    "add_missing": true,
+    "populate_empty": true,
+    "overwrite_existing": false,
+    "conflict_scope": "family",
+    "incompatible_guid": "block",
+    "incompatible_scope": "block",
+    "incompatible_data_type": "block",
+    "formula": "block",
+    "non_writable": "block",
+    "allow_replace": false,
+    "allow_delete": false,
+    "allow_rename": false,
+    "allow_scope_conversion": false
+  },
+  "execution": {
+    "dry_run": true,
+    "require_confirmation": true,
+    "transaction_scope": "family",
+    "recheck_source_hash": true,
+    "preserve_sources": true,
+    "save_independent_copies": true,
+    "overwrite_output": false,
+    "verify_by_reopening": true,
+    "output_root": "outputs"
+  }
+}

@@ -1,0 +1,2 @@
+/sample-models/**/*.rfa -text -diff
+/config/shared_parameters*.txt -text -diff

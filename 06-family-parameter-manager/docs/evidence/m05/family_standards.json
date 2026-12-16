@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "standard_id": "residential-bim-content",
+  "standard_name": "Residential BIM Content Standard",
+  "standard_version": "1.0",
+  "status": "IMPLEMENTED",
+  "category_scope": "all_selected_input_families",
+  "parameter_definition": {
+    "parameter_name": "Portfolio_ContentCode",
+    "shared_guid": "f19af914-3a22-451e-b58d-4f82c4903b87",
+    "shared_required": true,
+    "definition_group": "Portfolio_Standards",
+    "data_type": "Text",
+    "binding": "type",
+    "family_ui_group": "Identity Data",
+    "allow_empty": false,
+    "required_value": "nonblank",
+    "value_scope": "every_family_type",
+    "whitespace_policy": "trim_before_nonblank_check"
+  },
+  "rules": [
+    {"rule_id": "R-PARAM-EXISTS", "check": "parameter_exists", "failure_finding": "MISSING_PARAMETER", "severity": "ERROR"},
+    {"rule_id": "R-PARAM-SHARED", "check": "parameter_is_shared", "failure_finding": "NOT_SHARED_PARAMETER", "severity": "ERROR"},
+    {"rule_id": "R-PARAM-GUID", "check": "shared_guid_matches", "failure_finding": "GUID_MISMATCH", "severity": "ERROR"},
+    {"rule_id": "R-PARAM-TEXT", "check": "data_type_matches", "failure_finding": "WRONG_DATA_TYPE", "severity": "ERROR"},
+    {"rule_id": "R-PARAM-SCOPE", "check": "binding_matches", "failure_finding": "WRONG_PARAMETER_SCOPE", "severity": "ERROR"},
+    {"rule_id": "R-PARAM-GROUP", "check": "family_ui_group_matches", "failure_finding": "WRONG_PARAMETER_GROUP", "severity": "ERROR"},
+    {"rule_id": "R-PARAM-VALUE", "check": "every_type_value_nonblank", "failure_finding": "EMPTY_VALUE", "severity": "ERROR"}
+  ]
+}
